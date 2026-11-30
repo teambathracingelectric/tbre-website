@@ -1,0 +1,72 @@
+name: Adopt a cell - add a missed Ko-fi order
+
+# For a Ko-fi shop order that was paid but never reached the site's webhook
+# (/api/adopt-a-cell/kofi), e.g. Peter Spencer's on 27 Nov 2026. Ko-fi keeps no
+# delivery log and has no "resend", so this sends the site the same webhook Ko-fi
+# would have, signed with the KOFI_VERIFICATION_TOKEN GitHub secret, so the
+# token never passes through anyone's hands.
+#
+# Copy the order from Ko-fi (Payments & orders > View): the txid in the page's
+# address is the transaction id. Ko-fi only shows the date, so pick a time that
+# keeps the order in its place among the others (cells are handed out in time
+# order). The transaction id is the store's key, so running this twice, or
+# Ko-fi delivering the order late, still counts it once.
+#
+# No email is sent: this repo is public, so run inputs are too. Without one, a
+# later order from the same person shows as a separate supporter.
+
+on:
+  workflow_dispatch:
+    inputs:
+      txn_id:
+        description: Ko-fi transaction id (the txid in the order's address)
+        required: true
+      name:
+        description: Name as shown on the site
+        required: true
+      timestamp:
+        description: When it was paid, UTC (e.g. 2026-11-27T17:00:00Z)
+        required: true
+      cells:
+        description: Number of cells bought
+        default: '1'
+      public:
+        description: Show the name (unticked shows "Anonymous")
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Send the order to the site
+        env:
+          TOKEN: ${{ secrets.KOFI_VERIFICATION_TOKEN }}
+          TXN: ${{ inputs.txn_id }}
+          NAME: ${{ inputs.name }}
+          TS: ${{ inputs.timestamp }}
+          CELLS: ${{ inputs.cells }}
+          PUBLIC: ${{ inputs.public }}
+          PRODUCT: 5915de60c9 # KOFI_CELL_PRODUCT in wrangler.jsonc
+        run: |
+          set -euo pipefail
+          [ -n "$TOKEN" ] || { echo "::error::No KOFI_VERIFICATION_TOKEN secret."; exit 1; }
+          [[ "$CELLS" =~ ^[1-9][0-9]?$ ]] || { echo "::error::cells must be 1-99"; exit 1; }
+          date -d "$TS" >/dev/null || { echo "::error::timestamp isn't a date"; exit 1; }
+          amount=$(awk -v n="$CELLS" 'BEGIN { printf "%.2f", n * 7.5 }')
+          data=$(jq -n --arg token "$TOKEN" --arg txn "$TXN" --arg name "$NAME" --arg ts "$TS" \
+            --arg amount "$amount" --argjson cells "$CELLS" --argjson public "$PUBLIC" --arg product "$PRODUCT" '{
+              verification_token: $token, message_id: $txn, kofi_transaction_id: $txn,
+              timestamp: $ts, type: "Shop Order", is_public: $public, from_name: $name,
+              amount: $amount, currency: "GBP", email: "",
+              shop_items: [{direct_link_code: $product, quantity: $cells}]
+            }')
+          code=$(curl -s -o /tmp/out -w '%{http_code}' -X POST \
+            https://teambathracingelectric.com/api/adopt-a-cell/kofi --data-urlencode "data=$data")
+          echo "Site answered $code: $(cat /tmp/out)"
+          [ "$code" = 200 ] && [ "$(cat /tmp/out)" = OK ] || exit 1
+          curl -s https://teambathracingelectric.com/api/adopt-a-cell/state | jq '.totals'
