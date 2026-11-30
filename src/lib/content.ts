@@ -98,6 +98,11 @@ export function getAdjacentSeasons(seasons: number[], currentSeason: number) {
   };
 }
 
+/** The tag on a lead's card: "Director" from the 2027 season, "Lead" before that. */
+export function leadTag(season: number) {
+  return season >= 2027 ? "Director" : "Lead";
+}
+
 function sortTeamMembers(a: TeamEntry, b: TeamEntry) {
   if (a.data.lead && !b.data.lead) return -1;
   if (!a.data.lead && b.data.lead) return 1;
