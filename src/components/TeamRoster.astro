@@ -1,6 +1,10 @@
 ---
 import { render } from "astro:content";
-import { DIRECTOR_CATEGORY, type TeamCategoryGroup } from "@/lib/content";
+import {
+  DIRECTOR_CATEGORY,
+  leadTag,
+  type TeamCategoryGroup,
+} from "@/lib/content";
 
 interface Props {
   categories: TeamCategoryGroup[];
@@ -142,7 +146,7 @@ const directorEntries = await Promise.all(
               <div class="relative aspect-[434/600] overflow-hidden">
                 {member.data.lead && (
                   <span class="absolute top-2 right-2 z-10 rounded-full bg-tbre-blue px-2.5 py-0.5 font-semibold text-white text-xs">
-                    Lead
+                    {leadTag(member.data.season)}
                   </span>
                 )}
                 <img
