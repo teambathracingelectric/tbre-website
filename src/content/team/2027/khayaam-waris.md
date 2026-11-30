@@ -4,6 +4,7 @@ category: TBRe Technical
 name: Khayaam Waris
 role: Chief Engineer
 image: /team/2027/Khayaam_Waris.png
-lead: true
+lead: false
+order: 1
 active: true
 ---
