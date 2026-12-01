@@ -271,9 +271,11 @@ export function createStage(o: Opts): Stage {
       target.z + dist * Math.cos(el) * Math.cos(az),
     );
     camera.lookAt(target);
-    // Keep the pack clear of the text: right of it on wide screens, above it on phones.
+    // Keep the pack clear of the text: right of it on wide screens. On phones it stays in the
+    // middle of the screen while the cards scroll over it, then rises above the last card
+    // ("Yellow cells are taken") as that one scrolls in.
     if (wide > 1.1) camera.setViewOffset(w, h, -w * 0.17, h * 0.04, w, h);
-    else camera.setViewOffset(w, h, 0, h * 0.27, w, h);
+    else camera.setViewOffset(w, h, 0, h * 0.27 * seg(p, 0.75, 0.97), w, h);
   }
 
   function resize() {

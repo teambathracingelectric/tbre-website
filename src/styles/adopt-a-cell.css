@@ -427,6 +427,10 @@
     background: var(--wash);
     padding: clamp(3.5rem, 8vw, 6rem) var(--pad);
     display: grid;
+    /* One column no wider than the screen. Left to size itself, the column grew to fit all
+       three steps side by side (~800px), making the page wider than a phone. Android Chrome
+       then let the sticky header and 3D stage drift off screen while scrolling (#70). */
+    grid-template-columns: minmax(0, 1fr);
     gap: 2.5rem;
     justify-items: start;
   }
@@ -439,7 +443,7 @@
     list-style: none;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
     gap: 2rem;
     counter-reset: step;
   }
@@ -482,14 +486,30 @@
       padding-bottom: 6.5rem;
     }
     .card {
-      background: linear-gradient(
-        to top,
-        rgb(6 24 46 / 0.92) 60%,
-        rgb(6 24 46 / 0)
-      );
+      position: relative;
+      isolation: isolate;
+      flex: 1;
       margin: 0 calc(-1 * var(--pad));
       padding: 3rem var(--pad) 0.5rem;
       max-width: none;
+    }
+    /* The dark backing behind the text: the full width of the screen, reaching 4rem above and
+       below the text and fading out over that 4rem at both ends, so it has no hard edges. Its
+       own layer, so the fade never dims the text. */
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -1rem 0 -3.5rem;
+      z-index: -1;
+      background: rgb(6 24 46 / 0.92);
+      mask-image: linear-gradient(
+        to bottom,
+        transparent,
+        #000 4rem,
+        #000 calc(100% - 4rem),
+        transparent
+      );
+      pointer-events: none;
     }
     .card p,
     .chapter-hero .card p {
