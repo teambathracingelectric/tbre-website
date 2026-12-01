@@ -1,0 +1,156 @@
+---
+// A continuously scrolling strip of the title and platinum sponsors' logos, built from the
+// sponsors collection (the same entries and logos as /sponsors), so it follows any change there.
+import { getSponsorsBySeason } from "@/lib/content";
+
+const LEVELS = ["Title Sponsor", "Platinum Sponsors"];
+const sponsors = (await getSponsorsBySeason())
+  .filter((s) => LEVELS.includes(s.data.level) && s.data.logo)
+  .sort(
+    (a, b) =>
+      LEVELS.indexOf(a.data.level) - LEVELS.indexOf(b.data.level) ||
+      a.data.order - b.data.order,
+  );
+
+// The logo list is repeated so the strip is always wider than the screen. Each copy moves left
+// by its own width and then starts again, which looks like one endless loop.
+const COPIES = 4;
+---
+
+{
+  sponsors.length > 0 && (
+    <section class="bg-white py-10" aria-labelledby="sponsor-wheel-title">
+      <h2
+        id="sponsor-wheel-title"
+        class="mb-8 text-center font-semibold text-sm text-zinc-500 tracking-[0.2em] uppercase"
+      >
+        Our Sponsors
+      </h2>
+      <div class="sponsor-wheel container mx-auto" data-sponsor-wheel>
+        <div class="sponsor-wheel-track">
+          {Array.from({ length: COPIES }, (_, copy) => (
+            <ul class="sponsor-wheel-group" aria-hidden={copy > 0 ? "true" : undefined}>
+              {sponsors.map(({ data }) => {
+                const logo = (
+                  <img
+                    src={data.logo}
+                    alt={copy === 0 ? data.name : ""}
+                    class:list={[
+                      "h-12 w-auto max-w-56 object-contain",
+                      data.logoInverted && "invert",
+                      // Stacked logos (emblem above the name) get a taller slot, so their
+                      // names read at about the same size as the others'.
+                      ["Procter & Chester", "Llewellins Gears"].includes(data.name) &&
+                        "h-18",
+                    ]}
+                    decoding="async"
+                  />
+                );
+                return (
+                  <li>
+                    {data.link ? (
+                      <a
+                        href={data.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        tabindex={copy > 0 ? -1 : undefined}
+                      >
+                        {logo}
+                      </a>
+                    ) : (
+                      logo
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .sponsor-wheel {
+    /* Scroll speed in pixels per second, the same however many logos there are. */
+    --speed: 35;
+    overflow: hidden;
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 12%,
+      #000 88%,
+      transparent
+    );
+  }
+  .sponsor-wheel-track {
+    display: flex;
+    width: max-content;
+  }
+  .sponsor-wheel-group {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    animation: sponsor-wheel var(--duration, 40s) linear infinite;
+  }
+  /* The same gap after every logo, including the last one before the list starts again. */
+  .sponsor-wheel-group li {
+    display: flex;
+    align-items: center;
+    padding-right: clamp(3rem, 6vw, 5rem);
+  }
+  .sponsor-wheel:hover .sponsor-wheel-group,
+  .sponsor-wheel:focus-within .sponsor-wheel-group {
+    animation-play-state: paused;
+  }
+  @keyframes sponsor-wheel {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+  /* Reduced motion: no scrolling, just the logos once, wrapped and centred. */
+  @media (prefers-reduced-motion: reduce) {
+    .sponsor-wheel {
+      mask-image: none;
+    }
+    .sponsor-wheel-track {
+      width: auto;
+      justify-content: center;
+    }
+    .sponsor-wheel-group {
+      animation: none;
+      flex-wrap: wrap;
+      justify-content: center;
+      row-gap: 2rem;
+      padding-inline: 1rem;
+    }
+    .sponsor-wheel-group li {
+      padding-inline: 1.5rem;
+    }
+    .sponsor-wheel-group[aria-hidden] {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  // Set the loop's duration from one copy's width, so the logos move at --speed px/s.
+  for (const wheel of document.querySelectorAll<HTMLElement>(
+    "[data-sponsor-wheel]",
+  )) {
+    const group = wheel.querySelector<HTMLElement>(".sponsor-wheel-group");
+    if (!group) continue;
+    const update = () => {
+      const speed = Number.parseFloat(
+        getComputedStyle(wheel).getPropertyValue("--speed"),
+      );
+      if (group.offsetWidth && speed > 0)
+        wheel.style.setProperty("--duration", `${group.offsetWidth / speed}s`);
+    };
+    new ResizeObserver(update).observe(group);
+    update();
+  }
+</script>
