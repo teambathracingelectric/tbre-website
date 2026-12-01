@@ -493,19 +493,20 @@
       padding: 3rem var(--pad) 0.5rem;
       max-width: none;
     }
-    /* The dark backing behind the text: the full width of the screen, faded out at the top
-       and bottom so it has no hard edges. Its own layer, so the fade never dims the text. */
+    /* The dark backing behind the text: the full width of the screen, reaching 4rem above and
+       below the text and fading out over that 4rem at both ends, so it has no hard edges. Its
+       own layer, so the fade never dims the text. */
     .card::before {
       content: "";
       position: absolute;
-      inset: 0 0 -2.5rem;
+      inset: -1rem 0 -3.5rem;
       z-index: -1;
       background: rgb(6 24 46 / 0.92);
       mask-image: linear-gradient(
         to bottom,
         transparent,
-        #000 40%,
-        #000 calc(100% - 3rem),
+        #000 4rem,
+        #000 calc(100% - 4rem),
         transparent
       );
       pointer-events: none;
