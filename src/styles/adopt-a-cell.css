@@ -486,14 +486,34 @@
       padding-bottom: 6.5rem;
     }
     .card {
-      background: linear-gradient(
-        to top,
-        rgb(6 24 46 / 0.92) 60%,
-        rgb(6 24 46 / 0)
-      );
+      position: relative;
+      isolation: isolate;
       margin: 0 calc(-1 * var(--pad));
       padding: 3rem var(--pad) 0.5rem;
       max-width: none;
+    }
+    /* The dark backing behind the text, faded out at the top, bottom and right so the box
+       has no hard edges. Its own layer, so the fade never dims the text. The right fade stays
+       inside the card's edge, so it reaches no further over the model than the card does. */
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 -2.5rem;
+      z-index: -1;
+      background: rgb(6 24 46 / 0.92);
+      --fade-y: linear-gradient(
+        to bottom,
+        transparent,
+        #000 40%,
+        #000 calc(100% - 3rem),
+        transparent
+      );
+      --fade-x: linear-gradient(to left, transparent, #000 3rem);
+      -webkit-mask-image: var(--fade-y), var(--fade-x);
+      -webkit-mask-composite: source-in;
+      mask-image: var(--fade-y), var(--fade-x);
+      mask-composite: intersect;
+      pointer-events: none;
     }
     .card p,
     .chapter-hero .card p {
