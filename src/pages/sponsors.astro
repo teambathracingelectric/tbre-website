@@ -7,36 +7,55 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import { getSponsorsBySeason } from "@/lib/content";
 
 const sponsorEntries = await getSponsorsBySeason();
-type RenderedSponsor = {
-  sponsor: (typeof sponsorEntries)[number];
-  hasContent: boolean;
-  Content: Awaited<ReturnType<typeof render>>["Content"];
+// The title sponsor keeps its own feature, with its write-up.
+const titleEntry = sponsorEntries.find(
+  (sponsor) => sponsor.data.level === "Title Sponsor",
+);
+const titleSponsor = titleEntry && {
+  sponsor: titleEntry,
+  hasContent: (titleEntry.body?.trim().length ?? 0) > 0,
+  Content: (await render(titleEntry)).Content,
 };
-
-const renderedSponsors: RenderedSponsor[] = await Promise.all(
-  sponsorEntries.map(async (sponsor) => {
-    const renderedSponsor = await render(sponsor);
-
-    return {
-      sponsor,
-      hasContent: (sponsor.body?.trim().length ?? 0) > 0,
-      Content: renderedSponsor.Content,
-    };
-  }),
-);
-const titleSponsor = renderedSponsors.find(
-  (entry) => entry.sponsor.data.level === "Title Sponsor",
-);
+// Below the title sponsor, each tier is a grid of logo cards that get smaller tier by
+// tier, like amzracing.ch/en/sponsors. Each card links to the sponsor's website.
 const otherLevels = Array.from(
-  renderedSponsors
-    .filter((entry) => entry.sponsor.data.level !== "Title Sponsor")
-    .reduce<Map<string, RenderedSponsor[]>>((levels, entry) => {
-      const list = levels.get(entry.sponsor.data.level) ?? [];
-      list.push(entry);
-      levels.set(entry.sponsor.data.level, list);
+  sponsorEntries
+    .filter((sponsor) => sponsor.data.level !== "Title Sponsor")
+    .reduce<Map<string, typeof sponsorEntries>>((levels, sponsor) => {
+      const list = levels.get(sponsor.data.level) ?? [];
+      list.push(sponsor);
+      levels.set(sponsor.data.level, list);
       return levels;
     }, new Map()),
 );
+function tierSize(level: string) {
+  switch (level) {
+    case "Platinum Sponsors":
+      return {
+        grid: "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3",
+        card: "h-40 p-8",
+        logo: "max-h-24",
+      };
+    case "Gold Sponsors":
+      return {
+        grid: "grid-cols-2 lg:grid-cols-4",
+        card: "h-32 p-6",
+        logo: "max-h-16",
+      };
+    case "Silver Sponsors":
+      return {
+        grid: "grid-cols-2 md:grid-cols-4 lg:grid-cols-5",
+        card: "h-28 p-5",
+        logo: "max-h-14",
+      };
+    default:
+      return {
+        grid: "grid-cols-3 md:grid-cols-5 lg:grid-cols-6",
+        card: "h-24 p-4",
+        logo: "max-h-12",
+      };
+  }
+}
 ---
 
 <BaseLayout
@@ -126,78 +145,58 @@ const otherLevels = Array.from(
     <section class="py-20">
       <div class="container mx-auto px-4">
         {
-          otherLevels.map(
-            ([level, sponsors]) =>
-              sponsors.length > 0 && (
-                <div class="mb-16 last:mb-0">
-                  <h2 class="mb-8 font-bold text-2xl text-zinc-900">{level}</h2>
-                  <div
-                    class="grid gap-8 md:grid-cols-2 lg:grid-cols-3"
-                    data-reveal-group
-                  >
-                    {sponsors.map(({ sponsor, Content, hasContent }) => (
-                      <article
-                        class="rounded-lg border bg-white text-card-foreground shadow transition-all hover:-translate-y-1 hover:shadow-lg"
-                        data-reveal-item
-                      >
-                        <div class="space-y-6 p-6">
-                          {sponsor.data.logo &&
-                            (sponsor.data.link ? (
-                              <a
-                                href={sponsor.data.link}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                              >
-                                <img
-                                  src={sponsor.data.logo}
-                                  alt={sponsor.data.name}
-                                  class:list={[
-                                    "h-12 w-auto object-contain mb-6",
-                                    sponsor.data.logoInverted && "invert",
-                                    sponsor.data.name === "Procter & Chester" && "h-18",
-                                  ]}
-                                  loading="lazy"
-                                />
-                              </a>
-                            ) : (
-                              <img
-                                src={sponsor.data.logo}
-                                alt={sponsor.data.name}
-                                class:list={[
-                                  "h-12 w-auto object-contain mb-6",
-                                  sponsor.data.logoInverted && "invert",
-                                ]}
-                                loading="lazy"
-                              />
-                            ))}
-                          <h3 class="font-bold text-xl text-zinc-900">
-                            {sponsor.data.name}
-                          </h3>
-                        </div>
-                        {hasContent && (
-                          <div class="rich-text px-6 pb-6 text-zinc-600">
-                            <Content />
-                          </div>
+          otherLevels.map(([level, sponsors]) => {
+            const size = tierSize(level);
+            return (
+              <div class="mb-16 last:mb-0">
+                <h2 class="mb-8 font-bold text-2xl text-zinc-900">{level}</h2>
+                <ul class:list={["grid gap-4 md:gap-6", size.grid]} data-reveal-group>
+                  {sponsors.map(({ data }) => {
+                    const card = [
+                      "flex items-center justify-center rounded-lg border bg-white shadow",
+                      size.card,
+                    ];
+                    const inner = data.logo ? (
+                      <img
+                        src={data.logo}
+                        alt={data.name}
+                        class:list={[
+                          "w-auto max-w-full object-contain",
+                          size.logo,
+                          data.logoInverted && "invert",
+                        ]}
+                        loading="lazy"
+                      />
+                    ) : (
+                      <span class="text-center font-semibold text-zinc-900">
+                        {data.name}
+                      </span>
+                    );
+                    return (
+                      <li data-reveal-item>
+                        {data.link ? (
+                          <a
+                            href={data.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title={`Visit ${data.name}`}
+                            class:list={[
+                              card,
+                              "transition-all hover:-translate-y-1 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-tbre-blue focus-visible:outline-offset-2",
+                            ]}
+                          >
+                            {inner}
+                          </a>
+                        ) : (
+                          <div class:list={card}>{inner}</div>
                         )}
-                        {sponsor.data.link && (
-                          <div class="p-6 pt-0">
-                            <a
-                              href={sponsor.data.link}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              class="group inline-flex items-center font-semibold text-tbre-blue hover:text-tbre-blue/80"
-                            >
-                              Visit {sponsor.data.name}
-                              <ArrowRight class="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
-                            </a>
-                          </div>
-                        )}
-                      </article>
-                    ))}
-                  </div>
-                </div>
-              ),
-          )
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            );
+          })
         }
       </div>
     </section>
