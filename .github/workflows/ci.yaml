@@ -67,7 +67,7 @@ jobs:
           set -o pipefail
           # The first preview creates the Worker (no domain, workers.dev off: only preview URLs).
           if ! pnpm exec wrangler versions upload 2>&1 | tee wrangler-output.txt; then
-            if grep -qiE "does not exist|10007" wrangler-output.txt; then
+            if grep -qiE "does not (yet )?exist|10007" wrangler-output.txt; then
               pnpm exec wrangler deploy
               pnpm exec wrangler versions upload 2>&1 | tee wrangler-output.txt
             else
