@@ -427,6 +427,10 @@
     background: var(--wash);
     padding: clamp(3.5rem, 8vw, 6rem) var(--pad);
     display: grid;
+    /* One column no wider than the screen. Left to size itself, the column grew to fit all
+       three steps side by side (~800px), making the page wider than a phone. Android Chrome
+       then let the sticky header and 3D stage drift off screen while scrolling (#70). */
+    grid-template-columns: minmax(0, 1fr);
     gap: 2.5rem;
     justify-items: start;
   }
@@ -439,7 +443,7 @@
     list-style: none;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
     gap: 2rem;
     counter-reset: step;
   }
