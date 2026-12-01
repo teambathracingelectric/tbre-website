@@ -19,7 +19,7 @@ const COPIES = 4;
 
 {
   sponsors.length > 0 && (
-    <section class="border-b bg-white py-10" aria-labelledby="sponsor-wheel-title">
+    <section class="bg-white py-10" aria-labelledby="sponsor-wheel-title">
       <h2
         id="sponsor-wheel-title"
         class="mb-8 text-center font-semibold text-sm text-zinc-500 tracking-[0.2em] uppercase"
@@ -38,8 +38,10 @@ const COPIES = 4;
                     class:list={[
                       "h-12 w-auto max-w-56 object-contain",
                       data.logoInverted && "invert",
-                      // Matches /sponsors: this logo has a lot of space around it.
-                      data.name === "Procter & Chester" && "h-18",
+                      // Stacked logos (emblem above the name) get a taller slot, so their
+                      // names read at about the same size as the others'.
+                      ["Procter & Chester", "Llewellins Gears"].includes(data.name) &&
+                        "h-18",
                     ]}
                     decoding="async"
                   />
@@ -77,8 +79,8 @@ const COPIES = 4;
     mask-image: linear-gradient(
       to right,
       transparent,
-      #000 8%,
-      #000 92%,
+      #000 20%,
+      #000 80%,
       transparent
     );
   }
