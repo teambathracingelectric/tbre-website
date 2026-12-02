@@ -3,7 +3,7 @@ id: airtech
 season: 2026
 name: Airtech
 level: Gold Sponsors
-logo: /sponsors/2026/airtech.png
+logo: /sponsors/2026/airtech.svg
 link: https://airtech-amg.co.uk
 logoInverted: false
 active: true

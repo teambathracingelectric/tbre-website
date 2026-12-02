@@ -3,7 +3,7 @@ id: sharc
 season: 2027
 name: Sharc
 level: Silver Sponsors
-logo: /sponsors/2026/sharc.png
+logo: /sponsors/2026/sharc.svg
 link: https://sharc.co.uk/
 logoInverted: false
 active: true

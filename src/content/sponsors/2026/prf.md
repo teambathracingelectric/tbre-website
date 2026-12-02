@@ -3,7 +3,7 @@ id: prf
 season: 2026
 name: PRF
 level: Platinum Sponsors
-logo: /sponsors/2026/prf.webp
+logo: /sponsors/2026/prf.svg
 link: https://www.prfcomposites.com
 active: true
 order: 2002

@@ -1,6 +1,6 @@
 ---
 import { render } from "astro:content";
-import { ArrowRight } from "@lucide/astro";
+import { ArrowRight, X } from "@lucide/astro";
 import ButtonLink from "@/components/ButtonLink.astro";
 import { ACTIVE_SEASON, SPONSORSHIP_PROSPECTUS_URL } from "@/config/site";
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -17,17 +17,44 @@ const titleSponsor = titleEntry && {
   Content: (await render(titleEntry)).Content,
 };
 // Below the title sponsor, each tier is a grid of logo cards that get smaller tier by
-// tier, like amzracing.ch/en/sponsors. Each card links to the sponsor's website.
-const otherLevels = Array.from(
+// tier, like amzracing.ch/en/sponsors. Clicking a card opens that sponsor's window:
+// logo and level on the left, its write-up and a link to its website on the right.
+const otherSponsors = await Promise.all(
   sponsorEntries
     .filter((sponsor) => sponsor.data.level !== "Title Sponsor")
-    .reduce<Map<string, typeof sponsorEntries>>((levels, sponsor) => {
-      const list = levels.get(sponsor.data.level) ?? [];
-      list.push(sponsor);
-      levels.set(sponsor.data.level, list);
-      return levels;
-    }, new Map()),
+    .map(async (sponsor) => ({
+      sponsor,
+      hasContent: (sponsor.body?.trim().length ?? 0) > 0,
+      Content: (await render(sponsor)).Content,
+    })),
 );
+type OtherSponsor = (typeof otherSponsors)[number];
+const otherLevels = Array.from(
+  otherSponsors.reduce<Map<string, OtherSponsor[]>>((levels, entry) => {
+    const list = levels.get(entry.sponsor.data.level) ?? [];
+    list.push(entry);
+    levels.set(entry.sponsor.data.level, list);
+    return levels;
+  }, new Map()),
+);
+// "Gold Sponsors" → "Gold Sponsor", "Special thanks to" → "Special Thanks".
+// Each level's pill (its heading and the badge in its windows) is a flat colour: tier-<key>.
+function tierKey(level: string) {
+  return (["platinum", "gold", "silver", "bronze"].find((k) =>
+    level.toLowerCase().includes(k),
+  ) ?? "special") as string;
+}
+function pillClass(level: string, size: "lg" | "sm") {
+  const base =
+    size === "lg"
+      ? "inline-block rounded-full px-5 py-1 font-bold text-2xl"
+      : "rounded-full px-4 py-1 font-semibold text-sm";
+  return `${base} tier-pill tier-${tierKey(level)}`;
+}
+function levelLabel(level: string) {
+  if (/^special thanks/i.test(level)) return "Special Thanks";
+  return level.replace(/s$/, "");
+}
 function tierSize(level: string) {
   switch (level) {
     case "Platinum Sponsors":
@@ -149,50 +176,43 @@ function tierSize(level: string) {
             const size = tierSize(level);
             return (
               <div class="mb-16 last:mb-0">
-                <h2 class="mb-8 font-bold text-2xl text-zinc-900">{level}</h2>
+                <h2 class="mb-10 flex items-center gap-6">
+                  <span class={`tier-rule tier-${tierKey(level)}`} />
+                  <span class={pillClass(level, "lg")}>{level}</span>
+                  <span class={`tier-rule tier-${tierKey(level)}`} />
+                </h2>
                 <ul class:list={["grid gap-4 md:gap-6", size.grid]} data-reveal-group>
-                  {sponsors.map(({ data }) => {
-                    const card = [
-                      "flex items-center justify-center rounded-lg border bg-white shadow",
-                      size.card,
-                    ];
-                    const inner = data.logo ? (
-                      <img
-                        src={data.logo}
-                        alt={data.name}
+                  {sponsors.map(({ sponsor: { data } }) => (
+                    <li data-reveal-item>
+                      <button
+                        type="button"
+                        data-sponsor-open={`sponsor-${data.id}`}
+                        aria-haspopup="dialog"
+                        aria-label={`About ${data.name}`}
                         class:list={[
-                          "w-auto max-w-full object-contain",
-                          size.logo,
-                          data.logoInverted && "invert",
+                                                    "flex w-full cursor-pointer items-center justify-center rounded-lg border bg-white shadow transition-all hover:-translate-y-1 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-tbre-blue focus-visible:outline-offset-2",
+                          size.card,
                         ]}
-                        loading="lazy"
-                      />
-                    ) : (
-                      <span class="text-center font-semibold text-zinc-900">
-                        {data.name}
-                      </span>
-                    );
-                    return (
-                      <li data-reveal-item>
-                        {data.link ? (
-                          <a
-                            href={data.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            title={`Visit ${data.name}`}
+                      >
+                        {data.logo ? (
+                          <img
+                            src={data.logo}
+                            alt=""
                             class:list={[
-                              card,
-                              "transition-all hover:-translate-y-1 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-tbre-blue focus-visible:outline-offset-2",
+                              "w-auto max-w-full object-contain",
+                              size.logo,
+                              data.logoInverted && "invert",
                             ]}
-                          >
-                            {inner}
-                          </a>
+                            loading="lazy"
+                          />
                         ) : (
-                          <div class:list={card}>{inner}</div>
+                          <span class="text-center font-semibold text-zinc-900">
+                            {data.name}
+                          </span>
                         )}
-                      </li>
-                    );
-                  })}
+                      </button>
+                    </li>
+                  ))}
                 </ul>
               </div>
             );
@@ -200,5 +220,147 @@ function tierSize(level: string) {
         }
       </div>
     </section>
+
+    {
+      otherSponsors.map(({ sponsor: { data }, hasContent, Content }) => (
+        <dialog
+          id={`sponsor-${data.id}`}
+          class="sponsor-dialog"
+          aria-labelledby={`sponsor-${data.id}-title`}
+        >
+          <div class="relative grid max-h-[inherit] overflow-y-auto md:grid-cols-[2fr_3fr]">
+            <button
+              type="button"
+              data-sponsor-close
+              aria-label="Close"
+              class="absolute top-3 right-3 z-10 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 focus-visible:outline-2 focus-visible:outline-tbre-blue"
+            >
+              <X class="h-5 w-5" />
+            </button>
+            <div class="flex flex-col items-center justify-center gap-6 border-b bg-zinc-50 px-12 pt-12 pb-8 md:border-r md:border-b-0 md:p-10">
+              {data.logo ? (
+                <img
+                  src={data.logo}
+                  alt={data.name}
+                  class:list={[
+                    "max-h-20 w-auto max-w-full object-contain md:max-h-32",
+                    data.logoInverted && "invert",
+                  ]}
+                  loading="lazy"
+                />
+              ) : (
+                <p class="text-center font-bold text-2xl text-zinc-900">{data.name}</p>
+              )}
+              <span class={pillClass(data.level, "sm")}>
+                {levelLabel(data.level)}
+              </span>
+            </div>
+            <div class="flex flex-col p-8 md:p-10">
+              <h2
+                id={`sponsor-${data.id}-title`}
+                class="mb-4 pr-8 font-bold text-2xl text-zinc-900 tracking-tight"
+              >
+                About {data.name}
+              </h2>
+              <div class="rich-text mb-8 text-zinc-600 leading-relaxed">
+                {hasContent ? (
+                  <Content />
+                ) : (
+                  <p>
+                    We are grateful to {data.name} for supporting Team Bath Racing
+                    Electric.
+                  </p>
+                )}
+              </div>
+              {data.link && (
+                <ButtonLink href={data.link} external class="mt-auto self-start">
+                  Visit {data.name}
+                  <ArrowRight class="h-4 w-4" />
+                </ButtonLink>
+              )}
+            </div>
+          </div>
+        </dialog>
+      ))
+    }
   </div>
 </BaseLayout>
+
+<style is:global>
+  /* Each level's flat colour: its heading pill, the lines either side, its window badge. */
+  .tier-platinum { --tier: #7f93a8; }
+  .tier-gold { --tier: #f2b705; }
+  .tier-silver { --tier: #9aa3ad; }
+  .tier-bronze { --tier: #d9822b; }
+  .tier-special { --tier: var(--color-tbre-blue); }
+  .tier-pill {
+    color: #fff;
+    background-color: var(--tier);
+  }
+  /* The only gradients: the lines fading out towards the sides. */
+  .tier-rule {
+    flex: 1;
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, var(--tier));
+  }
+  .tier-rule:last-child {
+    background: linear-gradient(90deg, var(--tier), transparent);
+  }
+</style>
+
+<style>
+  .sponsor-dialog {
+    margin: auto;
+    padding: 0;
+    width: min(56rem, calc(100% - 2rem));
+    max-height: calc(100dvh - 2rem);
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background: #fff;
+    box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.35);
+  }
+  .sponsor-dialog::backdrop {
+    background: rgb(0 0 0 / 0.6);
+  }
+  :global(html:has(.sponsor-dialog[open])) {
+    overflow: hidden;
+  }
+</style>
+
+<script>
+  // Each card opens its sponsor's window, growing out of the card that was clicked.
+  // Esc, the close button and a click outside the window close it.
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+  for (const card of document.querySelectorAll<HTMLElement>("[data-sponsor-open]")) {
+    card.addEventListener("click", () => {
+      const dialog = document.getElementById(card.dataset.sponsorOpen ?? "");
+      if (!(dialog instanceof HTMLDialogElement)) return;
+      dialog.showModal();
+      if (reduceMotion.matches) return;
+      const from = card.getBoundingClientRect();
+      const to = dialog.getBoundingClientRect();
+      const dx = from.left + from.width / 2 - (to.left + to.width / 2);
+      const dy = from.top + from.height / 2 - (to.top + to.height / 2);
+      dialog.animate(
+        [
+          {
+            transform: `translate(${dx}px, ${dy}px) scale(${from.width / to.width}, ${from.height / to.height})`,
+            opacity: 0.4,
+          },
+          { transform: "none", opacity: 1 },
+        ],
+        { duration: 280, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" },
+      );
+    });
+  }
+
+  for (const dialog of document.querySelectorAll<HTMLDialogElement>(".sponsor-dialog")) {
+    dialog.addEventListener("click", (event) => {
+      const target = event.target as HTMLElement;
+      // The window has no padding, so a click on the <dialog> itself is on the backdrop.
+      if (target === dialog || target.closest("[data-sponsor-close]")) dialog.close();
+    });
+  }
+</script>

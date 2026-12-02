@@ -3,7 +3,7 @@ id: frewer
 season: 2026
 name: Frewer Engineering
 level: Silver Sponsors
-logo: /sponsors/2026/frewer.png
+logo: /sponsors/2026/frewer.svg
 link: https://frewer-engineering.com/
 logoInverted: false
 active: true
