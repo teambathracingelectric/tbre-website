@@ -2,7 +2,9 @@
 season: 2027
 category: TBReAI
 name: Sara Alkhalili
-role: AI Mechanical Lead
+role: Mechanical Lead
+image: /team/2027/Sara_Alkhalili.png
 lead: false
+order: 9
 active: true
 ---
