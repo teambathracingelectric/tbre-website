@@ -38,6 +38,20 @@ const otherLevels = Array.from(
   }, new Map()),
 );
 // "Gold Sponsors" → "Gold Sponsor", "Special thanks to" → "Special Thanks".
+// Each level's colour, for the pill round its heading and the badge in its windows:
+// the border in the metal's colour, darker text so it reads on white, a light tint behind.
+function levelColour(level: string) {
+  const [border, text, tint] = /platinum/i.test(level)
+    ? ["#8e9aa6", "#4b5763", "#eef1f4"]
+    : /gold/i.test(level)
+      ? ["#d4a72c", "#7d5f00", "#fbf5e1"]
+      : /silver/i.test(level)
+        ? ["#a7abb0", "#575c61", "#f3f4f5"]
+        : /bronze/i.test(level)
+          ? ["#b8763a", "#84491a", "#f8ece1"]
+          : ["var(--color-tbre-blue)", "var(--color-tbre-blue)", "#e8eff7"];
+  return `border-color: ${border}; color: ${text}; background-color: ${tint};`;
+}
 function levelLabel(level: string) {
   if (/^special thanks/i.test(level)) return "Special Thanks";
   return level.replace(/s$/, "");
@@ -163,7 +177,14 @@ function tierSize(level: string) {
             const size = tierSize(level);
             return (
               <div class="mb-16 last:mb-0">
-                <h2 class="mb-8 font-bold text-2xl text-zinc-900">{level}</h2>
+                <h2 class="mb-8">
+                  <span
+                    class="inline-block rounded-full border-2 px-5 py-1 font-bold text-2xl"
+                    style={levelColour(level)}
+                  >
+                    {level}
+                  </span>
+                </h2>
                 <ul class:list={["grid gap-4 md:gap-6", size.grid]} data-reveal-group>
                   {sponsors.map(({ sponsor: { data } }) => (
                     <li data-reveal-item>
@@ -234,7 +255,10 @@ function tierSize(level: string) {
               ) : (
                 <p class="text-center font-bold text-2xl text-zinc-900">{data.name}</p>
               )}
-              <span class="rounded-full bg-tbre-blue/10 px-4 py-1 font-semibold text-sm text-tbre-blue">
+              <span
+                class="rounded-full border-2 px-4 py-1 font-semibold text-sm"
+                style={levelColour(data.level)}
+              >
                 {levelLabel(data.level)}
               </span>
             </div>
