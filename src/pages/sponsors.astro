@@ -331,36 +331,42 @@ function tierSize(level: string) {
 <script>
   // Each card opens its sponsor's window, growing out of the card that was clicked.
   // Esc, the close button and a click outside the window close it.
+  // Set up on every page load: the site's ClientRouter swaps pages without reloading,
+  // so a script that ran once would leave the cards of a revisited page dead.
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
-  for (const card of document.querySelectorAll<HTMLElement>("[data-sponsor-open]")) {
-    card.addEventListener("click", () => {
-      const dialog = document.getElementById(card.dataset.sponsorOpen ?? "");
-      if (!(dialog instanceof HTMLDialogElement)) return;
-      dialog.showModal();
-      if (reduceMotion.matches) return;
-      const from = card.getBoundingClientRect();
-      const to = dialog.getBoundingClientRect();
-      const dx = from.left + from.width / 2 - (to.left + to.width / 2);
-      const dy = from.top + from.height / 2 - (to.top + to.height / 2);
-      dialog.animate(
-        [
-          {
-            transform: `translate(${dx}px, ${dy}px) scale(${from.width / to.width}, ${from.height / to.height})`,
-            opacity: 0.4,
-          },
-          { transform: "none", opacity: 1 },
-        ],
-        { duration: 280, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" },
-      );
-    });
+  function initSponsorWindows() {
+    for (const card of document.querySelectorAll<HTMLElement>("[data-sponsor-open]")) {
+      card.addEventListener("click", () => {
+        const dialog = document.getElementById(card.dataset.sponsorOpen ?? "");
+        if (!(dialog instanceof HTMLDialogElement)) return;
+        dialog.showModal();
+        if (reduceMotion.matches) return;
+        const from = card.getBoundingClientRect();
+        const to = dialog.getBoundingClientRect();
+        const dx = from.left + from.width / 2 - (to.left + to.width / 2);
+        const dy = from.top + from.height / 2 - (to.top + to.height / 2);
+        dialog.animate(
+          [
+            {
+              transform: `translate(${dx}px, ${dy}px) scale(${from.width / to.width}, ${from.height / to.height})`,
+              opacity: 0.4,
+            },
+            { transform: "none", opacity: 1 },
+          ],
+          { duration: 280, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" },
+        );
+      });
+    }
+
+    for (const dialog of document.querySelectorAll<HTMLDialogElement>(".sponsor-dialog")) {
+      dialog.addEventListener("click", (event) => {
+        const target = event.target as HTMLElement;
+        // The window has no padding, so a click on the <dialog> itself is on the backdrop.
+        if (target === dialog || target.closest("[data-sponsor-close]")) dialog.close();
+      });
+    }
   }
 
-  for (const dialog of document.querySelectorAll<HTMLDialogElement>(".sponsor-dialog")) {
-    dialog.addEventListener("click", (event) => {
-      const target = event.target as HTMLElement;
-      // The window has no padding, so a click on the <dialog> itself is on the backdrop.
-      if (target === dialog || target.closest("[data-sponsor-close]")) dialog.close();
-    });
-  }
+  document.addEventListener("astro:page-load", initSponsorWindows);
 </script>
