@@ -6,6 +6,7 @@ import {
   getSponsorsBySeason,
   getTeamBySeason,
   getTeamSeasons,
+  leadTag,
 } from "@/lib/content";
 import { formatDate } from "@/utils";
 
@@ -166,7 +167,9 @@ export async function buildLlmsFullTxt(site: URL | undefined): Promise<string> {
         "",
         ...category.members.map((member) => {
           const role = member.data.role ? ` — ${member.data.role}` : "";
-          const lead = member.data.lead ? " (Lead)" : "";
+          const lead = member.data.lead
+            ? ` (${leadTag(member.data.season)})`
+            : "";
           return `- ${member.data.name}${role}${lead}`;
         }),
       );

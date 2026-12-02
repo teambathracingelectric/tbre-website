@@ -54,13 +54,26 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
+      # Previews go to a separate Worker, tbre-website-preview (wrangler.jsonc env "preview"),
+      # without the adopt-a-cell Durable Object: Cloudflare makes no preview URLs for a Worker
+      # that has one.
       - run: pnpm build
+        env:
+          CLOUDFLARE_ENV: preview
 
       - name: Upload preview version
         id: upload
         run: |
           set -o pipefail
-          pnpm exec wrangler versions upload 2>&1 | tee wrangler-output.txt
+          # The first preview creates the Worker (no domain, workers.dev off: only preview URLs).
+          if ! pnpm exec wrangler versions upload 2>&1 | tee wrangler-output.txt; then
+            if grep -qiE "does not (yet )?exist|10007" wrangler-output.txt; then
+              pnpm exec wrangler deploy
+              pnpm exec wrangler versions upload 2>&1 | tee wrangler-output.txt
+            else
+              exit 1
+            fi
+          fi
           url="$(grep -oP 'Version Preview URL:\s*\K\S+' wrangler-output.txt | head -n1 || true)"
           if [ -z "$url" ]; then
             echo "::error::Could not find a preview URL in the wrangler output"

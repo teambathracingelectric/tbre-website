@@ -27,5 +27,21 @@
   },
   "workers_dev": false,
   "preview_urls": true,
-  "routes": [{ "pattern": "teambathracingelectric.com", "custom_domain": true }]
+  "routes": [
+    { "pattern": "teambathracingelectric.com", "custom_domain": true }
+  ],
+  // PR previews (CI's Preview job builds with CLOUDFLARE_ENV=preview). A separate Worker with no
+  // domain and no Durable Object, because Cloudflare makes no preview URLs for a Worker that has
+  // one. Never deploy production with this environment.
+  "env": {
+    "preview": {
+      "name": "tbre-website-preview",
+      "main": "./src/worker-preview.ts",
+      "routes": [],
+      "migrations": [],
+      "workers_dev": false,
+      "preview_urls": true,
+      "vars": { "KOFI_CELL_PRODUCT": "https://ko-fi.com/s/5915de60c9" }
+    }
+  }
 }
