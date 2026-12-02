@@ -3,7 +3,7 @@ id: llewellins-gears
 season: 2026
 name: Llewellins Gears
 level: Title Sponsor
-logo: /sponsors/2026/llewellins-gears.png
+logo: /sponsors/2026/llewellins-gears.svg
 link: https://llewellinsgears.co.uk/
 active: true
 order: 0

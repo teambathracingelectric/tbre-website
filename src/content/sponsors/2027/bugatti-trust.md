@@ -3,7 +3,7 @@ id: bugatti-trust
 season: 2027
 name: The Bugatti Trust
 level: Special thanks to
-logo: /sponsors/2026/bugatti-trust.png
+logo: /sponsors/2026/bugatti-trust.svg
 link: https://bugatti-trust.co.uk
 logoInverted: false
 active: true

@@ -38,10 +38,6 @@ const COPIES = 4;
                     class:list={[
                       "h-12 w-auto max-w-56 object-contain",
                       data.logoInverted && "invert",
-                      // Stacked logos (emblem above the name) get a taller slot, so their
-                      // names read at about the same size as the others'.
-                      ["Procter & Chester", "Llewellins Gears"].includes(data.name) &&
-                        "h-18",
                     ]}
                     decoding="async"
                   />
