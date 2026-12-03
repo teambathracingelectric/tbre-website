@@ -75,12 +75,16 @@
       running.push(
         startSnow(canvas, {
           ...SNOW.screen,
-          // Below the navbar, down to the middle of the drift it piles into.
-          bounds: () => {
+          // The snow scrolls with the page: it falls from the top of the page into the
+          // middle of the drift, and shows below the navbar.
+          field: () => {
             const drift = floor?.getBoundingClientRect();
             return {
-              top: header?.getBoundingClientRect().bottom ?? 0,
-              bottom: drift ? drift.top + drift.height * 0.55 : Number.POSITIVE_INFINITY,
+              height: drift
+                ? drift.top + window.scrollY + drift.height * 0.55
+                : window.innerHeight,
+              offset: window.scrollY,
+              clipTop: header?.getBoundingClientRect().bottom ?? 0,
             };
           },
         }),

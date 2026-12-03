@@ -13,10 +13,12 @@ export type SnowOptions = {
   speed: [number, number];
   opacity?: [number, number];
   /**
-   * The band of the canvas (in its CSS px) that snow shows in, checked every frame.
-   * Flakes that reach the bottom start again at the top. Defaults to the whole canvas.
+   * Lets the snow live in a field taller than the canvas, checked every frame (CSS px):
+   * flakes fall from 0 to `height`, are drawn shifted up by `offset`, and are hidden
+   * above `clipTop` on the canvas. This keeps a fixed canvas's snow scrolling with the
+   * page, still falling while it's out of view. Defaults to the canvas itself.
    */
-  bounds?: () => { top: number; bottom: number };
+  field?: () => { height: number; offset: number; clipTop: number };
 };
 
 type Flake = {
@@ -43,6 +45,7 @@ export function startSnow(
   const opacity = options.opacity ?? [0.6, 1];
   let width = 0;
   let height = 0;
+  let fieldHeight = 0;
   const flakes: Flake[] = [];
   let frame = 0;
   let running = true;
@@ -54,7 +57,7 @@ export function startSnow(
     const t = (r - options.size[0]) / (options.size[1] - options.size[0] || 1);
     return {
       x: rand(0, width),
-      y: anywhere ? rand(0, height) : rand(-20, -r),
+      y: anywhere ? rand(0, fieldHeight) : rand(-20, -r),
       r,
       vy: options.speed[0] + t * (options.speed[1] - options.speed[0]),
       color: pick(options.colors),
@@ -70,7 +73,15 @@ export function startSnow(
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const target = Math.round((width * height * options.density) / 10_000);
+    refill();
+  };
+
+  const currentField = () =>
+    options.field?.() ?? { height, offset: 0, clipTop: 0 };
+
+  const refill = () => {
+    fieldHeight = currentField().height;
+    const target = Math.round((width * fieldHeight * options.density) / 10_000);
     if (flakes.length > target) flakes.length = target;
     while (flakes.length < target) flakes.push(makeFlake(true));
   };
@@ -80,30 +91,40 @@ export function startSnow(
     frame = requestAnimationFrame(draw);
     if (!visible) return;
     ctx.clearRect(0, 0, width, height);
-    const band = options.bounds?.() ?? { top: 0, bottom: height };
-    const floor = Math.min(band.bottom, height);
-    if (floor <= band.top) return;
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(0, band.top, width, floor - band.top);
-    ctx.clip();
+    const field = currentField();
+    if (Math.abs(field.height - fieldHeight) > 1) refill();
 
+    // Every flake keeps falling, on screen or not, so the field is never reset.
     for (const f of flakes) {
       // Straight down, no wind.
       f.y += f.vy;
-      if (f.y - f.r > floor) Object.assign(f, makeFlake(false));
+      if (f.y - f.r > fieldHeight) Object.assign(f, makeFlake(false));
+    }
+
+    const top = Math.max(field.clipTop, 0);
+    const bottom = Math.min(fieldHeight - field.offset, height);
+    if (bottom <= top) return;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, top, width, bottom - top);
+    ctx.clip();
+
+    for (const f of flakes) {
+      const x = f.x;
+      const y = f.y - field.offset;
+      if (y + f.r < top || y - f.r > bottom) continue;
 
       if (options.edge) {
         ctx.globalAlpha = f.alpha * 0.45;
         ctx.fillStyle = options.edge;
         ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r * 0.85, 0, Math.PI * 2);
+        ctx.arc(x, y, f.r * 0.85, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.globalAlpha = f.alpha;
       if (f.r > 2) {
         // Bigger flakes get a soft edge.
-        const glow = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r);
+        const glow = ctx.createRadialGradient(x, y, 0, x, y, f.r);
         glow.addColorStop(0, f.color);
         glow.addColorStop(0.6, f.color);
         glow.addColorStop(1, "rgba(255,255,255,0)");
@@ -112,7 +133,7 @@ export function startSnow(
         ctx.fillStyle = f.color;
       }
       ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r * (options.edge ? 0.7 : 1), 0, Math.PI * 2);
+      ctx.arc(x, y, f.r * (options.edge ? 0.7 : 1), 0, Math.PI * 2);
       ctx.fill();
     }
     ctx.globalAlpha = 1;
