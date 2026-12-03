@@ -1,5 +1,6 @@
 ---
 import { render } from "astro:content";
+import SantaHat from "@/components/SantaHat.astro";
 import {
   DIRECTOR_CATEGORY,
   leadTag,
@@ -80,10 +81,8 @@ const directorEntries = await Promise.all(
             intro && "md:justify-self-end",
           ]}
         >
-        <div
-          class="w-48 overflow-hidden rounded-lg border border-zinc-200 bg-white shadow md:w-60"
-          data-reveal-item
-        >
+        <div class="relative w-48 md:w-60" data-reveal-item>
+        <div class="overflow-hidden rounded-lg border border-zinc-200 bg-white shadow">
           <div class="aspect-[434/600] overflow-hidden">
             <img
               src={member.data.image ?? "/placeholder.png"}
@@ -94,6 +93,10 @@ const directorEntries = await Promise.all(
               ]}
             />
           </div>
+        </div>
+        {member.data.santaHat && (
+          <SantaHat class="absolute top-[-1%] left-[35.5%] w-[38%] rotate-12" />
+        )}
         </div>
         <div class="space-y-1" data-reveal-item>
           <h2 class="font-bold text-2xl text-zinc-900 md:text-3xl">
@@ -157,6 +160,9 @@ const directorEntries = await Promise.all(
                   <span class="absolute top-2 right-2 z-10 rounded-full bg-tbre-blue px-2.5 py-0.5 font-semibold text-white text-xs">
                     {leadTag(member.data.season)}
                   </span>
+                )}
+                {member.data.santaHat && (
+                  <SantaHat class="absolute top-[3%] left-[35.5%] z-10 w-[38%] rotate-12" />
                 )}
                 <img
                   src={member.data.image ?? "/placeholder.png"}

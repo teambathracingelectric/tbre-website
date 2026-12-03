@@ -51,6 +51,8 @@ const team = defineCollection({
     image: publicImagePath.optional(),
     link: z.string().optional(),
     lead: z.boolean().default(false),
+    /** Puts a Santa hat on the photo while the Christmas theme is on (1 Dec to 6 Jan). */
+    santaHat: z.boolean().default(false),
     /** Pins a card's place in its section: lower first, after the tagged leads, before everyone else. */
     order: z.number().int().optional(),
     active: z.boolean().default(true),

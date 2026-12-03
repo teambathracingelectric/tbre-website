@@ -28,7 +28,12 @@ function isActive(href: string) {
 <header
   class="sticky top-0 z-50 w-full border-t-8 border-t-tbre-yellow border-b bg-white"
 >
-  <div class="container mx-auto flex h-30 items-center justify-between px-4">
+  <canvas
+    data-snow="nav"
+    aria-hidden="true"
+    class="xmas-only pointer-events-none absolute inset-0 h-full w-full"
+  ></canvas>
+  <div class="relative container mx-auto flex h-30 items-center justify-between px-4">
     <a
       href="/"
       class="flex items-center space-x-2"
@@ -55,7 +60,7 @@ function isActive(href: string) {
               target={external ? "_blank" : undefined}
               rel={external ? "noopener noreferrer" : undefined}
               aria-current={active ? "page" : undefined}
-              class:list={[
+                      class:list={[
                 "inline-flex items-center gap-1 text-sm font-semibold text-zinc-900 transition-all hover:text-tbre-yellow",
                 active && "text-tbre-yellow",
               ]}

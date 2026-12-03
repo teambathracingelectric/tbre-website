@@ -224,3 +224,30 @@
     transform: translateY(1rem);
   }
 }
+
+/* ---- Christmas theme (see src/components/ChristmasTheme.astro) ---- */
+.xmas-only,
+.xmas-drift {
+  display: none;
+}
+html[data-xmas] .xmas-only,
+html[data-xmas] .xmas-drift {
+  display: block;
+}
+
+/* Snow caps on the home heading (src/lib/christmas/snowcaps.ts). */
+.xmas-snowpile path {
+  fill: #fff;
+  stroke: #b9cce3;
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+.xmas-snowpile {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 0.02em 0.02em rgb(16 40 80 / 0.35));
+}

@@ -8,6 +8,11 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 
 <BaseLayout>
   <div class="min-h-screen bg-white">
+    <canvas
+      data-snow="screen"
+      aria-hidden="true"
+      class="xmas-only pointer-events-none fixed inset-0 z-60 h-full w-full"
+    ></canvas>
     <section class="relative h-screen min-h-150 w-full">
       <img
         src="/car.jpg"
@@ -15,6 +20,18 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
         class="absolute inset-0 h-full w-full object-cover"
       />
       <div class="absolute inset-0 bg-black/50"></div>
+      <svg
+        viewBox="0 0 1440 60"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        data-snow-floor
+        class="xmas-drift pointer-events-none absolute inset-x-0 -bottom-px h-10 w-full md:h-14"
+      >
+        <path
+          d="M0 34 C 120 14 220 40 340 26 C 470 10 560 38 700 28 C 830 18 930 6 1060 24 C 1180 40 1300 14 1440 26 L 1440 60 L 0 60 Z"
+          fill="#fff"
+        />
+      </svg>
       <div class="absolute inset-0 flex items-center justify-center">
         <div
           class="container px-4 text-center"
@@ -25,8 +42,12 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
             class="mb-6 font-bold text-5xl tracking-tighter sm:text-6xl md:text-7xl lg:text-8xl"
             data-reveal-item
           >
-            <span class="text-white">Team Bath Racing</span>{" "}
-            <span class="text-tbre-yellow">Electric</span>
+            {/* Each word gets snow traced onto its letters while the Christmas theme is on. */}
+            <span class="text-white">
+              <span data-snowcap>Team</span> <span data-snowcap>Bath</span>{" "}
+              <span data-snowcap>Racing</span>
+            </span>{" "}
+            <span class="text-tbre-yellow" data-snowcap>Electric</span>
           </h1>
           <p
             class="mx-auto mb-8 max-w-2xl text-pretty text-white text-xl"
