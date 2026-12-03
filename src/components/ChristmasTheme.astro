@@ -1,0 +1,105 @@
+---
+/**
+ * Turns on the Christmas theme from 1 December to 6 January: sets `data-xmas` on <html>
+ * (which shows anything marked `xmas-only` and the variant's CSS in globals.css) and
+ * starts snow on every `<canvas data-snow="hero|nav">`.
+ *
+ * Preview a design with ?xmas=a, ?xmas=b or ?xmas=c; ?xmas=off hides it. The choice
+ * is remembered for the rest of the visit.
+ */
+---
+
+<script>
+  import { resolveXmasVariant, type XmasVariant } from "@/lib/christmas/season";
+  import { type SnowHandle, type SnowOptions, startSnow } from "@/lib/christmas/snow";
+  import { prefersReducedMotion } from "@/lib/motion";
+
+  const STORAGE_KEY = "tbre-xmas";
+  const BLUE = "#105bab";
+  const YELLOW = "#ffc423";
+  const ICE = "#9fb8d6";
+
+  const SNOW: Record<XmasVariant, Record<"hero" | "nav", SnowOptions>> = {
+    // A: light flurry of small specks, like PCM's site.
+    a: {
+      hero: { density: 1.6, shape: "dot", colors: ["#fff"], size: [0.8, 2.4], speed: [0.35, 1.1], opacity: [0.5, 0.95] },
+      nav: { density: 3, shape: "dot", colors: [ICE, BLUE], size: [0.8, 1.8], speed: [0.25, 0.6], opacity: [0.25, 0.55] },
+    },
+    // B: blizzard of soft layered flakes blown by gusts.
+    b: {
+      hero: { density: 3.4, shape: "soft", colors: ["#fff"], size: [1, 6], speed: [0.6, 2.2], wind: 0.5, gusts: true, opacity: [0.45, 0.95] },
+      nav: { density: 5, shape: "soft", colors: [ICE, "#c7d6e8"], size: [1, 3.2], speed: [0.4, 1], wind: 0.4, gusts: true, opacity: [0.45, 0.9] },
+    },
+    // C: slow rotating crystal snowflakes in white and TBRe yellow.
+    c: {
+      hero: { density: 0.55, shape: "crystal", colors: ["#fff", "#fff", "#fff", YELLOW], size: [5, 13], speed: [0.3, 0.9], opacity: [0.55, 0.95] },
+      nav: { density: 0.9, shape: "crystal", colors: [ICE, ICE, YELLOW], size: [3, 6], speed: [0.2, 0.45], opacity: [0.45, 0.85] },
+    },
+  };
+
+  function readStored() {
+    try {
+      return sessionStorage.getItem(STORAGE_KEY);
+    } catch {
+      return null;
+    }
+  }
+
+  function currentVariant(): XmasVariant | null {
+    const param = new URLSearchParams(location.search).get("xmas");
+    if (param) {
+      try {
+        sessionStorage.setItem(STORAGE_KEY, param);
+      } catch {}
+    }
+    return resolveXmasVariant(param, readStored(), new Date());
+  }
+
+  function applyAttribute() {
+    const variant = currentVariant();
+    if (variant) document.documentElement.dataset.xmas = variant;
+    else delete document.documentElement.dataset.xmas;
+    return variant;
+  }
+
+  let running: SnowHandle[] = [];
+  let unbind: (() => void)[] = [];
+
+  function stopAll() {
+    for (const handle of running) handle.stop();
+    for (const off of unbind) off();
+    running = [];
+    unbind = [];
+  }
+
+  function startAll() {
+    stopAll();
+    const variant = applyAttribute();
+    if (!variant || prefersReducedMotion()) return;
+
+    for (const canvas of document.querySelectorAll<HTMLCanvasElement>("canvas[data-snow]")) {
+      const kind = canvas.dataset.snow === "nav" ? "nav" : "hero";
+      const handle = startSnow(canvas, SNOW[variant][kind]);
+      running.push(handle);
+
+      // C: menu items shake off a puff of snowflakes when hovered.
+      if (variant === "c" && kind === "nav") {
+        for (const link of document.querySelectorAll<HTMLElement>("[data-xmas-cap]")) {
+          const onEnter = () => {
+            const box = canvas.getBoundingClientRect();
+            const item = link.getBoundingClientRect();
+            handle.burst(item.left + item.width / 2 - box.left, item.top - box.top, 7);
+          };
+          link.addEventListener("mouseenter", onEnter);
+          unbind.push(() => link.removeEventListener("mouseenter", onEnter));
+        }
+      }
+    }
+  }
+
+  applyAttribute();
+  // ClientRouter copies the new page's <html> attributes over ours, so put it back before paint.
+  document.addEventListener("astro:after-swap", applyAttribute);
+  document.addEventListener("astro:before-swap", stopAll);
+  document.addEventListener("astro:page-load", startAll);
+</script>

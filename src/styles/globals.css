@@ -224,3 +224,56 @@
     transform: translateY(1rem);
   }
 }
+
+/* ---- Christmas theme (see src/components/ChristmasTheme.astro) ---- */
+.xmas-only,
+.xmas-drift {
+  display: none;
+}
+html[data-xmas] .xmas-only {
+  display: block;
+}
+html[data-xmas="a"] .xmas-drift,
+html[data-xmas="b"] .xmas-drift {
+  display: block;
+}
+
+/* A: lumpy snow caps sitting on the logo and each menu item. */
+html[data-xmas="a"] [data-xmas-cap] {
+  position: relative;
+}
+html[data-xmas="a"] [data-xmas-cap]::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  right: -6px;
+  top: -11px;
+  height: 12px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 14' preserveAspectRatio='none'%3E%3Cpath d='M2 13 C 0 7 6 4 11 6 C 14 1 22 1 26 5 C 31 2 38 3 41 7 C 47 2 55 1 60 6 C 64 3 72 2 76 6 C 81 2 90 3 92 8 C 97 7 100 10 98 13 Z' fill='%23fff' stroke='%23b9cce3' stroke-width='1.4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  filter: drop-shadow(0 1px 1px rgb(16 91 171 / 0.18));
+  pointer-events: none;
+}
+/* The logo is a fixed 200px wide; this sits the cap on its "University of Bath" box. */
+html[data-xmas="a"] header > div > a[data-xmas-cap]::before {
+  top: 8px;
+  left: 56px;
+  right: 18px;
+  height: 14px;
+}
+
+/* B: snow settled along the bottom edge of the navbar. */
+html[data-xmas="b"] .xmas-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -9px;
+  height: 12px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12'%3E%3Cpath d='M0 0 H120 V3 C 112 3 110 9 102 9 C 95 9 94 5 88 5 C 80 5 79 11 70 11 C 62 11 61 4 54 4 C 47 4 46 8 38 8 C 30 8 29 3 22 3 C 14 3 12 10 6 10 C 2 10 0 6 0 3 Z' fill='%23fff' stroke='%23b9cce3' stroke-width='1'/%3E%3C/svg%3E")
+    0 0 / 120px 12px repeat-x;
+  filter: drop-shadow(0 2px 2px rgb(16 91 171 / 0.15));
+  pointer-events: none;
+}

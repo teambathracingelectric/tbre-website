@@ -15,6 +15,22 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
         class="absolute inset-0 h-full w-full object-cover"
       />
       <div class="absolute inset-0 bg-black/50"></div>
+      <canvas
+        data-snow="hero"
+        aria-hidden="true"
+        class="xmas-only pointer-events-none absolute inset-0 h-full w-full"
+      ></canvas>
+      <svg
+        viewBox="0 0 1440 60"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        class="xmas-drift pointer-events-none absolute inset-x-0 -bottom-px h-10 w-full md:h-14"
+      >
+        <path
+          d="M0 34 C 120 14 220 40 340 26 C 470 10 560 38 700 28 C 830 18 930 6 1060 24 C 1180 40 1300 14 1440 26 L 1440 60 L 0 60 Z"
+          fill="#fff"
+        />
+      </svg>
       <div class="absolute inset-0 flex items-center justify-center">
         <div
           class="container px-4 text-center"
