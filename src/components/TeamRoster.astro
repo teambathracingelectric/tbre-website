@@ -145,9 +145,9 @@ const directorEntries = await Promise.all(
             <article
               class:list={[
                 "overflow-hidden rounded-lg bg-white shadow transition-all hover:-translate-y-1 hover:shadow-lg",
-                // Directors get a yellow edge with a soft glow so their cards stand out in the row.
+                // Directors get a yellow border so their cards stand out in the row.
                 member.data.lead
-                  ? "border-2 border-tbre-yellow ring-4 ring-tbre-yellow/30"
+                  ? "border-2 border-tbre-yellow"
                   : "border border-zinc-200",
               ]}
               data-reveal-item
