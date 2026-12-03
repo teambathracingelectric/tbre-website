@@ -67,8 +67,8 @@ export const DIRECTOR_CATEGORY = "Head of TBRe";
 const TEAM_CATEGORY_ORDER = [
   DIRECTOR_CATEGORY,
   "TBRe Technical",
-  "TBReAI",
   "Business Operations",
+  "TBReAI",
 ];
 
 function teamCategoryRank(category: string) {
