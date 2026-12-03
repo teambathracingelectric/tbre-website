@@ -3,7 +3,7 @@ id: procter-chester
 season: 2026
 name: Procter & Chester
 level: Platinum Sponsors
-logo: /sponsors/2026/PCM_Secondary_Logo_Green_Enlarged.png
+logo: /sponsors/2026/procter-chester.svg
 link: https://www.pcm-uk.com/
 active: true
 order: 3006

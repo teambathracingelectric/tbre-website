@@ -40,8 +40,7 @@ const COPIES = 4;
                       data.logoInverted && "invert",
                       // Stacked logos (emblem above the name) get a taller slot, so their
                       // names read at about the same size as the others'.
-                      ["Procter & Chester", "Llewellins Gears"].includes(data.name) &&
-                        "h-18",
+                      data.name === "Llewellins Gears" && "h-18",
                     ]}
                     decoding="async"
                   />
@@ -102,8 +101,16 @@ const COPIES = 4;
     align-items: center;
     padding-right: clamp(3rem, 6vw, 5rem);
   }
-  .sponsor-wheel:hover .sponsor-wheel-group,
-  .sponsor-wheel:focus-within .sponsor-wheel-group {
+  /* Pause while a mouse is over the strip, or while a logo has keyboard focus. Not on
+     :focus-within: clicking a logo leaves focus on its link, so the strip stayed paused
+     after coming back from the sponsor's site. Not :hover on touch screens either, where
+     a tap leaves :hover stuck on. */
+  @media (hover: hover) {
+    .sponsor-wheel:hover .sponsor-wheel-group {
+      animation-play-state: paused;
+    }
+  }
+  .sponsor-wheel:has(a:focus-visible) .sponsor-wheel-group {
     animation-play-state: paused;
   }
   @keyframes sponsor-wheel {
@@ -138,19 +145,29 @@ const COPIES = 4;
 
 <script>
   // Set the loop's duration from one copy's width, so the logos move at --speed px/s.
-  for (const wheel of document.querySelectorAll<HTMLElement>(
-    "[data-sponsor-wheel]",
-  )) {
-    const group = wheel.querySelector<HTMLElement>(".sponsor-wheel-group");
-    if (!group) continue;
-    const update = () => {
-      const speed = Number.parseFloat(
-        getComputedStyle(wheel).getPropertyValue("--speed"),
-      );
-      if (group.offsetWidth && speed > 0)
-        wheel.style.setProperty("--duration", `${group.offsetWidth / speed}s`);
-    };
-    new ResizeObserver(update).observe(group);
-    update();
+  // Run on every page load: the site's ClientRouter swaps pages without reloading.
+  function initSponsorWheels() {
+    for (const wheel of document.querySelectorAll<HTMLElement>(
+      "[data-sponsor-wheel]",
+    )) {
+      const group = wheel.querySelector<HTMLElement>(".sponsor-wheel-group");
+      if (!group) continue;
+      const update = () => {
+        const speed = Number.parseFloat(
+          getComputedStyle(wheel).getPropertyValue("--speed"),
+        );
+        if (group.offsetWidth && speed > 0)
+          wheel.style.setProperty("--duration", `${group.offsetWidth / speed}s`);
+      };
+      new ResizeObserver(update).observe(group);
+      update();
+      // A logo opens the sponsor's site in a new tab. Drop focus from the link, so the
+      // strip is moving again when the visitor comes back.
+      wheel.addEventListener("click", (event) => {
+        (event.target as HTMLElement).closest("a")?.blur();
+      });
+    }
   }
+
+  document.addEventListener("astro:page-load", initSponsorWheels);
 </script>

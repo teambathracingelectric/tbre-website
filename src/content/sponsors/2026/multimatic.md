@@ -3,7 +3,7 @@ id: multimatic
 season: 2026
 name: Multimatic
 level: Special thanks to
-logo: /sponsors/2026/multimatic.png
+logo: /sponsors/2026/multimatic.svg
 link: https://multimatic.com
 logoInverted: false
 active: true

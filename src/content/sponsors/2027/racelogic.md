@@ -3,7 +3,7 @@ id: racelogic
 season: 2027
 name: Racelogic
 level: Gold Sponsors
-logo: /sponsors/2026/racelogic.webp
+logo: /sponsors/2026/racelogic.svg
 link: https://www.racelogic.co.uk
 active: true
 order: 3007

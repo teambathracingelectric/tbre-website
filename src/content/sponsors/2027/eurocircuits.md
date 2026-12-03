@@ -3,7 +3,7 @@ id: eurocircuits
 season: 2027
 name: Eurocircuits
 level: Silver Sponsors
-logo: /sponsors/2026/eurocircuits.png
+logo: /sponsors/2026/eurocircuits.svg
 link: https://www.eurocircuits.com/
 active: true
 order: 4005

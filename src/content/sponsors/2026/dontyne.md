@@ -3,7 +3,7 @@ id: dontyne
 season: 2026
 name: Dontyne
 level: Gold Sponsors
-logo: /sponsors/2026/dontyne.png
+logo: /sponsors/2026/dontyne.svg
 link: https://dontynesystems.com
 active: true
 order: 3004

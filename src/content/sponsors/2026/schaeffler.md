@@ -3,7 +3,7 @@ id: schaeffler
 season: 2026
 name: Schaeffler
 level: Gold Sponsors
-logo: /sponsors/2026/schaeffler.png
+logo: /sponsors/2026/schaeffler.svg
 link: https://www.schaeffler.co.uk
 active: true
 order: 3008
