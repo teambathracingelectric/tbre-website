@@ -25,7 +25,7 @@ members:
     image: "/autonomous/Panteha.png"
 
   - name: "Sara Alkhalili"
-    role: "Mechanical Lead & Technical Coordinator"
+    role: "Mechanical Lead"
     image: "/autonomous/Sara.png"
 
 paragraphs:

@@ -88,7 +88,10 @@ const directorEntries = await Promise.all(
             <img
               src={member.data.image ?? "/placeholder.png"}
               alt={member.data.name}
-              class="h-full w-full object-cover"
+              class:list={[
+                "h-full w-full",
+                member.data.image ? "object-cover" : "object-contain p-8",
+              ]}
             />
           </div>
         </div>
@@ -152,7 +155,11 @@ const directorEntries = await Promise.all(
                 <img
                   src={member.data.image ?? "/placeholder.png"}
                   alt={member.data.name}
-                  class="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
+                  class:list={[
+                    "h-full w-full transition-transform duration-300 hover:scale-105",
+                    // The placeholder is the square logo: show all of it rather than cropping its sides.
+                    member.data.image ? "object-cover" : "object-contain p-6",
+                  ]}
                   loading="lazy"
                 />
               </div>
