@@ -235,33 +235,13 @@ html[data-xmas] .xmas-drift {
   display: block;
 }
 
-/* Snow building up on the "Electric" heading over the first few seconds. */
+/* Snow resting on the "Electric" heading. */
 .xmas-snowpile path {
   fill: #fff;
   stroke: #b9cce3;
   stroke-width: 1.5px;
   vector-effect: non-scaling-stroke;
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
 }
 .xmas-snowpile {
   filter: drop-shadow(0 0.02em 0.02em rgb(16 40 80 / 0.35));
-}
-@media (prefers-reduced-motion: no-preference) {
-  .xmas-snowpile path {
-    animation: xmas-gather 9s cubic-bezier(0.3, 0.6, 0.4, 1) both;
-    animation-delay: calc(var(--i) * 0.45s + 1s);
-  }
-}
-@keyframes xmas-gather {
-  from {
-    transform: scaleY(0.05);
-    opacity: 0;
-  }
-  15% {
-    opacity: 1;
-  }
-  to {
-    transform: scaleY(1);
-  }
 }
