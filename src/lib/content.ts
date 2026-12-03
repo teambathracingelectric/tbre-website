@@ -106,11 +106,12 @@ export function leadTag(season: number) {
 function sortTeamMembers(a: TeamEntry, b: TeamEntry) {
   if (a.data.lead && !b.data.lead) return -1;
   if (!a.data.lead && b.data.lead) return 1;
+  // Members with a photo come before those showing the placeholder.
+  if (a.data.image && !b.data.image) return -1;
+  if (!a.data.image && b.data.image) return 1;
   const ao = a.data.order ?? Number.POSITIVE_INFINITY;
   const bo = b.data.order ?? Number.POSITIVE_INFINITY;
   if (ao !== bo) return ao < bo ? -1 : 1;
-  if (a.data.image && !b.data.image) return -1;
-  if (!a.data.image && b.data.image) return 1;
   const nameOrder = a.data.name.localeCompare(b.data.name, "en-GB", {
     sensitivity: "base",
   });
