@@ -8,6 +8,11 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 
 <BaseLayout>
   <div class="min-h-screen bg-white">
+    <canvas
+      data-snow="screen"
+      aria-hidden="true"
+      class="xmas-only pointer-events-none fixed inset-0 z-60 h-full w-full"
+    ></canvas>
     <section class="relative h-screen min-h-150 w-full">
       <img
         src="/car.jpg"
@@ -15,11 +20,6 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
         class="absolute inset-0 h-full w-full object-cover"
       />
       <div class="absolute inset-0 bg-black/50"></div>
-      <canvas
-        data-snow="hero"
-        aria-hidden="true"
-        class="xmas-only pointer-events-none absolute inset-0 h-full w-full"
-      ></canvas>
       <svg
         viewBox="0 0 1440 60"
         preserveAspectRatio="none"
@@ -42,7 +42,22 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
             data-reveal-item
           >
             <span class="text-white">Team Bath Racing</span>{" "}
-            <span class="text-tbre-yellow">Electric</span>
+            {/* The snow pile is measured against Poppins Bold; keep "Electric" tight to its tags. */}
+            <span class="relative text-tbre-yellow">Electric<svg
+              viewBox="0 0 3391 1052"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              class="xmas-only xmas-snowpile pointer-events-none absolute top-0 left-0 h-[1.052em] w-full overflow-visible"
+            >
+              <path d="M40 352 L40 346 Q74 286 108 307 Q142 275 177 297 Q211 261 245 282 Q279 261 313 299 Q348 277 382 304 Q416 282 450 346 Q245 358 40 352 Z" style="--i:0" />
+              <path d="M565 314 L565 308 Q582 250 598 267 Q615 250 632 272 Q648 255 665 308 Q615 320 565 314 Z" style="--i:1" />
+              <path d="M850 528 L850 522 Q884 436 918 456 Q952 420 986 439 Q1020 412 1054 432 Q1088 412 1122 462 Q1156 442 1190 522 Q1020 454 850 528 Z" style="--i:2" />
+              <path d="M1395 528 L1395 522 Q1428 446 1460 464 Q1492 417 1525 436 Q1558 410 1590 428 Q1622 410 1655 464 Q1688 445 1720 522 Q1558 454 1395 528 Z" style="--i:3" />
+              <path d="M1920 360 L1920 354 Q1940 303 1960 318 Q1980 297 2000 313 Q2020 297 2040 354 Q1980 366 1920 360 Z" style="--i:4" />
+              <path d="M2255 505 L2255 499 Q2286 423 2316 441 Q2347 416 2378 434 Q2408 416 2439 449 Q2469 431 2500 499 Q2378 481 2255 505 Z" style="--i:5" />
+              <path d="M2648 278 L2648 272 Q2669 191 2690 205 Q2712 191 2733 218 Q2754 203 2775 272 Q2712 234 2648 278 Z" style="--i:6" />
+              <path d="M2930 528 L2930 522 Q2963 433 2996 452 Q3029 417 3062 436 Q3095 417 3128 439 Q3161 420 3194 462 Q3227 444 3260 522 Q3095 454 2930 528 Z" style="--i:7" />
+            </svg></span>
           </h1>
           <p
             class="mx-auto mb-8 max-w-2xl text-pretty text-white text-xl"

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { isChristmasSeason, resolveXmasVariant } from "./season.ts";
+import { isChristmasSeason, isXmasOn } from "./season.ts";
 
 const day = (m: number, d: number) => new Date(2026, m - 1, d, 12);
 
@@ -13,21 +13,17 @@ test("the season runs from 1 December to 6 January", () => {
   assert.equal(isChristmasSeason(day(7, 1)), false);
 });
 
-test("a ?xmas= link picks a design, even out of season", () => {
-  assert.equal(resolveXmasVariant("b", null, day(7, 1)), "b");
-  assert.equal(resolveXmasVariant("c", "a", day(12, 10)), "c");
+test("?xmas=on shows it out of season and ?xmas=off hides it in season", () => {
+  assert.equal(isXmasOn("on", null, day(7, 1)), true);
+  assert.equal(isXmasOn("off", "on", day(12, 10)), false);
 });
 
-test("?xmas=off and a remembered 'off' turn it off", () => {
-  assert.equal(resolveXmasVariant("off", "b", day(12, 10)), null);
-  assert.equal(resolveXmasVariant(null, "off", day(12, 10)), null);
+test("a remembered choice is kept between pages", () => {
+  assert.equal(isXmasOn(null, "on", day(7, 1)), true);
+  assert.equal(isXmasOn(null, "off", day(12, 10)), false);
 });
 
-test("a remembered design is kept between pages", () => {
-  assert.equal(resolveXmasVariant(null, "b", day(12, 10)), "b");
-});
-
-test("in season with no choice it shows the default; out of season, nothing", () => {
-  assert.equal(resolveXmasVariant(null, null, day(12, 10)), "a");
-  assert.equal(resolveXmasVariant("zzz", null, day(3, 10)), null);
+test("with no choice it follows the season; unknown values are ignored", () => {
+  assert.equal(isXmasOn(null, null, day(12, 10)), true);
+  assert.equal(isXmasOn("b", null, day(3, 10)), false);
 });

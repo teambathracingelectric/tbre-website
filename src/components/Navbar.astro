@@ -26,7 +26,7 @@ function isActive(href: string) {
 ---
 
 <header
-  class="xmas-header sticky top-0 z-50 w-full border-t-8 border-t-tbre-yellow border-b bg-white"
+  class="sticky top-0 z-50 w-full border-t-8 border-t-tbre-yellow border-b bg-white"
 >
   <canvas
     data-snow="nav"
@@ -36,7 +36,6 @@ function isActive(href: string) {
   <div class="relative container mx-auto flex h-30 items-center justify-between px-4">
     <a
       href="/"
-      data-xmas-cap
       class="flex items-center space-x-2"
       aria-label="Team Bath Racing Electric home"
     >
@@ -61,8 +60,7 @@ function isActive(href: string) {
               target={external ? "_blank" : undefined}
               rel={external ? "noopener noreferrer" : undefined}
               aria-current={active ? "page" : undefined}
-              data-xmas-cap
-              class:list={[
+                      class:list={[
                 "inline-flex items-center gap-1 text-sm font-semibold text-zinc-900 transition-all hover:text-tbre-yellow",
                 active && "text-tbre-yellow",
               ]}
