@@ -2,7 +2,7 @@
 /**
  * Turns on the Christmas theme from 1 December to 6 January: sets `data-xmas` on <html>
  * (which shows anything marked `xmas-only` and the rules at the end of globals.css) and
- * starts snow on every `<canvas data-snow="screen|nav">`. Full-screen snow shows between
+ * traces snow caps onto `[data-snowcap]` words, and starts snow on every `<canvas data-snow="screen|nav">`. Full-screen snow shows between
  * the navbar and the `[data-snow-floor]` drift, so it stops where it piles up; the navbar
  * has its own snow.
  *
@@ -14,6 +14,7 @@
 <script>
   import { isXmasOn } from "@/lib/christmas/season";
   import { type SnowHandle, type SnowOptions, startSnow } from "@/lib/christmas/snow";
+  import { addSnowCaps } from "@/lib/christmas/snowcaps";
   import { prefersReducedMotion } from "@/lib/motion";
 
   const STORAGE_KEY = "tbre-xmas";
@@ -63,7 +64,9 @@
 
   function startAll() {
     stopAll();
-    if (!applyAttribute() || prefersReducedMotion()) return;
+    if (!applyAttribute()) return;
+    addSnowCaps();
+    if (prefersReducedMotion()) return;
 
     const header = document.querySelector("header");
     const floor = document.querySelector("[data-snow-floor]");

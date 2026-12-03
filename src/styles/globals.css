@@ -235,7 +235,7 @@ html[data-xmas] .xmas-drift {
   display: block;
 }
 
-/* Snow resting on the "Electric" heading. */
+/* Snow caps on the home heading (src/lib/christmas/snowcaps.ts). */
 .xmas-snowpile path {
   fill: #fff;
   stroke: #b9cce3;
@@ -243,5 +243,11 @@ html[data-xmas] .xmas-drift {
   vector-effect: non-scaling-stroke;
 }
 .xmas-snowpile {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  overflow: visible;
+  pointer-events: none;
   filter: drop-shadow(0 0.02em 0.02em rgb(16 40 80 / 0.35));
 }
