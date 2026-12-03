@@ -1,4 +1,4 @@
-/** Falling snow drawn on a canvas that fills its parent. */
+/** Snow falling straight down, drawn on a canvas that fills its parent. */
 
 export type SnowOptions = {
   /** Flakes per 10,000 px² of canvas. */
@@ -11,10 +11,6 @@ export type SnowOptions = {
   size: [number, number];
   /** Fall speed range in px per frame at 60 fps. */
   speed: [number, number];
-  /** Steady sideways drift in px per frame. */
-  wind?: number;
-  /** Occasional gusts that push every flake sideways. */
-  gusts?: boolean;
   opacity?: [number, number];
 };
 
@@ -23,8 +19,6 @@ type Flake = {
   y: number;
   r: number;
   vy: number;
-  vx: number;
-  phase: number;
   color: string;
   alpha: number;
 };
@@ -48,9 +42,6 @@ export function startSnow(
   let frame = 0;
   let running = true;
   let visible = true;
-  let gust = 0;
-  let gustTarget = 0;
-  let tick = 0;
 
   const makeFlake = (anywhere: boolean): Flake => {
     const r = rand(options.size[0], options.size[1]);
@@ -61,8 +52,6 @@ export function startSnow(
       y: anywhere ? rand(0, height) : rand(-20, -r),
       r,
       vy: options.speed[0] + t * (options.speed[1] - options.speed[0]),
-      vx: rand(-0.15, 0.15),
-      phase: rand(0, Math.PI * 2),
       color: pick(options.colors),
       alpha: rand(opacity[0], opacity[1]),
     };
@@ -85,25 +74,12 @@ export function startSnow(
     if (!running) return;
     frame = requestAnimationFrame(draw);
     if (!visible) return;
-    tick++;
-    if (options.gusts) {
-      if (tick % 240 === 0)
-        gustTarget = Math.random() < 0.4 ? rand(0.6, 1.6) : 0;
-      gust += (gustTarget - gust) * 0.01;
-    }
-    const wind = (options.wind ?? 0) + gust;
     ctx.clearRect(0, 0, width, height);
 
     for (const f of flakes) {
-      f.phase += 0.01 + f.r * 0.002;
+      // Straight down, no wind.
       f.y += f.vy;
-      f.x += f.vx + wind * (0.5 + f.r / 8) + Math.sin(f.phase) * 0.35;
-
-      if (f.y - f.r > height || f.x < -40 || f.x > width + 40) {
-        Object.assign(f, makeFlake(false));
-        // Wind blows flakes off one side; bring them back in from the other.
-        if (wind > 0.3) f.x = rand(-width * 0.3, width);
-      }
+      if (f.y - f.r > height) Object.assign(f, makeFlake(false));
 
       if (options.edge) {
         ctx.globalAlpha = f.alpha * 0.45;
