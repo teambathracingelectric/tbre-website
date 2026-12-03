@@ -143,7 +143,13 @@ const directorEntries = await Promise.all(
         >
           {category.members.map((member) => (
             <article
-              class="overflow-hidden rounded-lg border border-zinc-200 bg-white shadow transition-all hover:-translate-y-1 hover:shadow-lg"
+              class:list={[
+                "overflow-hidden rounded-lg bg-white shadow transition-all hover:-translate-y-1 hover:shadow-lg",
+                // Directors get a yellow border so their cards stand out in the row.
+                member.data.lead
+                  ? "border-2 border-tbre-yellow"
+                  : "border border-zinc-200",
+              ]}
               data-reveal-item
             >
               <div class="relative aspect-[434/600] overflow-hidden">
