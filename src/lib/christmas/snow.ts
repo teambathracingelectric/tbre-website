@@ -12,6 +12,11 @@ export type SnowOptions = {
   /** Fall speed range in px per frame at 60 fps. */
   speed: [number, number];
   opacity?: [number, number];
+  /**
+   * The band of the canvas (in its CSS px) that snow shows in, checked every frame.
+   * Flakes that reach the bottom start again at the top. Defaults to the whole canvas.
+   */
+  bounds?: () => { top: number; bottom: number };
 };
 
 type Flake = {
@@ -75,11 +80,18 @@ export function startSnow(
     frame = requestAnimationFrame(draw);
     if (!visible) return;
     ctx.clearRect(0, 0, width, height);
+    const band = options.bounds?.() ?? { top: 0, bottom: height };
+    const floor = Math.min(band.bottom, height);
+    if (floor <= band.top) return;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, band.top, width, floor - band.top);
+    ctx.clip();
 
     for (const f of flakes) {
       // Straight down, no wind.
       f.y += f.vy;
-      if (f.y - f.r > height) Object.assign(f, makeFlake(false));
+      if (f.y - f.r > floor) Object.assign(f, makeFlake(false));
 
       if (options.edge) {
         ctx.globalAlpha = f.alpha * 0.45;
@@ -104,6 +116,7 @@ export function startSnow(
       ctx.fill();
     }
     ctx.globalAlpha = 1;
+    ctx.restore();
   };
 
   const resizeObserver = new ResizeObserver(resize);

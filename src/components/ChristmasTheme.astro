@@ -2,8 +2,9 @@
 /**
  * Turns on the Christmas theme from 1 December to 6 January: sets `data-xmas` on <html>
  * (which shows anything marked `xmas-only` and the rules at the end of globals.css) and
- * starts snow on every `<canvas data-snow="screen|nav">`. A page with a full-screen
- * canvas (the home page) skips the navbar one, since the screen snow already covers it.
+ * starts snow on every `<canvas data-snow="screen|nav">`. Full-screen snow shows between
+ * the navbar and the `[data-snow-floor]` drift, so it stops where it piles up; the navbar
+ * has its own snow.
  *
  * Preview it out of season with ?xmas=on, or hide it with ?xmas=off. The choice is
  * remembered for the rest of the visit.
@@ -64,11 +65,26 @@
     stopAll();
     if (!applyAttribute() || prefersReducedMotion()) return;
 
-    const hasScreen = document.querySelector('canvas[data-snow="screen"]');
+    const header = document.querySelector("header");
+    const floor = document.querySelector("[data-snow-floor]");
     for (const canvas of document.querySelectorAll<HTMLCanvasElement>("canvas[data-snow]")) {
-      const kind = canvas.dataset.snow === "screen" ? "screen" : "nav";
-      if (kind === "nav" && hasScreen) continue;
-      running.push(startSnow(canvas, SNOW[kind]));
+      if (canvas.dataset.snow !== "screen") {
+        running.push(startSnow(canvas, SNOW.nav));
+        continue;
+      }
+      running.push(
+        startSnow(canvas, {
+          ...SNOW.screen,
+          // Below the navbar, down to the middle of the drift it piles into.
+          bounds: () => {
+            const drift = floor?.getBoundingClientRect();
+            return {
+              top: header?.getBoundingClientRect().bottom ?? 0,
+              bottom: drift ? drift.top + drift.height * 0.55 : Number.POSITIVE_INFINITY,
+            };
+          },
+        }),
+      );
     }
   }
 
