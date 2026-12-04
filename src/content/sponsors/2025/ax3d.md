@@ -2,7 +2,7 @@
 id: ax3d
 season: 2025
 name: AX3D
-level: Bronze Sponsors
+level: Bronze Partners
 logo: /sponsors/2025/ax3d.avif
 link: https://ax3d.co.uk
 logoInverted: true

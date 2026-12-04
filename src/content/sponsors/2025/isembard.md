@@ -2,7 +2,7 @@
 id: isembard
 season: 2025
 name: Isembard
-level: Silver Sponsors
+level: Silver Partners
 logo: /sponsors/2025/isembard.png
 link: https://isembard.com
 logoInverted: true

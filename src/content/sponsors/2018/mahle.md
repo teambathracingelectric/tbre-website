@@ -2,7 +2,7 @@
 id: mahle
 season: 2018
 name: Mahle
-level: Gold Sponsors
+level: Gold Partners
 logo: /sponsors/2018/mahle.jpg
 link: https://www.mahle.com/
 logoInverted: false

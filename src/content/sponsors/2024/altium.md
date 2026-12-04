@@ -2,7 +2,7 @@
 id: altium
 season: 2024
 name: Altium
-level: Silver Sponsors
+level: Silver Partners
 logo: /sponsors/2024/altium.png
 link: https://altium.com
 logoInverted: true

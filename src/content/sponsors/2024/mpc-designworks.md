@@ -2,7 +2,7 @@
 id: mpc-designworks
 season: 2024
 name: MPC DesignWorks
-level: Platinum Sponsors
+level: Platinum Partners
 logo: /sponsors/2024/mpc.png
 link: https://mpcdesignworks.com
 logoInverted: false

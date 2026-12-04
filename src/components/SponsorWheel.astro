@@ -1,9 +1,9 @@
 ---
 // A continuously scrolling strip of the title and platinum sponsors' logos, built from the
-// sponsors collection (the same entries and logos as /sponsors), so it follows any change there.
+// sponsors collection (the same entries and logos as /partners), so it follows any change there.
 import { getSponsorsBySeason } from "@/lib/content";
 
-const LEVELS = ["Title Sponsor", "Platinum Sponsors"];
+const LEVELS = ["Title Partner", "Platinum Partners"];
 const sponsors = (await getSponsorsBySeason())
   .filter((s) => LEVELS.includes(s.data.level) && s.data.logo)
   .sort(
@@ -24,7 +24,7 @@ const COPIES = 4;
         id="sponsor-wheel-title"
         class="mb-8 text-center font-semibold text-sm text-zinc-500 tracking-[0.2em] uppercase"
       >
-        Our Sponsors
+        Our Partners
       </h2>
       <div class="sponsor-wheel container mx-auto" data-sponsor-wheel>
         <div class="sponsor-wheel-track">

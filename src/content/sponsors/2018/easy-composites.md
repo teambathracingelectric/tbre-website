@@ -2,7 +2,7 @@
 id: easy-composites
 season: 2018
 name: Easy Composites
-level: Bronze Sponsors
+level: Bronze Partners
 logo: /sponsors/2018/easy-composites.jpg
 link: http://www.easycomposites.co.uk/
 logoInverted: false

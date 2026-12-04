@@ -2,7 +2,7 @@
 id: ab-dynamics
 season: 2024
 name: AB Dynamics
-level: Silver Sponsors
+level: Silver Partners
 logo: /sponsors/2024/ab-dynamics.png
 link: https://abdynamics.com/
 logoInverted: false

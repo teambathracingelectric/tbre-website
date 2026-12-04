@@ -2,7 +2,7 @@
 id: igus
 season: 2026
 name: igus
-level: Bronze Sponsors
+level: Bronze Partners
 logo: /sponsors/2026/igus.svg
 link: https://www.igus.co.uk/
 active: true

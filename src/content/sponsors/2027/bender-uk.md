@@ -2,7 +2,7 @@
 id: bender-uk
 season: 2027
 name: Bender UK
-level: Bronze Sponsors
+level: Bronze Partners
 logo: /sponsors/2026/bender-uk.svg
 link: https://www.bender-uk.com/
 active: true

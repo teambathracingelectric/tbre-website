@@ -2,7 +2,7 @@
 id: brunner
 season: 2024
 name: Brunner
-level: Silver Sponsors
+level: Silver Partners
 logo: /sponsors/2024/brunner.webp
 link: https://brunner-uk.com
 logoInverted: true

@@ -2,7 +2,7 @@
 id: handling-concepts
 season: 2027
 name: Handling Concepts
-level: Platinum Sponsors
+level: Platinum Partners
 logo: /sponsors/2026/handling-concepts.svg
 link: https://handlingconcepts.co.uk
 logoInverted: false

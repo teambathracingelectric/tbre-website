@@ -2,7 +2,7 @@
 id: bes-group-oil-sampling
 season: 2027
 name: BES Group Oil Sampling
-level: Silver Sponsors
+level: Silver Partners
 logo: /sponsors/2026/bes-group-oil-sampling.png
 link: https://assetreliability.britishengineeringservices.co.uk/services/oil-analysis/
 active: true

@@ -2,7 +2,7 @@
 id: apogee-industries
 season: 2027
 name: Apogee Industries
-level: Gold Sponsors
+level: Gold Partners
 logo: /sponsors/2026/apogee-industries.svg
 link: https://apogeei.co.uk
 active: true

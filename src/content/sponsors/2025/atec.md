@@ -2,7 +2,7 @@
 id: atec
 season: 2025
 name: ATEC
-level: Bronze Sponsors
+level: Bronze Partners
 logo: /sponsors/2025/atec.svg
 link: https://atec-autotechnik.com/en
 logoInverted: true

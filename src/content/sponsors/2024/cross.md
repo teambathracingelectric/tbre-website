@@ -2,7 +2,7 @@
 id: cross
 season: 2024
 name: Cross Manufacturing
-level: Silver Sponsors
+level: Silver Partners
 logo: /sponsors/2024/cross.png
 link: https://crossmanufacturing.com/
 logoInverted: false

@@ -2,7 +2,7 @@
 id: wmg-cell-acquisition
 season: 2027
 name: WMG Cell Acquisition
-level: Bronze Sponsors
+level: Bronze Partners
 logo: /sponsors/2026/wmg-cell-acquisition.svg
 link: https://warwick.ac.uk/fac/sci/wmg/research/research-areas/battery-materials-and-cells/
 active: true

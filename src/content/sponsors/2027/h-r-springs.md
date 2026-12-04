@@ -2,7 +2,7 @@
 id: h-r-springs
 season: 2027
 name: H&R Springs
-level: Bronze Sponsors
+level: Bronze Partners
 logo: /sponsors/2026/h-r-springs.svg
 logoInverted: true
 link: https://www.h-r.co.uk/

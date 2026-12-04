@@ -2,7 +2,7 @@
 id: mewburn-ellis
 season: 2026
 name: Mewburn Ellis
-level: Platinum Sponsors
+level: Platinum Partners
 logo: /sponsors/2026/mewburn-ellis.png
 link: https://mewburn.com
 logoInverted: false

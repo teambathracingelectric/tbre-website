@@ -2,7 +2,7 @@
 id: tektronix
 season: 2018
 name: Tektronix
-level: Gold Sponsors
+level: Gold Partners
 logo: /sponsors/2018/tektronix.jpg
 link: http://uk.tek.com/
 logoInverted: false

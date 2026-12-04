@@ -2,7 +2,7 @@
 id: llewellins-gears
 season: 2027
 name: Llewellins Gears
-level: Title Sponsor
+level: Title Partner
 logo: /sponsors/2026/llewellins-gears.png
 link: https://llewellinsgears.co.uk/
 active: true

@@ -2,7 +2,7 @@
 id: eurocircuits
 season: 2026
 name: Eurocircuits
-level: Silver Sponsors
+level: Silver Partners
 logo: /sponsors/2026/eurocircuits.svg
 link: https://www.eurocircuits.com/
 active: true

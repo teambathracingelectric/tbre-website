@@ -2,7 +2,7 @@
 id: pro-carve
 season: 2024
 name: Pro Carve
-level: Bronze Sponsors
+level: Bronze Partners
 logo: /sponsors/2024/pro-carve.png
 link: https://procarve.co.uk/
 logoInverted: false

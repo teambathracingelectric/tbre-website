@@ -2,7 +2,7 @@
 id: ncc
 season: 2026
 name: NCC
-level: Bronze Sponsors
+level: Bronze Partners
 logo: /sponsors/2026/ncc.svg
 logoInverted: true
 link: https://www.nccuk.com/

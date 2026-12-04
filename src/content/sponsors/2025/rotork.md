@@ -2,7 +2,7 @@
 id: rotork
 season: 2025
 name: Rotork
-level: Title Sponsor
+level: Title Partner
 logo: /sponsors/2025/rotork.svg
 link: https://rotork.com/en
 logoInverted: false

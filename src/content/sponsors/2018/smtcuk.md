@@ -2,7 +2,7 @@
 id: smtcuk
 season: 2018
 name: SAIC Motor UK Technical Centre
-level: Platinum Sponsors
+level: Platinum Partners
 logo: /sponsors/2018/smtcuk.jpg
 link: http://www.saicmotor.co.uk/
 logoInverted: false

@@ -2,7 +2,7 @@
 id: quadrise
 season: 2026
 name: Quadrise
-level: Bronze Sponsors
+level: Bronze Partners
 logo: /sponsors/2026/quadrise.svg
 link: https://www.quadrise.com/
 active: true

@@ -2,7 +2,7 @@
 id: autodesk
 season: 2018
 name: Autodesk
-level: Gold Sponsors
+level: Gold Partners
 logo: /sponsors/2018/autodesk.jpg
 link: https://www.autodesk.co.uk/
 logoInverted: false

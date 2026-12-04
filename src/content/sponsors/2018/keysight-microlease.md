@@ -2,7 +2,7 @@
 id: keysight-microlease
 season: 2018
 name: Keysight/Microlease
-level: Silver Sponsors
+level: Silver Partners
 logo: /sponsors/2018/keysight-microlease.jpg
 link: https://www.microlease.com/uk/home
 logoInverted: false

@@ -2,7 +2,7 @@
 id: ansys
 season: 2025
 name: Ansys
-level: Silver Sponsors
+level: Silver Partners
 logo: /sponsors/2025/ansys.svg
 link: https://ansys.com
 logoInverted: false

@@ -2,7 +2,7 @@
 id: 3dconnexion
 season: 2025
 name: 3Dconnexion
-level: Bronze Sponsors
+level: Bronze Partners
 logo: /sponsors/2025/3dconnexion.png
 link: https://3dconnexion.com/uk/
 logoInverted: false

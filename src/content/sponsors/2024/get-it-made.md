@@ -2,7 +2,7 @@
 id: get-it-made
 season: 2024
 name: Get It Made
-level: Bronze Sponsors
+level: Bronze Partners
 logo: /sponsors/2024/get-it-made.svg
 link: https://get-it-made.co.uk/
 logoInverted: false

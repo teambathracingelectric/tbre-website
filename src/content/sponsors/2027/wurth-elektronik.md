@@ -2,7 +2,7 @@
 id: wurth-elektronik
 season: 2027
 name: Wurth Elektronik
-level: Silver Sponsors
+level: Silver Partners
 logo: /sponsors/2026/wurth-elektronik.jpeg
 link: https://www.we-online.com/en
 active: true

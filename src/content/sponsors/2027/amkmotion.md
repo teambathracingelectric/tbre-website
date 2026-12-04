@@ -2,7 +2,7 @@
 id: amkmotion
 season: 2027
 name: AMKmotion
-level: Bronze Sponsors
+level: Bronze Partners
 logo: /sponsors/2026/amkmotion.svg
 link: https://www.amk-motion.com/en/
 active: true

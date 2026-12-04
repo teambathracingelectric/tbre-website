@@ -2,7 +2,7 @@
 id: airtech
 season: 2025
 name: Airtech
-level: Silver Sponsors
+level: Silver Partners
 logo: /sponsors/2025/airtech.png
 link: https://airtech-amg.co.uk
 logoInverted: false

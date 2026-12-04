@@ -2,7 +2,7 @@
 id: mewburn-ellis
 season: 2018
 name: Mewburn Ellis
-level: Gold Sponsors
+level: Gold Partners
 logo: /sponsors/2018/mewburn-ellis.jpg
 link: http://mewburn.com
 logoInverted: false

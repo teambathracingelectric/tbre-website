@@ -2,7 +2,7 @@
 id: about-energy
 season: 2025
 name: About:Energy
-level: Platinum Sponsors
+level: Platinum Partners
 logo: /sponsors/2025/about-energy.svg
 link: https://aboutenergy.io
 logoInverted: false

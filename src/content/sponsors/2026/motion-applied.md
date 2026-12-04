@@ -2,7 +2,7 @@
 id: motion-applied
 season: 2026
 name: Motion Applied
-level: Bronze Sponsors
+level: Bronze Partners
 logo: /sponsors/2026/motion-applied.svg
 link: https://www.motionapplied.com/
 active: true

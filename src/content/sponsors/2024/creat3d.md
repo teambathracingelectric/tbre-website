@@ -2,7 +2,7 @@
 id: creat3d
 season: 2024
 name: CREAT3D
-level: Bronze Sponsors
+level: Bronze Partners
 logo: /sponsors/2024/creat3d.jpg
 link: https://creat3d.shop/
 logoInverted: false

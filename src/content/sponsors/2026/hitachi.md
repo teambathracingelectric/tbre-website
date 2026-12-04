@@ -2,7 +2,7 @@
 id: hitachi
 season: 2026
 name: Hitachi
-level: Bronze Sponsors
+level: Bronze Partners
 logo: /sponsors/2026/hitachi.png
 link: https://www.hitachi.com/
 active: true

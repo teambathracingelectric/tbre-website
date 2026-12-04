@@ -2,7 +2,7 @@
 id: multimatic
 season: 2024
 name: Multimatic
-level: Silver Sponsors
+level: Silver Partners
 logo: /sponsors/2024/multimatic.png
 link: https://multimatic.com
 logoInverted: true

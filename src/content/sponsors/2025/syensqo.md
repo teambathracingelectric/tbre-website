@@ -2,7 +2,7 @@
 id: syensqo
 season: 2025
 name: Syensqo
-level: Platinum Sponsors
+level: Platinum Partners
 logo: /sponsors/2025/syenqo.svg
 link: https://syensqo.com
 logoInverted: false

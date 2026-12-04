@@ -2,7 +2,7 @@
 id: total-bathrooms
 season: 2027
 name: Total Bathrooms
-level: Bronze Sponsors
+level: Bronze Partners
 logo: /sponsors/2026/total-bathrooms.jpg
 link: https://totalbathrooms.co.uk/
 active: true

@@ -51,7 +51,7 @@ export const navigation: NavigationLink[] = [
   { name: "Autonomous", href: "/autonomous" },
   { name: "Recruitment", href: "/recruitment", icon: "Sparkles" },
   { name: "Cars", href: "/cars" },
-  { name: "Sponsors", href: "/sponsors" },
+  { name: "Partners", href: "/partners" },
   { name: "Gallery", href: "/gallery" },
   { name: "Crowdfunding", href: "/crowdfunding", icon: "Sparkles" },
   { name: "Newsletter", href: SOCIAL_URLS.newsletter },

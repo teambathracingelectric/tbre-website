@@ -2,7 +2,7 @@
 id: cubik-innovation
 season: 2018
 name: Cubik Innovation
-level: Silver Sponsors
+level: Silver Partners
 logo: /sponsors/2018/cubik-innovation.jpg
 link: http://www.cubik-innovation.co.uk/
 logoInverted: false

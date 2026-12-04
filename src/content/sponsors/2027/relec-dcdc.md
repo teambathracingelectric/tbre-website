@@ -2,7 +2,7 @@
 id: relec-dcdc
 season: 2027
 name: Relec (DCDC)
-level: Bronze Sponsors
+level: Bronze Partners
 logo: /sponsors/2026/relec-dcdc.webp
 link: https://www.relec.co.uk/
 active: true

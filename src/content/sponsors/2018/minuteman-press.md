@@ -2,7 +2,7 @@
 id: minuteman-press
 season: 2018
 name: Minuteman Press
-level: Bronze Sponsors
+level: Bronze Partners
 logo: /sponsors/2018/minuteman-press.jpg
 link: http://www.minutemanbath.co.uk/
 logoInverted: false

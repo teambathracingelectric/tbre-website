@@ -2,7 +2,7 @@
 id: metis
 season: 2025
 name: Metis
-level: Silver Sponsors
+level: Silver Partners
 logo: /sponsors/2025/metis.png
 link: https://metisengineering.com
 logoInverted: false

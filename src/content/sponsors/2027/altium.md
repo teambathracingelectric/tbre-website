@@ -2,7 +2,7 @@
 id: altium
 season: 2027
 name: Altium
-level: Gold Sponsors
+level: Gold Partners
 logo: /sponsors/2026/altium.png
 link: https://altium.com
 logoInverted: false

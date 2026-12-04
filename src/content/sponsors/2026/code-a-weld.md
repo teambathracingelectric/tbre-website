@@ -2,7 +2,7 @@
 id: code-a-weld
 season: 2026
 name: Code A Weld
-level: Bronze Sponsors
+level: Bronze Partners
 logo: /sponsors/2026/code-a-weld.png
 link: https://www.codeaweld.com/
 active: true

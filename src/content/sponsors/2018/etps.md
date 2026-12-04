@@ -2,7 +2,7 @@
 id: etps
 season: 2018
 name: ETPS
-level: Silver Sponsors
+level: Silver Partners
 logo: /sponsors/2018/etps.jpg
 link: http://www.etps.co.uk/
 logoInverted: false

@@ -2,7 +2,7 @@
 id: makita
 season: 2018
 name: Makita
-level: Bronze Sponsors
+level: Bronze Partners
 logo: /sponsors/2018/makita.jpg
 link: http://www.makitauk.com/about-makita.html
 logoInverted: false

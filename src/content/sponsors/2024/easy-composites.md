@@ -2,7 +2,7 @@
 id: easy-composites
 season: 2024
 name: Easy Composites
-level: Bronze Sponsors
+level: Bronze Partners
 logo: /sponsors/2024/easy-composites.png
 link: https://easycomposites.co.uk/
 logoInverted: false

@@ -2,7 +2,7 @@
 id: create-education
 season: 2018
 name: CREATE Education
-level: Silver Sponsors
+level: Silver Partners
 logo: /sponsors/2018/create-education.jpg
 link: https://www.createeducation.com/
 logoInverted: false

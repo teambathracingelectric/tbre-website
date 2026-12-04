@@ -2,7 +2,7 @@
 id: airbourne
 season: 2025
 name: Airbourne
-level: Silver Sponsors
+level: Silver Partners
 logo: /sponsors/2025/airbourne.svg
 link: https://airbourne.co.uk/
 logoInverted: false

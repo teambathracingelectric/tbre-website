@@ -2,7 +2,7 @@
 id: ipg
 season: 2018
 name: IPG
-level: Bronze Sponsors
+level: Bronze Partners
 logo: /sponsors/2018/ipg.jpg
 link: https://ipg-automotive.com
 logoInverted: false

@@ -2,7 +2,7 @@
 id: about-energy
 season: 2026
 name: About:Energy
-level: Silver Sponsors
+level: Silver Partners
 logo: /sponsors/2026/about-energy.svg
 link: https://aboutenergy.io
 logoInverted: false

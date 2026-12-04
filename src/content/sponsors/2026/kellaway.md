@@ -2,7 +2,7 @@
 id: kellaway
 season: 2026
 name: Kellaway
-level: Bronze Sponsors
+level: Bronze Partners
 logo: /sponsors/2026/kellaway.png
 link: https://www.kellaway.co.uk/
 active: true

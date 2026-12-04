@@ -2,7 +2,7 @@
 id: zuken
 season: 2024
 name: Zuken
-level: Platinum Sponsors
+level: Platinum Partners
 logo: /sponsors/2024/zuken.svg
 link: https://zuken.com
 logoInverted: false

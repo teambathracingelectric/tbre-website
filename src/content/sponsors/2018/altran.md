@@ -2,7 +2,7 @@
 id: altran
 season: 2018
 name: Altran
-level: Gold Sponsors
+level: Gold Partners
 logo: /sponsors/2018/altran.jpg
 link: https://www.altran.com/uk/en/
 logoInverted: false

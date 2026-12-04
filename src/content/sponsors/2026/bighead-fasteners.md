@@ -2,7 +2,7 @@
 id: bighead-fasteners
 season: 2026
 name: bigHead Fasteners
-level: Bronze Sponsors
+level: Bronze Partners
 logo: /sponsors/2026/bighead-fasteners.svg
 link: https://bighead.co.uk/
 active: true

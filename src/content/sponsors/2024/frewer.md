@@ -2,7 +2,7 @@
 id: frewer
 season: 2024
 name: Frewer
-level: Silver Sponsors
+level: Silver Partners
 logo: /sponsors/2024/frewer.png
 link: https://frewer-engineering.com/
 logoInverted: false

@@ -2,7 +2,7 @@
 id: accu
 season: 2026
 name: Accu
-level: Bronze Sponsors
+level: Bronze Partners
 logo: /sponsors/2026/accu.webp
 link: https://accu.co.uk
 logoInverted: false

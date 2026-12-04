@@ -2,7 +2,7 @@
 id: vector
 season: 2027
 name: Vector
-level: Platinum Sponsors
+level: Platinum Partners
 logo: /sponsors/2026/vector.svg
 link: https://vector.com
 logoInverted: false

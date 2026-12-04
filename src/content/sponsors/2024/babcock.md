@@ -2,7 +2,7 @@
 id: babcock
 season: 2024
 name: Babcock
-level: Gold Sponsors
+level: Gold Partners
 logo: /sponsors/2024/babcock.svg
 link: https://babcockinternational.com
 logoInverted: false

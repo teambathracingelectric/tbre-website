@@ -2,7 +2,7 @@
 id: renishaw
 season: 2024
 name: Renishaw
-level: Bronze Sponsors
+level: Bronze Partners
 logo: /sponsors/2024/renishaw.png
 link: https://renishaw.com
 logoInverted: false

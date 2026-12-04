@@ -2,7 +2,7 @@
 id: newbury-electronics
 season: 2025
 name: Newbury Electronics
-level: Silver Sponsors
+level: Silver Partners
 logo: /sponsors/2025/newbury-electronics.svg
 link: https://newburyelectronics.co.uk/
 logoInverted: false

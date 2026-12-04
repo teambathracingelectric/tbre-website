@@ -63,9 +63,9 @@ export async function buildLlmsTxt(site: URL | undefined): Promise<string> {
     ),
     link(
       baseUrl,
-      "/sponsors",
-      "Sponsors",
-      "Current sponsors and sponsorship information",
+      "/partners",
+      "Partners",
+      "Current partners and partnership information",
     ),
     link(
       baseUrl,
@@ -178,7 +178,7 @@ export async function buildLlmsFullTxt(site: URL | undefined): Promise<string> {
 
   sections.push(
     "",
-    "## Sponsors",
+    "## Partners",
     "",
     ...sponsors.map(
       (sponsor) => `- ${sponsor.data.name} (${sponsor.data.level})`,

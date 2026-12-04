@@ -2,7 +2,7 @@
 id: eds
 season: 2026
 name: EDS
-level: Bronze Sponsors
+level: Bronze Partners
 logo: /sponsors/2026/eds.png
 link: https://www.edseng.co.uk/
 active: true

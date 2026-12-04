@@ -2,7 +2,7 @@
 id: racelogic
 season: 2026
 name: Racelogic
-level: Gold Sponsors
+level: Gold Partners
 logo: /sponsors/2026/racelogic.svg
 link: https://www.racelogic.co.uk
 active: true

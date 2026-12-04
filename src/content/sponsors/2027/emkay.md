@@ -2,7 +2,7 @@
 id: emkay
 season: 2027
 name: Emkay
-level: Gold Sponsors
+level: Gold Partners
 logo: /sponsors/2026/emkay.svg
 link: https://www.emkayplastics.co.uk/
 active: true

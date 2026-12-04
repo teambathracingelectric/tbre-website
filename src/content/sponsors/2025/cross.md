@@ -2,7 +2,7 @@
 id: cross
 season: 2025
 name: Cross Manufacturing
-level: Gold Sponsors
+level: Gold Partners
 logo: /sponsors/2025/cross.png
 link: https://crossmanufacturing.com/
 logoInverted: false

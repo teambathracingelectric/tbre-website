@@ -2,7 +2,7 @@
 id: atec
 season: 2027
 name: ATEC
-level: Silver Sponsors
+level: Silver Partners
 logo: /sponsors/2026/atec.svg
 link: https://atec-autotechnik.com/en
 logoInverted: true

@@ -2,7 +2,7 @@
 id: bugatti-trust
 season: 2025
 name: The Bugatti Trust
-level: Special thanks to
+level: Special Thanks
 logo: /sponsors/2025/bugatti-trust.png
 link: https://bugatti-trust.co.uk
 logoInverted: false

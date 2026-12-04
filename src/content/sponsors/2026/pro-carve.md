@@ -2,7 +2,7 @@
 id: pro-carve
 season: 2026
 name: ProCarve
-level: Bronze Sponsors
+level: Bronze Partners
 logo: /sponsors/2026/pro-carve.png
 link: https://procarve.co.uk/
 logoInverted: false

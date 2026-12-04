@@ -2,7 +2,7 @@
 id: acre-accountancy
 season: 2026
 name: Acre Accountancy
-level: Silver Sponsors
+level: Silver Partners
 logo: /sponsors/2026/acre-accountancy.png
 link: https://www.acreaccountancy.co.uk/
 active: true

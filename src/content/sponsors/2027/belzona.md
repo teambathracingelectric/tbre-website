@@ -2,7 +2,7 @@
 id: belzona
 season: 2027
 name: Belzona
-level: Bronze Sponsors
+level: Bronze Partners
 logo: /sponsors/2026/belzona.png
 link: https://belzona.com/en
 active: true

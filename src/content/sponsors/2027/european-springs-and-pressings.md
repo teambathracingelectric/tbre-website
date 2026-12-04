@@ -2,7 +2,7 @@
 id: european-springs-and-pressings
 season: 2027
 name: European Springs and Pressings
-level: Silver Sponsors
+level: Silver Partners
 logo: /sponsors/2026/european-springs-and-pressings.svg
 link: https://www.europeansprings.com/
 active: true

@@ -2,7 +2,7 @@
 id: redbull
 season: 2024
 name: Redbull
-level: Bronze Sponsors
+level: Bronze Partners
 logo: /sponsors/2024/redbull.svg
 link: https://redbull.com
 logoInverted: false

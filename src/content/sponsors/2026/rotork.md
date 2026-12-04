@@ -2,7 +2,7 @@
 id: rotork
 season: 2026
 name: Rotork
-level: Silver Sponsors
+level: Silver Partners
 logo: /sponsors/2026/rotork.svg
 link: https://rotork.com/en
 logoInverted: false

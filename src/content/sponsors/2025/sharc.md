@@ -2,7 +2,7 @@
 id: sharc
 season: 2025
 name: Sharc
-level: Silver Sponsors
+level: Silver Partners
 logo: /sponsors/2025/sharc.png
 link: https://sharc.co.uk/
 logoInverted: false
