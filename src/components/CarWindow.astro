@@ -89,9 +89,12 @@ const short = `'${String(data.year).slice(2)}`;
 
     <div class="space-y-10 bg-white p-6 sm:p-10 md:overflow-y-auto" data-car-scroll>
       <section>
-        <h3 class="mb-4 flex items-center gap-2 font-bold text-xl text-zinc-900">
-          <Play class="h-5 w-5 text-tbre-blue" /> In action
-        </h3>
+        {/* Only a car with a video gets the "In action" heading; the others just show their photo. */}
+        {video && (
+          <h3 class="mb-4 flex items-center gap-2 font-bold text-xl text-zinc-900">
+            <Play class="h-5 w-5 text-tbre-blue" /> In action
+          </h3>
+        )}
         <div class="relative aspect-video overflow-hidden rounded-xl bg-zinc-900">
           {video ? (
             video.kind === "iframe" ? (
