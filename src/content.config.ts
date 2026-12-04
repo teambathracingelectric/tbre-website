@@ -10,6 +10,14 @@ const cars = defineCollection({
     year: z.coerce.number().int(),
     name: z.string(),
     image: publicImagePath.optional(),
+    /** One line under the name in the car's window, e.g. "Top UK EV team at FS UK". */
+    tagline: z.string().optional(),
+    /**
+     * The car in action, at the top of its window: a YouTube or Google Drive link, or a
+     * video file in public/ (e.g. /cars/2026/action.mp4). Without one, the window shows
+     * `image` instead.
+     */
+    video: z.string().optional(),
     listed: z.boolean().default(true),
     published: z.boolean().default(true),
     gallery: z
@@ -135,19 +143,6 @@ const events = defineCollection({
   }),
 });
 
-const gallery = defineCollection({
-  loader: glob({ base: "./src/content/gallery", pattern: "**/*.{md,mdx}" }),
-  schema: z.object({
-    src: publicImagePath,
-    alt: z.string(),
-    category: z.string(),
-    width: z.coerce.number().int().default(600),
-    height: z.coerce.number().int().default(400),
-    featured: z.boolean().default(false),
-    order: z.coerce.number().int().default(0),
-  }),
-});
-
 const autonomous = defineCollection({
   loader: glob({
     base: "./src/content/autonomous/2026",
@@ -252,7 +247,6 @@ export const collections = {
   blog,
   cars,
   events,
-  gallery,
   recruitment,
   sponsors,
   team,

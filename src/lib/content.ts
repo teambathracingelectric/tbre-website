@@ -7,7 +7,6 @@ export type SponsorEntry = CollectionEntry<"sponsors">;
 export type RecruitmentEntry = CollectionEntry<"recruitment">;
 export type BlogEntry = CollectionEntry<"blog">;
 export type EventEntry = CollectionEntry<"events">;
-export type GalleryEntry = CollectionEntry<"gallery">;
 
 export async function getCars(options: { includeUnlisted?: boolean } = {}) {
   const entries = await getCollection("cars", ({ data }) => data.published);
@@ -154,7 +153,28 @@ export async function getActiveEvents() {
   return entries.sort((a, b) => a.data.date.getTime() - b.data.date.getTime());
 }
 
-export async function getGalleryImages() {
-  const entries = await getCollection("gallery");
-  return entries.sort((a, b) => a.data.order - b.data.order);
+/**
+ * How to play a car's `video`: YouTube and Google Drive links become an embed URL for an
+ * iframe; anything else is treated as a video file and played with <video>.
+ */
+export function carVideo(url: string | undefined) {
+  if (!url) return null;
+  const youtube = url.match(
+    /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/,
+  );
+  if (youtube) {
+    const id = youtube[1];
+    return {
+      kind: "iframe" as const,
+      src: `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&rel=0`,
+    };
+  }
+  const drive = url.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
+  if (drive) {
+    return {
+      kind: "iframe" as const,
+      src: `https://drive.google.com/file/d/${drive[1]}/preview`,
+    };
+  }
+  return { kind: "file" as const, src: url };
 }

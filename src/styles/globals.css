@@ -209,6 +209,17 @@
   .rich-text a {
     @apply text-tbre-blue underline underline-offset-2 hover:text-tbre-blue/80;
   }
+
+  /* On a dark or blue background (the car windows). */
+  .rich-text-invert,
+  .rich-text-invert h2,
+  .rich-text-invert h3 {
+    color: inherit;
+  }
+
+  .rich-text-invert a {
+    @apply text-tbre-yellow hover:text-tbre-yellow/80;
+  }
 }
 
 /*
