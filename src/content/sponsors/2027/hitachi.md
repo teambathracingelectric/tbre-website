@@ -9,4 +9,4 @@ active: true
 order: 5012
 ---
 
-We are grateful to Hitachi for supporting Team Bath Racing Electric as a Bronze Sponsor for the 2026 season.
+We are grateful to Hitachi for supporting Team Bath Racing Electric as a Bronze Partner for the 2026 season.

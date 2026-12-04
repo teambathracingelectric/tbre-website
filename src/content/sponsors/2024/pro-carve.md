@@ -10,4 +10,4 @@ active: true
 order: 5001
 ---
 
-Pro Carve provide specialist CNC routing services to designers, engineers, model makers, cabinetmakers and artists, cutting a wide range of materials. As a bronze sponsor, Pro Carve offer us discounts on machining contributing to the overall production of our car!
+Pro Carve provide specialist CNC routing services to designers, engineers, model makers, cabinetmakers and artists, cutting a wide range of materials. As a bronze partner, Pro Carve offer us discounts on machining contributing to the overall production of our car!

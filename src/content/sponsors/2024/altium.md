@@ -11,4 +11,4 @@ order: 4003
 ---
 
 Altium are the #1 choice for PCB designers worldwide and have years experience creating software tools to empower designers and manufacturers to create products more efficiently.
-As a silver sponsor, Altium offer is a software license, allowing us to design the best possible PCBs for our car!
+As a silver partner, Altium offer is a software license, allowing us to design the best possible PCBs for our car!

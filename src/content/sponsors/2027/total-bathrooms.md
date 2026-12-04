@@ -9,4 +9,4 @@ active: true
 order: 5022
 ---
 
-We are grateful to Total Bathrooms for supporting Team Bath Racing Electric as a Bronze Sponsor for the 2026 season.
+We are grateful to Total Bathrooms for supporting Team Bath Racing Electric as a Bronze Partner for the 2026 season.

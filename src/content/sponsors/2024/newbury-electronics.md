@@ -11,4 +11,4 @@ order: 4002
 ---
 
 Newbury Electrics (PCB Train) are a leading PCB manufacturer with over 60 years of experience designing and assembling PCBs.
-As a silver sponsor, Newbury Electronics offer us website credit to be able to spend of PCB technology for our car!
+As a silver partner, Newbury Electronics offer us website credit to be able to spend of PCB technology for our car!

@@ -9,4 +9,4 @@ active: true
 order: 2004
 ---
 
-We are grateful to Zuken for supporting Team Bath Racing Electric as a Platinum Sponsor for the 2026 season.
+We are grateful to Zuken for supporting Team Bath Racing Electric as a Platinum Partner for the 2026 season.

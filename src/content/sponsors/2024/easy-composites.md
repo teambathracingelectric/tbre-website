@@ -12,4 +12,4 @@ order: 5000
 
 Easy Composites are a global leader in the supply of advanced composite materials and equipment.
 The principle of Easy Composites is to make a complex and challenging subject as straightforward and accessible as possible.
-As a bronze sponsor, Easy Composites offer us discounts contributing to the overall production of our car!
+As a bronze partner, Easy Composites offer us discounts contributing to the overall production of our car!

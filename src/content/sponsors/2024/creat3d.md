@@ -12,4 +12,4 @@ order: 5008
 
 CREAT3D is a value-add partner specialising in Additive Manufacturing solutions.
 They provide a broad range of Additive Manufacturing products, services and solutions to help organisations streamline their manufacturing, design and engineering processes.
-As a bronze sponsor CREAT3D offer us discounts on their 3D printing services contributing to the overall production of our car!
+As a bronze partner CREAT3D offer us discounts on their 3D printing services contributing to the overall production of our car!

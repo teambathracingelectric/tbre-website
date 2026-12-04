@@ -9,4 +9,4 @@ active: true
 order: 0
 ---
 
-We are grateful to Llewellins Gears for supporting Team Bath Racing Electric as our Title Sponsor for the 2026 season.
+We are grateful to Llewellins Gears for supporting Team Bath Racing Electric as our Title Partner for the 2026 season.

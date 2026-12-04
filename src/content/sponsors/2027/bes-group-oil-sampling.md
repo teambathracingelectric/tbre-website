@@ -9,4 +9,4 @@ active: true
 order: 4004
 ---
 
-We are grateful to BES Group Oil Sampling for supporting Team Bath Racing Electric as a Silver Sponsor for the 2026 season.
+We are grateful to BES Group Oil Sampling for supporting Team Bath Racing Electric as a Silver Partner for the 2026 season.

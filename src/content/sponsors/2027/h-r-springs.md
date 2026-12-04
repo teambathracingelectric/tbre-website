@@ -10,4 +10,4 @@ active: true
 order: 5011
 ---
 
-We are grateful to H&R Springs for supporting Team Bath Racing Electric as a Bronze Sponsor for the 2026 season.
+We are grateful to H&R Springs for supporting Team Bath Racing Electric as a Bronze Partner for the 2026 season.

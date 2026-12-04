@@ -11,4 +11,4 @@ order: 5009
 ---
 
 3Dconnexion designs powerful, research-based ergonomic hardware and smart, easy-to-use software that combine seamlessly to make working in the world's most popular CAD applications and 3D environments fast, comfortable and fun.
-As a bronze sponsor 3Dconnexion provides us with access to a full range of 3Dconnexion products, special pricing and visibility opportunities, all contributing to the overall production of our car!
+As a bronze partner 3Dconnexion provides us with access to a full range of 3Dconnexion products, special pricing and visibility opportunities, all contributing to the overall production of our car!

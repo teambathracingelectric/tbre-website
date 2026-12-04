@@ -12,4 +12,4 @@ order: 3008
 Schaeffler is a global leader in precision components and advanced motion technologies, driving innovation across automotive and industrial sectors.
 With decades of engineering excellence, they continue to shape the future of sustainable mobility.
 
-As a Gold Sponsor, Schaeffler supports Team Bath Racing Electric's 2026 e-car with high-performance bearings and technical expertise, helping improve efficiency, reliability, and overall vehicle performance.
+As a Gold Partner, Schaeffler supports Team Bath Racing Electric's 2026 e-car with high-performance bearings and technical expertise, helping improve efficiency, reliability, and overall vehicle performance.

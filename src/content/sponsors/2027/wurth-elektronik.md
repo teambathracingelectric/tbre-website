@@ -9,4 +9,4 @@ active: true
 order: 4010
 ---
 
-We are grateful to Wurth Elektronik for supporting Team Bath Racing Electric as a Silver Sponsor for the 2026 season.
+We are grateful to Wurth Elektronik for supporting Team Bath Racing Electric as a Silver Partner for the 2026 season.

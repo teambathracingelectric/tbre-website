@@ -11,4 +11,4 @@ order: 5004
 ---
 
 Renishaw are an internationally focused company, skilled in many sectors, including motion control and manufacturing.
-As a bronze sponsor, Renishaw offer us a discount on their metal manufacturing, which allow us to ensure we have the skills needed to build our car!
+As a bronze partner, Renishaw offer us a discount on their metal manufacturing, which allow us to ensure we have the skills needed to build our car!

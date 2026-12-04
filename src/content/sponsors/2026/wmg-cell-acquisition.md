@@ -9,4 +9,4 @@ active: true
 order: 5023
 ---
 
-We are grateful to WMG Cell Acquisition for supporting Team Bath Racing Electric as a Bronze Sponsor for the 2026 season.
+We are grateful to WMG Cell Acquisition for supporting Team Bath Racing Electric as a Bronze Partner for the 2026 season.
