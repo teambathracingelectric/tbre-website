@@ -166,10 +166,10 @@ async function main() {
 
   // Scoped to ACTIVE_SEASON: an archived title sponsor must not satisfy this.
   const titleSponsors = activeSeasonSponsors.filter(
-    (entry) => entry.data.level === "Title Sponsor" && entry.data.active !== false,
+    (entry) => entry.data.level === "Title Partner" && entry.data.active !== false,
   );
   if (titleSponsors.length === 0) {
-    errors.push("sponsors: missing active Title Sponsor");
+    errors.push("sponsors: missing active Title Partner");
   }
 
   if (errors.length > 0) {
