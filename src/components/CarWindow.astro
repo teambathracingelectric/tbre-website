@@ -175,7 +175,7 @@ const dark = design === "c";
         <aside class="relative flex flex-col overflow-hidden bg-tbre-blue text-white md:overflow-y-auto">
           <span
             aria-hidden="true"
-            class="pointer-events-none absolute -right-4 -bottom-10 select-none font-black text-[11rem] text-white/8 leading-none"
+            class="pointer-events-none absolute -top-6 -right-3 select-none font-black text-[9rem] text-white/8 leading-none"
           >
             {short}
           </span>
@@ -296,7 +296,7 @@ const dark = design === "c";
   {
     design === "c" && (
       <div class="flex h-full flex-col bg-zinc-950 text-white" data-car-showcase>
-        <header class="flex items-center gap-4 px-5 py-4 pr-16 sm:px-8">
+        <header class="flex items-center gap-4 py-4 pr-20 pl-5 sm:pl-8">
           <span class="rounded-full bg-tbre-yellow px-3 py-0.5 font-bold text-sm text-zinc-900">
             {data.year}
           </span>
@@ -360,7 +360,7 @@ const dark = design === "c";
 
           <aside
             data-car-info
-            class="car-info absolute inset-y-0 right-0 w-full max-w-md overflow-y-auto bg-zinc-900/95 p-8 backdrop-blur"
+            class="car-info absolute inset-y-0 right-0 z-10 w-full max-w-md overflow-y-auto bg-zinc-900/95 p-8 backdrop-blur"
           >
             {data.specs.length > 0 && (
               <dl class="grid grid-cols-2 gap-3">
