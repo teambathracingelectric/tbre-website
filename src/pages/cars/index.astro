@@ -5,10 +5,6 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import { getCars } from "@/lib/content";
 
 const cars = await getCars();
-// While the team picks a window layout, every car gets all three and a picker switches
-// between them. Once one is chosen, keep just that one here and drop the picker.
-const DESIGNS = ["a", "b", "c"] as const;
-const DESIGN_NAMES = { a: "Cinematic", b: "Split", c: "Showcase" };
 ---
 
 <BaseLayout
@@ -69,35 +65,11 @@ const DESIGN_NAMES = { a: "Cinematic", b: "Split", c: "Showcase" };
     </section>
 
     {
-      DESIGNS.map((design) =>
-        cars.map((car, index) => (
-          <CarWindow
-            car={car}
-            design={design}
-            next={cars[index - 1]}
-            previous={cars[index + 1]}
-          />
-        )),
-      )
+      cars.map((car, index) => (
+        <CarWindow car={car} next={cars[index - 1]} previous={cars[index + 1]} />
+      ))
     }
 
-    <div
-      class="fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-1 rounded-full bg-zinc-900 p-1 pl-4 text-sm text-white shadow-xl"
-      data-design-picker
-    >
-      <span class="mr-2 text-white/60">Car window:</span>
-      {
-        DESIGNS.map((design) => (
-          <button
-            type="button"
-            data-design-choice={design}
-            class="cursor-pointer rounded-full px-3 py-1.5 font-medium transition-colors hover:bg-white/10 aria-pressed:bg-tbre-yellow aria-pressed:text-zinc-900"
-          >
-            {design.toUpperCase()} · {DESIGN_NAMES[design]}
-          </button>
-        ))
-      }
-    </div>
   </div>
 </BaseLayout>
 
@@ -114,9 +86,6 @@ const DESIGN_NAMES = { a: "Cinematic", b: "Split", c: "Showcase" };
     border-radius: 1rem;
     background: #fff;
     box-shadow: 0 25px 60px -12px rgb(0 0 0 / 0.5);
-  }
-  .car-window-dark {
-    background: #09090b;
   }
   .car-window::backdrop {
     background: rgb(9 9 11 / 0.75);
@@ -190,90 +159,37 @@ const DESIGN_NAMES = { a: "Cinematic", b: "Split", c: "Showcase" };
   .car-stage-arrow:hover {
     background: rgb(0 0 0 / 0.6);
   }
-  .car-thumb {
-    position: relative;
-    flex: none;
-    height: 4.5rem;
-    width: 6.5rem;
-    cursor: pointer;
-    overflow: hidden;
-    border-radius: 0.375rem;
-    opacity: 0.55;
-    outline: 2px solid transparent;
-    outline-offset: 2px;
-    transition:
-      opacity 0.15s,
-      outline-color 0.15s;
-  }
-  .car-thumb:hover {
-    opacity: 0.85;
-  }
-  .car-thumb[aria-current="true"] {
-    opacity: 1;
-    outline-color: var(--color-tbre-yellow);
-  }
-  .car-info {
-    transform: translateX(100%);
-    visibility: hidden;
-    transition:
-      transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
-      visibility 0.3s;
-  }
-  .car-info[data-open] {
-    transform: none;
-    visibility: visible;
-  }
 </style>
 
 <script>
-  // A card opens its car's window (in the layout picked below), growing out of the card.
-  // The video only loads while its window is open, and stops when it closes. The address
-  // gets #tbre26 etc., so a link can open a car straight away.
+  // A card opens its car's window, growing out of the card. The video only loads while its
+  // window is open, and stops when it closes. The address gets #tbre26 etc., so a link can
+  // open a car straight away.
   // Set up on every page load: the ClientRouter swaps pages without reloading.
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  const DESIGN_KEY = "tbre-car-design";
-
-  function readDesign() {
-    const fromUrl = new URLSearchParams(location.search).get("design");
-    if (fromUrl && /^[abc]$/.test(fromUrl)) return fromUrl;
-    try {
-      return localStorage.getItem(DESIGN_KEY) ?? "a";
-    } catch {
-      return "a";
-    }
-  }
 
   function initCars() {
     if (!document.querySelector("[data-car-window]")) return;
-    let design = readDesign();
 
-    const windowFor = (year: string | number) =>
-      document.getElementById(`car-${year}-${design}`) as HTMLDialogElement | null;
-
-    function startMedia(dialog: HTMLDialogElement) {
-      for (const el of dialog.querySelectorAll<HTMLIFrameElement | HTMLVideoElement>(
+    const media = (dialog: HTMLDialogElement) =>
+      dialog.querySelectorAll<HTMLIFrameElement | HTMLVideoElement>(
         "iframe[data-src], video[data-src]",
-      )) {
+      );
+
+    function open(year: string, from?: HTMLElement) {
+      const dialog = document.getElementById(`car-${year}`);
+      if (!(dialog instanceof HTMLDialogElement)) return;
+      dialog.showModal();
+      dialog.querySelector<HTMLElement>("[data-car-scroll]")?.scrollTo(0, 0);
+      for (const el of media(dialog)) {
         if (!el.getAttribute("src")) el.setAttribute("src", el.dataset.src ?? "");
         if (el instanceof HTMLVideoElement) el.play().catch(() => {});
       }
-    }
-    function stopMedia(dialog: HTMLDialogElement) {
-      for (const el of dialog.querySelectorAll<HTMLIFrameElement | HTMLVideoElement>(
-        "iframe[data-src], video[data-src]",
-      )) {
-        if (el instanceof HTMLVideoElement) el.pause();
-        else el.removeAttribute("src");
-      }
-    }
-
-    function open(year: string | number, from?: HTMLElement) {
-      const dialog = windowFor(year);
-      if (!dialog) return;
-      dialog.showModal();
-      dialog.querySelector<HTMLElement>("[data-car-scroll]")?.scrollTo(0, 0);
-      startMedia(dialog);
-      history.replaceState(history.state, "", `${location.pathname}${location.search}#tbre${String(year).slice(2)}`);
+      history.replaceState(
+        history.state,
+        "",
+        `${location.pathname}${location.search}#tbre${year.slice(2)}`,
+      );
       if (!from || reduceMotion.matches) return;
       const a = from.getBoundingClientRect();
       const b = dialog.getBoundingClientRect();
@@ -295,9 +211,13 @@ const DESIGN_NAMES = { a: "Cinematic", b: "Split", c: "Showcase" };
 
     for (const dialog of document.querySelectorAll<HTMLDialogElement>("[data-car-window]")) {
       const viewer = dialog.querySelector<HTMLElement>("[data-car-viewer]");
-      const photos = JSON.parse(viewer?.dataset.photos ?? "[]") as { url: string; alt: string }[];
       const viewerImg = viewer?.querySelector<HTMLImageElement>("[data-car-viewer-img]");
+      const photos = JSON.parse(viewer?.dataset.photos ?? "[]") as {
+        url: string;
+        alt: string;
+      }[];
       let photo = 0;
+      const viewerOpen = () => !!viewer && !viewer.hidden;
       const showPhoto = (i: number) => {
         if (!viewer || !viewerImg || !photos.length) return;
         photo = (i + photos.length) % photos.length;
@@ -305,30 +225,8 @@ const DESIGN_NAMES = { a: "Cinematic", b: "Split", c: "Showcase" };
         viewerImg.alt = photos[photo].alt;
         viewer.hidden = false;
       };
-
-      // Showcase (c): one slide at a time, the film strip picks it.
-      const slides = [...dialog.querySelectorAll<HTMLElement>("[data-car-slide]")];
-      const thumbs = [...dialog.querySelectorAll<HTMLElement>("[data-car-thumb]")];
-      let slide = 0;
-      const showSlide = (i: number) => {
-        if (!slides.length) return;
-        slide = (i + slides.length) % slides.length;
-        slides.forEach((s, n) => {
-          s.hidden = n !== slide;
-        });
-        thumbs.forEach((t, n) => {
-          t.setAttribute("aria-current", String(n === slide));
-        });
-        thumbs[slide]?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
-        const vid = slides[0]?.querySelector("video");
-        if (vid) slide === 0 ? vid.play().catch(() => {}) : vid.pause();
-      };
-      showSlide(0);
-      const info = dialog.querySelector<HTMLElement>("[data-car-info]");
-      const infoToggle = dialog.querySelector<HTMLElement>("[data-car-info-toggle]");
-      const setInfo = (on: boolean) => {
-        info?.toggleAttribute("data-open", on);
-        infoToggle?.setAttribute("aria-expanded", String(on));
+      const hidePhoto = () => {
+        if (viewer) viewer.hidden = true;
       };
 
       dialog.addEventListener("click", (event) => {
@@ -341,65 +239,34 @@ const DESIGN_NAMES = { a: "Cinematic", b: "Split", c: "Showcase" };
         }
         const ph = t.closest<HTMLElement>("[data-car-photo]");
         if (ph) return showPhoto(Number(ph.dataset.carPhoto));
-        const vs = t.closest<HTMLElement>("[data-car-viewer-step]");
-        if (vs) return showPhoto(photo + Number(vs.dataset.carViewerStep));
-        if (t.closest("[data-car-viewer-close]") || t === viewer) {
-          if (viewer) viewer.hidden = true;
-          return;
-        }
-        const th = t.closest<HTMLElement>("[data-car-thumb]");
-        if (th) return showSlide(Number(th.dataset.carThumb));
-        const st = t.closest<HTMLElement>("[data-car-step]");
-        if (st) return showSlide(slide + Number(st.dataset.carStep));
-        if (t.closest("[data-car-info-toggle]")) return setInfo(!info?.hasAttribute("data-open"));
+        const step = t.closest<HTMLElement>("[data-car-viewer-step]");
+        if (step) return showPhoto(photo + Number(step.dataset.carViewerStep));
+        if (t === viewer || t.closest("[data-car-viewer-close]")) hidePhoto();
       });
 
       dialog.addEventListener("keydown", (event) => {
-        const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
-        if (step && viewer && !viewer.hidden) {
-          showPhoto(photo + step);
-        } else if (step && slides.length) {
-          showSlide(slide + step);
-        }
+        if (!viewerOpen()) return;
+        if (event.key === "ArrowRight") showPhoto(photo + 1);
+        if (event.key === "ArrowLeft") showPhoto(photo - 1);
       });
 
       // Esc closes an open photo first, then the window.
       dialog.addEventListener("cancel", (event) => {
-        if (viewer && !viewer.hidden) {
+        if (viewerOpen()) {
           event.preventDefault();
-          viewer.hidden = true;
+          hidePhoto();
         }
       });
 
       dialog.addEventListener("close", () => {
-        stopMedia(dialog);
-        if (viewer) viewer.hidden = true;
-        setInfo(false);
-        showSlide(0);
+        for (const el of media(dialog)) {
+          if (el instanceof HTMLVideoElement) el.pause();
+          else el.removeAttribute("src");
+        }
+        hidePhoto();
         if (/^#tbre\d\d$/.test(location.hash)) {
           history.replaceState(history.state, "", `${location.pathname}${location.search}`);
         }
-      });
-    }
-
-    // The layout picker (only while the team chooses).
-    const choices = document.querySelectorAll<HTMLElement>("[data-design-choice]");
-    const mark = () =>
-      choices.forEach((c) => {
-        c.setAttribute("aria-pressed", String(c.dataset.designChoice === design));
-      });
-    mark();
-    for (const choice of choices) {
-      choice.addEventListener("click", () => {
-        const openYear = document.querySelector<HTMLDialogElement>("[data-car-window][open]")
-          ?.dataset.carWindow;
-        document.querySelector<HTMLDialogElement>("[data-car-window][open]")?.close();
-        design = choice.dataset.designChoice ?? "a";
-        try {
-          localStorage.setItem(DESIGN_KEY, design);
-        } catch {}
-        mark();
-        if (openYear) open(openYear);
       });
     }
 
