@@ -2,7 +2,7 @@
 id: emrax
 season: 2018
 name: EMRAX
-level: Bronze Sponsors
+level: Bronze Partners
 logo: /sponsors/2018/emrax.jpg
 link: http://emrax.com/
 logoInverted: false

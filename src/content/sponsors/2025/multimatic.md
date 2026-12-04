@@ -2,7 +2,7 @@
 id: multimatic
 season: 2025
 name: Multimatic
-level: Special thanks to
+level: Special Thanks
 logo: /sponsors/2025/multimatic.png
 link: https://multimatic.com
 logoInverted: false

@@ -1,8 +1,8 @@
 ---
 season: 2026
-category: Sponsorship
+category: Partnerships
 name: Oli Sargent
-role: Sponsorship Manager
+role: Partnerships Manager
 lead: true
 active: true
 ---

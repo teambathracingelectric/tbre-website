@@ -2,7 +2,7 @@
 id: airtech
 season: 2027
 name: Airtech
-level: Gold Sponsors
+level: Gold Partners
 logo: /sponsors/2026/airtech.svg
 link: https://airtech-amg.co.uk
 logoInverted: false
@@ -12,4 +12,4 @@ order: 3000
 
 Airtech are the largest manufacturer of vacuum bagging and composite tooling materials, supporting industries from aerospace to automotive. Their expertise in composites drives lightweight, high-performance engineering across the world.
 <br/><br/>
-As a Gold Sponsor, Airtech provides us with industry-standard composite consumables and tooling materials, enabling the development of a high-quality, durable carbon fibre monocoque and lightweight aerodynamics package.
+As a Gold Partner, Airtech provides us with industry-standard composite consumables and tooling materials, enabling the development of a high-quality, durable carbon fibre monocoque and lightweight aerodynamics package.

@@ -2,7 +2,7 @@
 id: vector
 season: 2018
 name: Vector
-level: Gold Sponsors
+level: Gold Partners
 logo: /sponsors/2018/vector.jpg
 link: https://vector.com/
 logoInverted: false

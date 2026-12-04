@@ -2,7 +2,7 @@
 id: rs
 season: 2018
 name: RS
-level: Bronze Sponsors
+level: Bronze Partners
 logo: /sponsors/2018/rs.jpg
 link: http://uk.rs-online.com/web/
 logoInverted: false

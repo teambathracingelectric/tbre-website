@@ -2,11 +2,11 @@
 id: total-bathrooms
 season: 2027
 name: Total Bathrooms
-level: Bronze Sponsors
+level: Bronze Partners
 logo: /sponsors/2026/total-bathrooms.jpg
 link: https://totalbathrooms.co.uk/
 active: true
 order: 5022
 ---
 
-We are grateful to Total Bathrooms for supporting Team Bath Racing Electric as a Bronze Sponsor for the 2026 season.
+We are grateful to Total Bathrooms for supporting Team Bath Racing Electric as a Bronze Partner for the 2026 season.

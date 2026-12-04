@@ -2,7 +2,7 @@
 id: caterpillar
 season: 2018
 name: Caterpillar
-level: Silver Sponsors
+level: Silver Partners
 logo: /sponsors/2018/caterpillar.jpg
 link: http://www.caterpillar.com/
 logoInverted: false

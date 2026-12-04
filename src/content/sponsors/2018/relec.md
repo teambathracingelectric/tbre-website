@@ -2,7 +2,7 @@
 id: relec
 season: 2018
 name: Relec Electronics
-level: Silver Sponsors
+level: Silver Partners
 logo: /sponsors/2018/relec.jpg
 link: http://www.relec.co.uk/
 logoInverted: false

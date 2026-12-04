@@ -2,11 +2,11 @@
 id: apogee-industries
 season: 2027
 name: Apogee Industries
-level: Gold Sponsors
+level: Gold Partners
 logo: /sponsors/2026/apogee-industries.svg
 link: https://apogeei.co.uk
 active: true
 order: 3002
 ---
 
-We are grateful to Apogee Industries for supporting Team Bath Racing Electric as a Gold Sponsor for the 2026 season.
+We are grateful to Apogee Industries for supporting Team Bath Racing Electric as a Gold Partner for the 2026 season.

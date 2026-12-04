@@ -2,7 +2,7 @@
 id: smh
 season: 2018
 name: SMH Fleet Solutions
-level: Bronze Sponsors
+level: Bronze Partners
 logo: /sponsors/2018/smh.jpg
 link: http://smhfleet.com/
 logoInverted: false

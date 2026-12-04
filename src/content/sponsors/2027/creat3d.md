@@ -2,11 +2,11 @@
 id: creat3d
 season: 2027
 name: creat3d
-level: Bronze Sponsors
+level: Bronze Partners
 logo: /sponsors/2026/creat3d.jpg
 link: https://www.creat3d.shop/
 active: true
 order: 5007
 ---
 
-We are grateful to creat3d for supporting Team Bath Racing Electric as a Bronze Sponsor for the 2026 season.
+We are grateful to creat3d for supporting Team Bath Racing Electric as a Bronze Partner for the 2026 season.

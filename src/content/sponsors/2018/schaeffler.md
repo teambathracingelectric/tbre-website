@@ -2,7 +2,7 @@
 id: schaeffler
 season: 2018
 name: Schaeffler
-level: Bronze Sponsors
+level: Bronze Partners
 logo: /sponsors/2018/schaeffler.jpg
 link: https://www.schaeffler.co.uk/
 logoInverted: false

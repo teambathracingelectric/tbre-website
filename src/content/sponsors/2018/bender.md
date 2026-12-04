@@ -2,7 +2,7 @@
 id: bender
 season: 2018
 name: Bender
-level: Bronze Sponsors
+level: Bronze Partners
 logo: /sponsors/2018/bender.jpg
 link: https://www.bender-uk.com/
 logoInverted: false

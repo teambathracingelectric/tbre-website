@@ -2,7 +2,7 @@
 id: elec-eng
 season: 2018
 name: "University of Bath: Department of Electrical & Electronic Engineering"
-level: Silver Sponsors
+level: Silver Partners
 logo: /sponsors/2018/elec-eng.jpg
 link: http://www.bath.ac.uk/departments/department-of-electronic-electrical-engineering/
 logoInverted: false

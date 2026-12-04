@@ -2,7 +2,7 @@
 id: anaglyph
 season: 2026
 name: Anaglyph
-level: Silver Sponsors
+level: Silver Partners
 logo: /sponsors/2026/anaglyph.webp
 link: https://www.anaglyph.co.uk/
 active: true

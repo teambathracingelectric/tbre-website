@@ -2,7 +2,7 @@
 id: fac-eng-bath-uni
 season: 2018
 name: "University of Bath: Faculty of Engineering"
-level: Gold Sponsors
+level: Gold Partners
 logo: /sponsors/2018/fac-eng-bath-uni.jpg
 link: http://www.bath.ac.uk/departments/faculty-of-engineering-design/
 logoInverted: false

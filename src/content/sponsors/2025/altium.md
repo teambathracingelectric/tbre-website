@@ -2,7 +2,7 @@
 id: altium
 season: 2025
 name: Altium
-level: Silver Sponsors
+level: Silver Partners
 logo: /sponsors/2025/altium.png
 link: https://altium.com
 logoInverted: false
@@ -12,4 +12,4 @@ order: 4001
 
 Altium are the #1 choice for PCB designers worldwide and have years of experience creating software tools to empower designers and manufacturers to create products more efficiently.
 <br/><br/>
-As a Silver Sponsor, Altium provides us with comprehensive access to their industry-leading software, equipping our team with the tools needed to design and develop high-performance PCBs for our 2025 car.
+As a Silver Partner, Altium provides us with comprehensive access to their industry-leading software, equipping our team with the tools needed to design and develop high-performance PCBs for our 2025 car.

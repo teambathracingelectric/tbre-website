@@ -2,7 +2,7 @@
 id: market-axess
 season: 2018
 name: Market Axess Trax
-level: Silver Sponsors
+level: Silver Partners
 logo: /sponsors/2018/market-axess.jpg
 link: http://www.marketaxess.com/trading/tradingoverview.php
 logoInverted: false
