@@ -105,6 +105,8 @@ const short = `'${String(data.year).slice(2)}`;
             ) : (
               <video
                 data-src={video.src}
+                poster={data.image}
+                preload="none"
                 muted
                 loop
                 playsinline
