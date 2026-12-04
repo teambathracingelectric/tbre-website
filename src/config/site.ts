@@ -9,7 +9,7 @@ export const APPLY_FORM_URL =
   "https://forms.office.com/Pages/ResponsePage.aspx?id=Ij1-N6FOLUKwrY_MiUBrnuaHFEKzAxRImIds5xrI0glUOEhZSVQ4OUhQUFJYMFdESVgyQzY2TDNWSC4u";
 
 export const SPONSORSHIP_PROSPECTUS_URL =
-  "/2026-27_TBRe_Sponsorship_prospectus.pdf";
+  "/2026-27_TBRe_Partnership_prospectus.pdf";
 
 export const AI_TECHNICAL_ROADMAP_URL =
   "/TBReAI_Technical_Roadmap_2024-2028.pdf";

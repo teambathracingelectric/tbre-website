@@ -24,6 +24,8 @@ export default defineConfig({
     "/team-members": "/team",
     // Sponsors became partners (Dec 2026).
     "/sponsors": "/partners",
+    "/2026-27_TBRe_Sponsorship_prospectus.pdf":
+      "/2026-27_TBRe_Partnership_prospectus.pdf",
   },
   adapter: cloudflare(),
   // No sessions: nothing on the site uses Astro.session. Left on, the Cloudflare adapter asks
