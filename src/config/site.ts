@@ -16,7 +16,7 @@ export const AI_TECHNICAL_ROADMAP_URL =
 
 // export const CROWDFUNDING_URL =
 //   "https://www.crowdfunder.co.uk/p/team-bath-racing-electric-2026-1";
-export const CROWDFUNDING_URL = "https://ko-fi.com/teambathracingelectric";
+export const CROWDFUNDING_URL = "https://ko-fi.com/teambathracingelectric/shop";
 
 // The Ko-fi shop product that sells cells (£7.50 each), where /crowdfunding's adopt-a-cell
 // buttons go. The Worker's KOFI_CELL_PRODUCT secret names the same product, so only its orders
