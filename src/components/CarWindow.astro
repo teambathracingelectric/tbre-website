@@ -1,0 +1,196 @@
+---
+// One car's window on /cars: a blue panel with the car's name, specs (when it has real ones)
+// and write-up, and beside it the car in action (its video, or its photo with a slow drift)
+// and its photos, which open full size. Opened from the car's card; see the script in
+// pages/cars/index.astro.
+import { render } from "astro:content";
+import { ChevronLeft, ChevronRight, Play, X } from "@lucide/astro";
+import { type CarEntry, carVideo } from "@/lib/content";
+
+type Props = {
+  car: CarEntry;
+  previous?: CarEntry;
+  next?: CarEntry;
+};
+
+const { car, previous, next } = Astro.props;
+const { data } = car;
+const { Content } = await render(car);
+const hasStory = (car.body?.trim().length ?? 0) > 0;
+const video = carVideo(data.video);
+const photos = data.gallery.length
+  ? data.gallery
+  : data.image
+    ? [{ url: data.image, alt: data.name }]
+    : [];
+const id = `car-${data.year}`;
+const short = `'${String(data.year).slice(2)}`;
+---
+
+<dialog
+  id={id}
+  class="car-window"
+  data-car-window={data.year}
+  aria-labelledby={`${id}-title`}
+>
+  <div class="grid h-full overflow-y-auto overscroll-contain md:grid-cols-[minmax(20rem,26rem)_1fr] md:overflow-hidden">
+    <aside class="relative flex flex-col overflow-hidden bg-tbre-blue text-white md:overflow-y-auto">
+      <span
+        aria-hidden="true"
+        class="pointer-events-none absolute -top-6 -right-3 select-none font-black text-[9rem] text-white/8 leading-none"
+      >
+        {short}
+      </span>
+      <div class="relative flex flex-1 flex-col p-8 sm:p-10">
+        <p class="font-semibold text-sm text-tbre-yellow tracking-[0.25em] uppercase">
+          {data.year} season
+        </p>
+        <h2
+          id={`${id}-title`}
+          class="mt-2 font-bold text-5xl tracking-tighter"
+        >
+          {data.name}
+        </h2>
+        {data.tagline && <p class="mt-3 text-white/80">{data.tagline}</p>}
+
+        {data.specs.length > 0 && (
+          <dl class="mt-8 divide-y divide-white/15 border-white/15 border-y">
+            {data.specs.map((spec) => (
+              <div class="flex justify-between gap-4 py-2.5">
+                <dt class="text-white/70">{spec.label}</dt>
+                <dd class="font-semibold">{spec.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+
+        {hasStory && (
+          <div class="rich-text rich-text-invert mt-8 text-white/85 leading-relaxed">
+            <Content />
+          </div>
+        )}
+
+        <nav class="mt-auto flex justify-between gap-4 pt-10">
+          {previous ? (
+            <button type="button" data-car-goto={previous.data.year} class="car-nav car-nav-light">
+              <ChevronLeft class="h-4 w-4" /> {previous.data.name}
+            </button>
+          ) : (
+            <span />
+          )}
+          {next && (
+            <button type="button" data-car-goto={next.data.year} class="car-nav car-nav-light">
+              {next.data.name} <ChevronRight class="h-4 w-4" />
+            </button>
+          )}
+        </nav>
+      </div>
+    </aside>
+
+    <div class="space-y-10 bg-white p-6 sm:p-10 md:overflow-y-auto" data-car-scroll>
+      <section>
+        {/* Only a car with a video gets the "In action" heading; the others just show their photo. */}
+        {video && (
+          <h3 class="mb-4 flex items-center gap-2 font-bold text-xl text-zinc-900">
+            <Play class="h-5 w-5 text-tbre-blue" /> In action
+          </h3>
+        )}
+        <div class="relative aspect-video overflow-hidden rounded-xl bg-zinc-900">
+          {video ? (
+            video.kind === "iframe" ? (
+              <iframe
+                data-src={video.src}
+                title={`${data.name} in action`}
+                allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+                allowfullscreen
+                class="absolute inset-0 h-full w-full"
+              />
+            ) : (
+              <video
+                data-src={video.src}
+                poster={data.image}
+                preload="none"
+                muted
+                loop
+                playsinline
+                controls
+                class="absolute inset-0 h-full w-full object-cover"
+              />
+            )
+          ) : (
+            data.image && (
+              <img
+                src={data.image}
+                alt={data.name}
+                class="car-drift absolute inset-0 h-full w-full object-cover"
+                loading="lazy"
+              />
+            )
+          )}
+        </div>
+      </section>
+
+      {photos.length > 0 && (
+        <section>
+          <h3 class="mb-4 font-bold text-xl text-zinc-900">
+            Gallery <span class="font-normal text-zinc-400">· {photos.length}</span>
+          </h3>
+          <div class="grid grid-cols-2 gap-3 lg:grid-cols-3 2xl:grid-cols-4">
+            {photos.map((photo, index) => (
+              <button
+                type="button"
+                data-car-photo={index}
+                class="group aspect-4/3 cursor-zoom-in overflow-hidden rounded-lg"
+                aria-label={`Open photo: ${photo.alt}`}
+              >
+                <img
+                  src={photo.url}
+                  alt={photo.alt}
+                  class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  loading="lazy"
+                />
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  </div>
+
+  {/* Close, and the full-size photo viewer. */}
+  <button
+    type="button"
+    data-car-close
+    aria-label="Close"
+    class="absolute top-4 right-4 z-20 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white/90 text-zinc-700 shadow-lg transition-colors hover:bg-white hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-tbre-yellow"
+  >
+    <X class="h-5 w-5" />
+  </button>
+
+  {
+    photos.length > 0 && (
+      <div
+        class="absolute inset-0 z-30 flex items-center justify-center bg-black/92 p-4"
+        data-car-viewer
+        data-photos={JSON.stringify(photos)}
+        hidden
+      >
+        <img src="" alt="" class="max-h-full max-w-full rounded object-contain" data-car-viewer-img />
+        <button type="button" data-car-viewer-step="-1" aria-label="Previous photo" class="car-stage-arrow left-3">
+          <ChevronLeft class="h-7 w-7" />
+        </button>
+        <button type="button" data-car-viewer-step="1" aria-label="Next photo" class="car-stage-arrow right-3">
+          <ChevronRight class="h-7 w-7" />
+        </button>
+        <button
+          type="button"
+          data-car-viewer-close
+          aria-label="Close photo"
+          class="absolute top-4 right-4 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
+        >
+          <X class="h-5 w-5" />
+        </button>
+      </div>
+    )
+  }
+</dialog>

@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import AutonomousCarousel from "@/components/AutonomousCarousel.astro";
 import AutonomousVideos from "@/components/AutonomousVideos.astro";
 import ButtonLink from "@/components/ButtonLink.astro";
+import GalleryLightbox from "@/components/GalleryLightbox.astro";
 import { AI_TECHNICAL_ROADMAP_URL } from "@/config/site";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 
@@ -32,6 +33,86 @@ const timeline = timelineContent?.items ?? [];
 
 const systems = systemsContent?.systems ?? [];
 const tools = systemsContent?.tools ?? [];
+
+// The autonomous photo gallery (was /gallery?category=Autonomous before the gallery page went).
+const galleryPhotos = [
+  {
+    src: "/autonomous/gallery/ai-flagship.jpg",
+    alt: "TBReAI-1",
+  },
+  {
+    src: "/autonomous/gallery/ai-20260721-1.JPG",
+    alt: "TBReAI-2",
+  },
+  {
+    src: "/autonomous/gallery/ai-20260721-2.JPG",
+    alt: "TBReAI-3",
+  },
+  {
+    src: "/autonomous/gallery/ai-20260721-3.JPG",
+    alt: "TBReAI-4",
+  },
+  {
+    src: "/autonomous/gallery/ai-20260721-4.JPG",
+    alt: "TBReAI-5",
+  },
+  {
+    src: "/autonomous/gallery/ai-20260721-5.JPG",
+    alt: "TBReAI-6",
+  },
+  {
+    src: "/autonomous/gallery/ai-20260721-6.JPG",
+    alt: "TBReAI-7",
+  },
+  {
+    src: "/autonomous/gallery/ai-20260721-7.JPG",
+    alt: "TBReAI-8",
+  },
+  {
+    src: "/autonomous/gallery/ai-20260721-8.JPG",
+    alt: "TBReAI-9",
+  },
+  {
+    src: "/autonomous/gallery/ai-20260721-9.JPG",
+    alt: "TBReAI-10",
+  },
+  {
+    src: "/autonomous/gallery/ai-20260721-10.JPG",
+    alt: "TBReAI-11",
+  },
+  {
+    src: "/autonomous/gallery/ai-img-track.jpeg",
+    alt: "TBReAI team and the car on the track",
+  },
+  {
+    src: "/autonomous/gallery/ai-closeup.jpg",
+    alt: "Closeup of the TBReAI car ",
+  },
+  {
+    src: "/autonomous/gallery/ai-team-car.jpg",
+    alt: "TBReAI team inspect the car",
+  },
+  {
+    src: "/autonomous/2019.jpg",
+    alt: "TBReAI team for 2019-20",
+  },
+  {
+    src: "/autonomous/2021.jpg",
+    alt: "TBReAI team for 2021",
+  },
+  {
+    src: "/autonomous/2022.jpg",
+    alt: "TBReAI team for 2022-23",
+  },
+  {
+    src: "/autonomous/2025.jpg",
+    alt: "TBReAI team for 2024-2025",
+  },
+  {
+    src: "/autonomous/2026.JPG",
+    alt: "TBReAI team for 2026",
+  },
+];
 
 // Team gallery photos are still media configuration rather than page copy.
 const teamPhotos = [
@@ -187,7 +268,7 @@ const heroSlides = [
             ))}
 
             <div class="flex flex-wrap gap-3">
-              <ButtonLink href="/gallery?category=Autonomous">
+              <ButtonLink href="#gallery">
                 {team?.galleryButton}
               </ButtonLink>
 
@@ -421,6 +502,20 @@ const heroSlides = [
         </p>
 
         <AutonomousVideos videos={videos} />
+
+        <div id="gallery" class="mt-16 mb-6 flex scroll-mt-24 items-center gap-4">
+          <h2
+            class="font-bold text-3xl text-zinc-900 tracking-tighter sm:text-4xl"
+          >
+            Gallery
+          </h2>
+
+          <div
+            class="h-px flex-1 bg-gradient-to-r from-tbre-blue to-transparent"
+          ></div>
+        </div>
+
+        <GalleryLightbox images={galleryPhotos} />
 
         <div class="mt-10 flex justify-center">
           <ButtonLink href={AI_TECHNICAL_ROADMAP_URL} variant="orange" external>

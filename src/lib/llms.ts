@@ -67,12 +67,6 @@ export async function buildLlmsTxt(site: URL | undefined): Promise<string> {
       "Partners",
       "Current partners and partnership information",
     ),
-    link(
-      baseUrl,
-      "/gallery",
-      "Gallery",
-      "Photos from across the team's history",
-    ),
     link(baseUrl, "/blog", "Blog", "News and updates from the team"),
     link(
       baseUrl,

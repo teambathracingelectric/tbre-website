@@ -52,7 +52,6 @@ export const navigation: NavigationLink[] = [
   { name: "Recruitment", href: "/recruitment", icon: "Sparkles" },
   { name: "Cars", href: "/cars" },
   { name: "Partners", href: "/partners" },
-  { name: "Gallery", href: "/gallery" },
   { name: "Crowdfunding", href: "/crowdfunding", icon: "Sparkles" },
   { name: "Newsletter", href: SOCIAL_URLS.newsletter },
 ] as const;

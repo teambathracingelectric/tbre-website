@@ -126,10 +126,6 @@ async function main() {
       }
     }
 
-    if (entry.collection === "gallery") {
-      requiredImage(errors, entry, "src", entry.data.src);
-    }
-
     if (entry.collection === "team" && entry.data.image && !publicPathExists(entry.data.image)) {
       errors.push(
         `team/${entry.id}: image references missing public asset ${String(

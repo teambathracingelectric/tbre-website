@@ -1,4 +1,5 @@
 ---
+import CarWindow from "@/components/CarWindow.astro";
 import PageHero from "@/components/PageHero.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { getCars } from "@/lib/content";
@@ -23,36 +24,255 @@ const cars = await getCars();
         </h2>
         <p class="mx-auto mt-4 max-w-2xl text-center text-zinc-600">
           Each year, we push the boundaries of what&apos;s possible, creating
-          faster and more innovative electric racing cars.
+          faster and more innovative electric racing cars. Click on any year
+          to see that year&apos;s car.
         </p>
       </div>
 
       <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3" data-reveal-group>
         {
           cars.map((car) => (
-            <article
-              class="group overflow-hidden rounded-lg border border-zinc-200 bg-white shadow transition-all hover:-translate-y-1 hover:shadow-lg"
+            <button
+              type="button"
+              data-car-open={car.data.year}
+              aria-haspopup="dialog"
+              aria-label={`${car.data.name}: see more of this car`}
+              class="group cursor-pointer overflow-hidden rounded-lg border border-zinc-200 bg-white text-left shadow transition-all hover:-translate-y-1 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-tbre-blue focus-visible:outline-offset-2"
               data-reveal-item
             >
-              <div class="relative aspect-4/3 overflow-hidden">
+              <span class="relative block aspect-4/3 overflow-hidden">
                 <span class="absolute top-2 right-2 z-10 rounded-full bg-tbre-blue px-2.5 py-0.5 font-semibold text-white text-xs">
                   {car.data.year}
                 </span>
                 <img
                   src={car.data.image}
-                  alt={car.data.name}
+                  alt=""
                   class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                   loading="lazy"
                 />
-                <div class="absolute inset-0 bg-linear-to-t from-black/60 to-transparent" />
-                <div class="absolute bottom-0 left-0 p-6">
-                  <h2 class="font-bold text-2xl text-white">{car.data.name}</h2>
-                </div>
-              </div>
-            </article>
+                <span class="absolute inset-0 bg-linear-to-t from-black/60 to-transparent" />
+                <span class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6">
+                  <span class="font-bold text-2xl text-white">{car.data.name}</span>
+                  <span class="translate-y-1 rounded-full bg-tbre-yellow px-3 py-1 font-semibold text-xs text-zinc-900 opacity-0 transition-all group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+                    View car →
+                  </span>
+                </span>
+              </span>
+            </button>
           ))
         }
       </div>
     </section>
+
+    {
+      cars.map((car, index) => (
+        <CarWindow car={car} next={cars[index - 1]} previous={cars[index + 1]} />
+      ))
+    }
+
   </div>
 </BaseLayout>
+
+<style is:global>
+  .car-window {
+    position: fixed;
+    margin: auto;
+    padding: 0;
+    width: calc(100% - 3rem);
+    max-width: 1600px;
+    height: calc(100dvh - 3rem);
+    max-height: none;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: 0 25px 60px -12px rgb(0 0 0 / 0.5);
+  }
+  .car-window::backdrop {
+    background: rgb(9 9 11 / 0.75);
+    backdrop-filter: blur(4px);
+  }
+  @media (max-width: 640px) {
+    .car-window {
+      width: 100%;
+      height: 100dvh;
+      border-radius: 0;
+    }
+  }
+  html:has(.car-window[open]) {
+    overflow: hidden;
+  }
+  /* A slow drift on the photo that stands in for a video. */
+  .car-window[open] .car-drift {
+    animation: car-drift 18s ease-in-out infinite alternate;
+  }
+  @keyframes car-drift {
+    from {
+      transform: scale(1.02) translateX(0);
+    }
+    to {
+      transform: scale(1.12) translateX(-2%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .car-window[open] .car-drift {
+      animation: none;
+    }
+  }
+  .car-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    cursor: pointer;
+    border-radius: 9999px;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--color-tbre-blue);
+    transition: background-color 0.15s;
+  }
+  .car-nav:hover {
+    background: rgb(16 91 171 / 0.08);
+  }
+  .car-nav-light {
+    color: #fff;
+    border: 1px solid rgb(255 255 255 / 0.3);
+  }
+  .car-nav-light:hover {
+    background: rgb(255 255 255 / 0.12);
+  }
+  .car-stage-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 5;
+    display: inline-flex;
+    height: 3rem;
+    width: 3rem;
+    transform: translateY(-50%);
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background: rgb(0 0 0 / 0.35);
+    color: #fff;
+    transition: background-color 0.15s;
+  }
+  .car-stage-arrow:hover {
+    background: rgb(0 0 0 / 0.6);
+  }
+</style>
+
+<script>
+  // A card opens its car's window, growing out of the card. The video only loads while its
+  // window is open, and stops when it closes. The address gets #tbre26 etc., so a link can
+  // open a car straight away.
+  // Set up on every page load: the ClientRouter swaps pages without reloading.
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+  function initCars() {
+    if (!document.querySelector("[data-car-window]")) return;
+
+    const media = (dialog: HTMLDialogElement) =>
+      dialog.querySelectorAll<HTMLIFrameElement | HTMLVideoElement>(
+        "iframe[data-src], video[data-src]",
+      );
+
+    function open(year: string, from?: HTMLElement) {
+      const dialog = document.getElementById(`car-${year}`);
+      if (!(dialog instanceof HTMLDialogElement)) return;
+      dialog.showModal();
+      dialog.querySelector<HTMLElement>("[data-car-scroll]")?.scrollTo(0, 0);
+      for (const el of media(dialog)) {
+        if (!el.getAttribute("src")) el.setAttribute("src", el.dataset.src ?? "");
+        if (el instanceof HTMLVideoElement) el.play().catch(() => {});
+      }
+      history.replaceState(
+        history.state,
+        "",
+        `${location.pathname}${location.search}#tbre${year.slice(2)}`,
+      );
+      if (!from || reduceMotion.matches) return;
+      const a = from.getBoundingClientRect();
+      const b = dialog.getBoundingClientRect();
+      dialog.animate(
+        [
+          {
+            transform: `translate(${a.left + a.width / 2 - (b.left + b.width / 2)}px, ${a.top + a.height / 2 - (b.top + b.height / 2)}px) scale(${a.width / b.width}, ${a.height / b.height})`,
+            opacity: 0.3,
+          },
+          { transform: "none", opacity: 1 },
+        ],
+        { duration: 360, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" },
+      );
+    }
+
+    for (const card of document.querySelectorAll<HTMLElement>("[data-car-open]")) {
+      card.addEventListener("click", () => open(card.dataset.carOpen ?? "", card));
+    }
+
+    for (const dialog of document.querySelectorAll<HTMLDialogElement>("[data-car-window]")) {
+      const viewer = dialog.querySelector<HTMLElement>("[data-car-viewer]");
+      const viewerImg = viewer?.querySelector<HTMLImageElement>("[data-car-viewer-img]");
+      const photos = JSON.parse(viewer?.dataset.photos ?? "[]") as {
+        url: string;
+        alt: string;
+      }[];
+      let photo = 0;
+      const viewerOpen = () => !!viewer && !viewer.hidden;
+      const showPhoto = (i: number) => {
+        if (!viewer || !viewerImg || !photos.length) return;
+        photo = (i + photos.length) % photos.length;
+        viewerImg.src = photos[photo].url;
+        viewerImg.alt = photos[photo].alt;
+        viewer.hidden = false;
+      };
+      const hidePhoto = () => {
+        if (viewer) viewer.hidden = true;
+      };
+
+      dialog.addEventListener("click", (event) => {
+        const t = event.target as HTMLElement;
+        if (t === dialog || t.closest("[data-car-close]")) return dialog.close();
+        const goto = t.closest<HTMLElement>("[data-car-goto]");
+        if (goto) {
+          dialog.close();
+          return open(goto.dataset.carGoto ?? "");
+        }
+        const ph = t.closest<HTMLElement>("[data-car-photo]");
+        if (ph) return showPhoto(Number(ph.dataset.carPhoto));
+        const step = t.closest<HTMLElement>("[data-car-viewer-step]");
+        if (step) return showPhoto(photo + Number(step.dataset.carViewerStep));
+        if (t === viewer || t.closest("[data-car-viewer-close]")) hidePhoto();
+      });
+
+      dialog.addEventListener("keydown", (event) => {
+        if (!viewerOpen()) return;
+        if (event.key === "ArrowRight") showPhoto(photo + 1);
+        if (event.key === "ArrowLeft") showPhoto(photo - 1);
+      });
+
+      // Esc closes an open photo first, then the window.
+      dialog.addEventListener("cancel", (event) => {
+        if (viewerOpen()) {
+          event.preventDefault();
+          hidePhoto();
+        }
+      });
+
+      dialog.addEventListener("close", () => {
+        for (const el of media(dialog)) {
+          if (el instanceof HTMLVideoElement) el.pause();
+          else el.removeAttribute("src");
+        }
+        hidePhoto();
+        if (/^#tbre\d\d$/.test(location.hash)) {
+          history.replaceState(history.state, "", `${location.pathname}${location.search}`);
+        }
+      });
+    }
+
+    const hash = location.hash.match(/^#tbre(\d\d)$/);
+    if (hash) open(`20${hash[1]}`);
+  }
+
+  document.addEventListener("astro:page-load", initCars);
+</script>
