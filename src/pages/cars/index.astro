@@ -24,8 +24,8 @@ const cars = await getCars();
         </h2>
         <p class="mx-auto mt-4 max-w-2xl text-center text-zinc-600">
           Each year, we push the boundaries of what&apos;s possible, creating
-          faster and more innovative electric racing cars. Click a car to see
-          it in action.
+          faster and more innovative electric racing cars. Click on any year
+          to see that year&apos;s car.
         </p>
       </div>
 
@@ -36,7 +36,7 @@ const cars = await getCars();
               type="button"
               data-car-open={car.data.year}
               aria-haspopup="dialog"
-              aria-label={`${car.data.name}: see it in action and its photos`}
+              aria-label={`${car.data.name}: see more of this car`}
               class="group cursor-pointer overflow-hidden rounded-lg border border-zinc-200 bg-white text-left shadow transition-all hover:-translate-y-1 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-tbre-blue focus-visible:outline-offset-2"
               data-reveal-item
             >
