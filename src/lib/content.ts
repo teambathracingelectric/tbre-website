@@ -1,5 +1,6 @@
 import { type CollectionEntry, getCollection } from "astro:content";
 import { ACTIVE_SEASON } from "@/config/site";
+import { videoUrl } from "@/lib/video";
 
 export type CarEntry = CollectionEntry<"cars">;
 export type TeamEntry = CollectionEntry<"team">;
@@ -176,5 +177,5 @@ export function carVideo(url: string | undefined) {
       src: `https://drive.google.com/file/d/${drive[1]}/preview`,
     };
   }
-  return { kind: "file" as const, src: url };
+  return { kind: "file" as const, src: videoUrl(url) };
 }
