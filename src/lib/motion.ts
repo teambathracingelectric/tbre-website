@@ -117,7 +117,10 @@ export function initSlideUps(root: ParentNode = document): void {
       { ease: "linear" },
     );
     slideCancels.push(
-      scroll(animation, { target: element, offset: ["start end", "start 0.6"] }),
+      scroll(animation, {
+        target: element,
+        offset: ["start end", "start 0.6"],
+      }),
     );
   }
 }
