@@ -66,12 +66,13 @@ const imageUrl = new URL(image, SITE_URL).toString();
     <ChristmasTheme />
 
     <script>
-      import { initCountUps, initHovers, initReveals } from "@/lib/motion";
+      import { initCountUps, initHovers, initReveals, initSlideUps } from "@/lib/motion";
 
       let hoversReady = false;
 
       function setup() {
         initReveals();
+        initSlideUps();
         initCountUps();
         if (!hoversReady) {
           initHovers();
