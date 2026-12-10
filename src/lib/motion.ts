@@ -1,4 +1,4 @@
-import { animate, inView, stagger } from "motion";
+import { animate, inView, scroll, stagger } from "motion";
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const REVEAL_DISTANCE = 16;
@@ -83,6 +83,45 @@ export function initReveals(root: ParentNode = document): void {
     } else {
       inView(group, play, { amount: 0.2 });
     }
+  }
+}
+
+// Scroll-linked slide-ups (initSlideUps): how far below its place an image
+// starts, on wide and narrow screens, and the listeners to cancel when the page
+// changes (ClientRouter keeps this module alive across navigations).
+const SLIDE_DISTANCE = 120;
+const SLIDE_DISTANCE_NARROW = 70;
+let slideCancels: Array<() => void> = [];
+
+/**
+ * Slide `[data-slide-up]` elements up into place as the page scrolls, tied to
+ * the scroll position rather than played once (as on amzracing.ch): an image
+ * sits lower down while its top is entering the bottom of the screen and
+ * reaches its place by the time its top is 60% of the way up. Scrolling back
+ * reverses it. Skipped entirely for reduced motion.
+ */
+export function initSlideUps(root: ParentNode = document): void {
+  for (const cancel of slideCancels) cancel();
+  slideCancels = [];
+  if (prefersReducedMotion()) return;
+
+  const distance = window.matchMedia("(min-width: 1024px)").matches
+    ? SLIDE_DISTANCE
+    : SLIDE_DISTANCE_NARROW;
+
+  for (const element of root.querySelectorAll<HTMLElement>("[data-slide-up]")) {
+    element.style.willChange = "transform";
+    const animation = animate(
+      element,
+      { y: [distance, 0] },
+      { ease: "linear" },
+    );
+    slideCancels.push(
+      scroll(animation, {
+        target: element,
+        offset: ["start end", "start 0.6"],
+      }),
+    );
   }
 }
 

@@ -1,5 +1,4 @@
 ---
-import { Award, Clock, Users, Zap } from "@lucide/astro";
 import ButtonLink from "@/components/ButtonLink.astro";
 import SponsorWheel from "@/components/SponsorWheel.astro";
 import { HOME_VIDEO_URL } from "@/config/site";
@@ -72,139 +71,146 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
     
     <SponsorWheel />
 
-    <section class="py-20" data-reveal>
-      <div class="container mx-auto px-4">
-        <div class="grid gap-12 lg:grid-cols-2 lg:items-center">
-          <div class="space-y-6 lg:order-2">
-            <p class="text-lg text-zinc-600">
-              Team Bath Racing Electric is an electric Formula Student team
-              based out of the University of Bath&apos;s Faculty of Engineering
-              and Design.
-              <br /><br />
-              Formula Student is the world&apos;s largest student engineering competition,
-              with over 600 universities taking part in its numerous competitions
-              internationally.
-            </p>
-            <ButtonLink
-              href="https://imeche.org/events/formula-student"
-              external
-            >
-              Visit the Formula Student Website
-            </ButtonLink>
-          </div>
-          <img
-            src="/landing_car_1.jpg"
-            alt="TBRe car at Formula Student"
-            width="800"
-            height="600"
-            class="rounded-lg object-cover lg:order-1"
-            loading="lazy"
-          />
-        </div>
-      </div>
-    </section>
-
-    <section class="py-20" data-reveal>
-      <div class="container mx-auto px-4">
-        <div class="grid gap-12 lg:grid-cols-2 lg:items-center">
-          <div class="space-y-6">
-            <p class="text-lg text-zinc-600">
-              <!-- We take pride in our current position as one of the top Electric
-              Formula Student teams in the UK, a testament to our commitment and
-              excellence since 2015.
-              <br /><br /> -->
-              There is an emphasis within the team to produce bespoke, in-house designs
-              to ensure the car is optimised for racing conditions. This philosophy
-              provides a platform for both learning and innovation, and allows the
-              team and its members to develop year on year.
-            </p>
-          </div>
-          <img
-            src="/landing_car_2.jpg"
-            alt="TBRe racing car"
-            width="800"
-            height="600"
-            class="rounded-lg object-cover"
-            loading="lazy"
-          />
-        </div>
-      </div>
-    </section>
-
-    {/* The yellow stays put; only the contents fade in. */}
-    <section class="bg-tbre-yellow py-20">
+    {/* About Us: a statement, the intro and the stats (design option 1, "Chapters"). */}
+    <section class="py-24 md:py-32">
       <div class="container mx-auto px-4" data-reveal>
-        <h2
-          class="mb-12 text-center font-bold text-3xl text-white tracking-tighter sm:text-4xl"
-        >
+        <p class="mb-4 font-bold text-sm text-tbre-blue tracking-[0.2em] uppercase">
           About Us
-        </h2>
-        <div class="grid gap-8 text-white lg:grid-cols-2">
-          <p class="flex-1 text-lg leading-relaxed">
-            Team Bath Racing Electric (TBRe) was founded in 2015. We are an
-            exciting and innovative student motorsport team based at the
-            University of Bath. Our team of undergraduates from across the
-            university design, build and race a formula-style car for the
+        </p>
+        <div class="grid gap-8 lg:grid-cols-2 lg:items-end lg:gap-16">
+          <h2
+            class="font-bold text-4xl text-zinc-900 leading-[1.02] tracking-tighter sm:text-5xl lg:text-6xl"
+          >
+            Founded in 2015. <span class="text-tbre-blue">Racing electric</span> ever
+            since.
+          </h2>
+          <p class="text-lg text-zinc-600 leading-relaxed">
+            Team Bath Racing Electric (TBRe) is an exciting and innovative student
+            motorsport team based at the University of Bath. Our undergraduates from
+            across the university design, build and race a formula-style car for the
             Formula Student competition against teams from all around the world.
-            <br /><br />
-            We compete at Silverstone each year for the UK event and travel around
-            the world to compete in international Formula student events. We were
-            the first UK electric team to compete abroad, competing in Zhuhai, China
-            in 2018.
-          </p>
-          <p class="flex-1 text-lg leading-relaxed">
-            In 2022 we competed in Italy and Spain which helped maintain our
-            spot as #1 UK Electric Formula Student Team.
-            <br /><br />
-            Unlike many competitors, TBRe utilises a fully electric powertrain with
-            dual motor in-hubs and a custom in-house designed and built battery
-            pack.
-            <br /><br />
-            TBRe is widely recognized as a leading Formula Student team in the United
-            Kingdom, particularly distinguished for its mastery of electric powertrains,
-            a distinction consistently upheld since the 2017 competition.
           </p>
         </div>
       </div>
-    </section>
-
-    {/* One blue band for the stats and the video: only their contents fade in, so the blue
-        background is there from the start and no white shows between them while scrolling. */}
-    <section class="bg-tbre-blue py-20 text-white" data-reveal-group>
-      <div class="container mx-auto px-4">
-        <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="container mx-auto mt-16 px-4" data-reveal-group>
+        <div
+          class="grid gap-8 border-zinc-900 border-t-2 pt-8 sm:grid-cols-2 lg:grid-cols-4"
+        >
           {
             [
-              { icon: Clock, value: 10, suffix: "+", label: "Years of Racing" },
-              { icon: Users, value: 300, suffix: "+", label: "Team Members" },
-              { icon: Award, value: 15, suffix: "+", label: "Awards Won" },
-              { icon: Zap, value: 100, suffix: "%", label: "Electric Power" },
+              { value: 10, suffix: "+", label: "Years of Racing" },
+              { value: 300, suffix: "+", label: "Team Members" },
+              { value: 15, suffix: "+", label: "Awards Won" },
+              { value: 100, suffix: "%", label: "Electric Power" },
             ].map((stat) => (
-              <div class="text-center" data-reveal-item>
-                <stat.icon class="mx-auto mb-4 h-8 w-8 text-tbre-yellow" />
+              <div data-reveal-item>
                 <div
-                  class="font-bold text-4xl text-tbre-yellow"
+                  class="font-extrabold text-5xl text-tbre-blue tracking-tighter sm:text-6xl"
                   data-count-up={stat.value}
                   data-count-suffix={stat.suffix}
                 >
                   {stat.value}
                   {stat.suffix}
                 </div>
-                <div class="mt-2 text-white/80">{stat.label}</div>
+                <div class="mt-1 font-semibold text-sm text-zinc-600 tracking-widest uppercase">
+                  {stat.label}
+                </div>
               </div>
             ))
           }
         </div>
       </div>
+    </section>
 
-      <div class="container mx-auto mt-20 px-4" data-reveal-item>
-        <h2
-          class="mb-10 text-center font-bold text-3xl text-white tracking-tighter sm:text-4xl"
-        >
+    {/* Chapters: label, heading, text and one button beside a large photo, alternating sides. */}
+    {
+      [
+        {
+          label: "Our Cars",
+          title: "Fully electric, designed and built in-house",
+          text: "Unlike many competitors, TBRe utilises a fully electric powertrain with dual motor in-hubs and a custom in-house designed and built battery pack. There is an emphasis within the team to produce bespoke, in-house designs to ensure the car is optimised for racing conditions.",
+          button: { label: "To the garage", href: "/cars" },
+          image: { src: "/home_garage.jpg", alt: "TBRe's 2025 car" },
+        },
+        {
+          label: "Formula Student",
+          title: "The world's largest student engineering competition",
+          text: "Over 600 universities take part in its competitions internationally. We compete at Silverstone each year for the UK event, and were the first UK electric team to compete abroad, in Zhuhai, China in 2018.",
+          button: {
+            label: "Visit Formula Student",
+            href: "https://imeche.org/events/formula-student",
+            external: true,
+          },
+          image: { src: "/landing_car_2.jpg", alt: "TBRe racing car" },
+        },
+        {
+          label: "Our Achievements",
+          title: "#1 UK Electric Formula Student Team",
+          text: "In 2022 we competed in Italy and Spain, which helped maintain our spot as the UK's leading electric team. The 2019 team designed a hybrid carbon fibre and spaceframe chassis with a minimised battery pack, dropping the car under 200kg.",
+          image: { src: "/our_achievements.jpg", alt: "TBRe achievements" },
+        },
+        {
+          label: "Our Team",
+          title: "Truly cross-disciplinary",
+          text: "Motivated, committed students from across our Engineering faculty, as well as Management and Computer Science, sharing and gaining knowledge year on year.",
+          button: { label: "Meet our team", href: "/team" },
+          image: { src: "/our_members.jpg", alt: "TBRe members" },
+        },
+      ].map((chapter, i) => (
+        <section class="py-10 md:py-14">
+          <div
+            class:list={[
+              "container mx-auto grid gap-10 px-4 lg:items-center lg:gap-16",
+              i % 2 === 0 ? "lg:grid-cols-[7fr_5fr]" : "lg:grid-cols-[5fr_7fr]",
+            ]}
+          >
+            <img
+              data-slide-up
+              src={chapter.image.src}
+              alt={chapter.image.alt}
+              width="1600"
+              height="1200"
+              loading="lazy"
+              class:list={[
+                "h-72 w-full rounded-xl object-cover sm:h-96 lg:h-130",
+                i % 2 === 1 && "lg:order-2",
+              ]}
+            />
+            <div class="flex flex-col items-start gap-5" data-reveal>
+              <p class="font-bold text-sm text-tbre-blue tracking-[0.2em] uppercase">
+                {chapter.label}
+              </p>
+              <h3
+                class="font-bold text-3xl text-zinc-900 leading-tight tracking-tight sm:text-4xl"
+              >
+                {chapter.title}
+              </h3>
+              <p class="text-lg text-zinc-600 leading-relaxed">{chapter.text}</p>
+              {
+                chapter.button && (
+                  <ButtonLink
+                    href={chapter.button.href}
+                    external={chapter.button.external}
+                    class="font-bold tracking-widest uppercase"
+                  >
+                    {chapter.button.label}
+                  </ButtonLink>
+                )
+              }
+            </div>
+          </div>
+        </section>
+      ))
+    }
+
+    {/* The video on blue: the band is there from the start, only its contents fade in. */}
+    <section class="mt-14 bg-tbre-blue py-20 text-white md:py-24">
+      <div class="container mx-auto max-w-5xl px-4 text-center" data-reveal>
+        <p class="mb-8 font-bold text-sm text-tbre-yellow tracking-[0.2em] uppercase">
           See TBRe in action
-        </h2>
+        </p>
         <div
-          class="relative mx-auto aspect-video w-full max-w-5xl overflow-hidden rounded-lg bg-zinc-900 shadow-2xl"
+          class="relative aspect-video w-full overflow-hidden rounded-xl bg-tbre-blue-cool shadow-2xl"
         >
           <div
             class="absolute inset-0 flex items-center justify-center"
@@ -227,92 +233,99 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
       </div>
     </section>
 
-    <section class="py-20" data-reveal>
-      <div class="container mx-auto px-4">
-        <div class="grid gap-12 lg:grid-cols-2 lg:items-center">
-          <div class="space-y-6 lg:order-2">
-            <h2
-              class="font-bold text-3xl text-zinc-900 tracking-tighter sm:text-4xl"
-            >
-              Our Achievements
-            </h2>
-            <p class="text-lg text-zinc-600">
-              Since our formation in 2015, TBRe has grown and developed at an
-              astonishing rate. In 2018 a very reliable platform was designed,
-              allowing for the 2019 team to design a hybrid carbon fiber and
-              spaceframe chassis as well as a minimised battery pack, dropping
-              the weight of the car to under 200kg.
-            </p>
-          </div>
-          <img
-            src="/our_achievements.jpg"
-            alt="TBRe achievements"
-            width="800"
-            height="600"
-            class="rounded-lg object-cover lg:order-1"
-            loading="lazy"
-          />
+    {/* Partners on yellow, with navy text so it reads on the yellow. */}
+    <section class="bg-tbre-yellow py-20 md:py-24">
+      <div
+        class="container mx-auto grid gap-10 px-4 lg:grid-cols-[2fr_1fr] lg:items-center"
+        data-reveal
+      >
+        <div>
+          <p class="mb-3 font-bold text-sm text-tbre-blue-cool tracking-[0.2em] uppercase">
+            Our Partners
+          </p>
+          <h3
+            class="mb-4 font-bold text-3xl text-tbre-blue-cool leading-tight tracking-tight sm:text-4xl lg:text-5xl"
+          >
+            Our project would not be possible without them
+          </h3>
+          <p class="text-lg text-tbre-blue-cool leading-relaxed">
+            We work hard to provide a mutually beneficial relationship with each of our
+            supporting organisations, from a simple promotion in our team media to
+            close technical collaboration on some of the most innovative aspects of our
+            car.
+          </p>
+        </div>
+        <div class="flex flex-col gap-3">
+          <a
+            href="/partners"
+            class="rounded-md bg-tbre-blue-cool px-6 py-4 text-center font-bold text-sm text-white tracking-widest uppercase transition-colors hover:bg-tbre-blue-cool/90"
+            data-hover
+          >
+            Meet our partners
+          </a>
+          <a
+            href="/2026-27_TBRe_Partnership_prospectus.pdf"
+            class="rounded-md bg-white px-6 py-4 text-center font-bold text-sm text-tbre-blue-cool tracking-widest uppercase transition-colors hover:bg-white/90"
+            data-hover
+          >
+            Become a partner
+          </a>
         </div>
       </div>
     </section>
 
-    <section class="py-20" data-reveal>
+    {/* Get involved (from design option 4): four ways in. */}
+    <section class="py-24">
       <div class="container mx-auto px-4">
-        <div class="grid gap-12 lg:grid-cols-2 lg:items-center">
-          <div class="space-y-6">
-            <h2
-              class="font-bold text-3xl text-zinc-900 tracking-tighter sm:text-4xl"
-            >
-              Our Members
-            </h2>
-            <p class="text-lg text-zinc-600">
-              We are comprised of over 100 professional, motivated, and
-              committed students from across our Engineering faculty as well as
-              Management and Computer Science, making our team truly
-              cross-disciplinary and allowing students from any discipline to
-              share and gain knowledge.
-            </p>
-            <ButtonLink href="/team">Meet our Team</ButtonLink>
-          </div>
-          <img
-            src="/our_members.jpg"
-            alt="TBRe members"
-            width="800"
-            height="600"
-            class="rounded-lg object-cover"
-            loading="lazy"
-          />
+        <div data-reveal>
+          <h2 class="mb-4 font-bold text-4xl text-zinc-900 tracking-tighter sm:text-5xl">
+            Get involved
+          </h2>
+          <p class="mb-10 max-w-2xl text-lg text-zinc-600 leading-relaxed">
+            Formula Student is the world&apos;s largest student engineering competition,
+            with over 600 universities taking part. Here&apos;s how you can be part of
+            ours.
+          </p>
         </div>
-      </div>
-    </section>
-
-    <section class="py-20" data-reveal>
-      <div class="container mx-auto px-4">
-        <div class="grid gap-12 lg:grid-cols-2 lg:items-center">
-          <div class="space-y-6 lg:order-2">
-            <h2
-              class="font-bold text-3xl text-zinc-900 tracking-tighter sm:text-4xl"
-            >
-              Our Partners
-            </h2>
-            <p class="text-lg text-zinc-600">
-              Our project would not be possible without the generous support of
-              our many partners. We work hard to provide a mutually beneficial
-              relationship with each of our supporting organisations. This can
-              range from a simple promotion in our team media to close technical
-              collaboration on some of the exciting and innovative aspects of
-              our car.
-            </p>
-            <ButtonLink href="/partners">Meet our Partners</ButtonLink>
-          </div>
-          <img
-            src="/our_sponsors.jpg"
-            alt="TBRe partners"
-            width="800"
-            height="600"
-            class="rounded-lg object-cover lg:order-1"
-            loading="lazy"
-          />
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4" data-reveal-group>
+          <a
+            href="/recruitment"
+            class="flex min-h-50 flex-col justify-between gap-10 rounded-2xl bg-tbre-blue p-7 text-white"
+            data-reveal-item
+            data-hover
+          >
+            <span class="font-bold text-2xl">Join the team</span>
+            <span class="font-semibold text-sm text-tbre-yellow">Recruitment →</span>
+          </a>
+          <a
+            href="/2026-27_TBRe_Partnership_prospectus.pdf"
+            class="flex min-h-50 flex-col justify-between gap-10 rounded-2xl bg-tbre-yellow p-7 text-tbre-blue-cool"
+            data-reveal-item
+            data-hover
+          >
+            <span class="font-bold text-2xl">Become a partner</span>
+            <span class="font-semibold text-sm">Partnership prospectus →</span>
+          </a>
+          <a
+            href="/crowdfunding"
+            class="flex min-h-50 flex-col justify-between gap-10 rounded-2xl bg-tbre-blue-cool p-7 text-white"
+            data-reveal-item
+            data-hover
+          >
+            <span class="font-bold text-2xl">Adopt a cell</span>
+            <span class="font-semibold text-sm text-tbre-yellow">Crowdfunding →</span>
+          </a>
+          <a
+            href="https://imeche.org/events/formula-student"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex min-h-50 flex-col justify-between gap-10 rounded-2xl bg-zinc-100 p-7 text-zinc-900"
+            data-reveal-item
+            data-hover
+          >
+            <span class="font-bold text-2xl">Formula Student</span>
+            <span class="font-semibold text-sm text-tbre-blue">Visit the website ↗</span>
+          </a>
         </div>
       </div>
     </section>
