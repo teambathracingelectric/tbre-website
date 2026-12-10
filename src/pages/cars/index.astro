@@ -1,10 +1,13 @@
 ---
+import CarCurtain from "@/components/CarCurtain.astro";
 import CarWindow from "@/components/CarWindow.astro";
 import PageHero from "@/components/PageHero.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { getCars } from "@/lib/content";
+import { getCars, getCarsInDevelopment } from "@/lib/content";
 
 const cars = await getCars();
+// Cars still being built get a covered slot at the front, with no window to open.
+const comingCars = await getCarsInDevelopment();
 ---
 
 <BaseLayout
@@ -30,6 +33,13 @@ const cars = await getCars();
       </div>
 
       <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3" data-reveal-group>
+        {
+          comingCars.map((car) => (
+            <div class="relative z-10" data-reveal-item>
+              <CarCurtain name={car.data.name} />
+            </div>
+          ))
+        }
         {
           cars.map((car) => (
             <button
@@ -275,4 +285,14 @@ const cars = await getCars();
   }
 
   document.addEventListener("astro:page-load", initCars);
+
+  // DESIGN PICKER (temporary, while the TBRe27 cloth is being chosen): ?curtain=velvet,
+  // silk, sheet or tarp shows that design. Remove once one is picked.
+  document.addEventListener("astro:page-load", () => {
+    const pick = new URLSearchParams(location.search).get("curtain");
+    if (!pick || !["velvet", "silk", "sheet", "tarp"].includes(pick)) return;
+    for (const el of document.querySelectorAll<HTMLElement>("[data-curtain]")) {
+      el.dataset.curtain = pick;
+    }
+  });
 </script>

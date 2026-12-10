@@ -20,6 +20,12 @@ const cars = defineCollection({
     video: z.string().optional(),
     listed: z.boolean().default(true),
     published: z.boolean().default(true),
+    /**
+     * Still being built: the Cars page shows a covered slot for it (CarCurtain), with no
+     * window, whatever `published` says. Leave `published: false` so it stays out of the
+     * windows, the year arrows and llms.txt until it is revealed.
+     */
+    inDevelopment: z.boolean().default(false),
     gallery: z
       .array(
         z.object({

@@ -16,6 +16,12 @@ export async function getCars(options: { includeUnlisted?: boolean } = {}) {
     .sort((a, b) => b.data.year - a.data.year);
 }
 
+/** Cars still being built, newest first: shown covered on the Cars page (`inDevelopment`). */
+export async function getCarsInDevelopment() {
+  const entries = await getCollection("cars", ({ data }) => data.inDevelopment);
+  return entries.sort((a, b) => b.data.year - a.data.year);
+}
+
 export async function getCarByYear(year: number) {
   const cars = await getCars({ includeUnlisted: true });
   return cars.find((car) => car.data.year === year);
