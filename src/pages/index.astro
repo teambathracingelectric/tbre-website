@@ -131,8 +131,9 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
       </div>
     </section>
 
-    <section class="bg-tbre-yellow py-20" data-reveal>
-      <div class="container mx-auto px-4">
+    {/* The yellow stays put; only the contents fade in. */}
+    <section class="bg-tbre-yellow py-20">
+      <div class="container mx-auto px-4" data-reveal>
         <h2
           class="mb-12 text-center font-bold text-3xl text-white tracking-tighter sm:text-4xl"
         >
@@ -156,8 +157,8 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
             spot as #1 UK Electric Formula Student Team.
             <br /><br />
             Unlike many competitors, TBRe utilises a fully electric powertrain with
-            an Emrax 228 motor rear-wheel drive and a custom in-house designed and
-            built battery pack.
+            dual motor in-hubs and a custom in-house designed and built battery
+            pack.
             <br /><br />
             TBRe is widely recognized as a leading Formula Student team in the United
             Kingdom, particularly distinguished for its mastery of electric powertrains,
@@ -167,6 +168,8 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
       </div>
     </section>
 
+    {/* One blue band for the stats and the video: only their contents fade in, so the blue
+        background is there from the start and no white shows between them while scrolling. */}
     <section class="bg-tbre-blue py-20 text-white" data-reveal-group>
       <div class="container mx-auto px-4">
         <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
@@ -193,11 +196,8 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
           }
         </div>
       </div>
-    </section>
 
-    {/* Follows the blue stats band, so it needs no top padding of its own. */}
-    <section class="bg-tbre-blue pb-20" data-reveal>
-      <div class="container mx-auto px-4">
+      <div class="container mx-auto mt-20 px-4" data-reveal-item>
         <h2
           class="mb-10 text-center font-bold text-3xl text-white tracking-tighter sm:text-4xl"
         >
