@@ -1,0 +1,244 @@
+---
+/**
+ * A car still in development: its slot on the Cars page, covered by a linen dust sheet
+ * hung from a rail at the top of the box. The sheet spills over the box's sides and below
+ * its bottom, has the team's racing stripes down its centre, and a blue acrylic plaque
+ * with the car's name sits in front of it on four stand-offs. Not a button: there is no
+ * window to open yet.
+ */
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+---
+
+<div class="curtain" role="img" aria-label={`${name}: still in development, under wraps`}>
+  <span class="curtain-frame" aria-hidden="true"></span>
+  <span class="curtain-cloth" aria-hidden="true">
+    <span class="curtain-stripes"></span>
+    <span class="curtain-folds"></span>
+  </span>
+  <span class="curtain-rail" aria-hidden="true"></span>
+  <span class="curtain-hanger" aria-hidden="true">
+    <span class="curtain-plaque">
+      <span class="pq-bolt tl"></span>
+      <span class="pq-bolt tr"></span>
+      <span class="pq-bolt bl"></span>
+      <span class="pq-bolt br"></span>
+      <span class="pq-name">{name}</span>
+      <span class="pq-sub">In development</span>
+    </span>
+  </span>
+</div>
+
+<style>
+  .curtain {
+    --hang-x: 10px; /* how far the sheet spills past each side */
+    --hang-y: 20px; /* and below the bottom */
+    --hem: 22px; /* depth of the scalloped bottom edge */
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 3;
+    isolation: isolate;
+  }
+  /* The empty box behind the sheet: the window that isn't ready yet. */
+  .curtain-frame {
+    position: absolute;
+    inset: 0;
+    border-radius: 0.5rem;
+    background: #e4e4e7;
+    box-shadow: inset 0 0 0 1px #d4d4d8;
+  }
+
+  /* ── the sheet ── */
+  .curtain-cloth {
+    position: absolute;
+    top: 4px;
+    left: calc(-1 * var(--hang-x));
+    right: calc(-1 * var(--hang-x));
+    bottom: calc(-1 * var(--hang-y));
+    transform-origin: 50% 0;
+    background: #f4f2ec;
+    filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.26));
+    /*
+     * The outline: a solid body plus a scalloped hem, one dip per fold. The two mask
+     * layers overlap by 2px; butted edge to edge they leave a hairline seam while the
+     * sheet sways.
+     */
+    -webkit-mask:
+      linear-gradient(#000 0 0) top / 100% calc(100% - var(--hem) + 2px) no-repeat,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'%3E%3Cpath d='M0 0H400V14C380 22 362 24 344 17C326 10 310 22 288 21C266 20 254 9 232 13C210 17 196 24 172 19C148 14 136 8 112 15C88 22 72 23 52 16C34 10 18 18 0 12Z'/%3E%3C/svg%3E")
+        bottom / 100% var(--hem) no-repeat;
+    mask:
+      linear-gradient(#000 0 0) top / 100% calc(100% - var(--hem) + 2px) no-repeat,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'%3E%3Cpath d='M0 0H400V14C380 22 362 24 344 17C326 10 310 22 288 21C266 20 254 9 232 13C210 17 196 24 172 19C148 14 136 8 112 15C88 22 72 23 52 16C34 10 18 18 0 12Z'/%3E%3C/svg%3E")
+        bottom / 100% var(--hem) no-repeat;
+  }
+  /*
+   * The racing stripes, dead centre: blue, a yellow pinstripe, a gap, a yellow pinstripe,
+   * blue. Built from real boxes and borders rather than a hard-stop gradient, so the edges
+   * stay smooth while the sheet sways.
+   */
+  .curtain-stripes {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 39%;
+    width: 22%;
+    background: #105bab;
+  }
+  .curtain-stripes::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 37%;
+    width: 26%;
+    box-sizing: border-box;
+    border-left: 4px solid #ffc423;
+    border-right: 4px solid #ffc423;
+    background: #f4f2ec;
+  }
+  /* Folds over everything, multiplied, so they shade the stripes as well as the linen. */
+  .curtain-folds {
+    position: absolute;
+    inset: 0;
+    mix-blend-mode: multiply;
+    background:
+      linear-gradient(to bottom, rgb(0 0 0 / 0.08), transparent 20%, transparent 75%, rgb(0 0 0 / 0.16)),
+      linear-gradient(to right, rgb(0 0 0 / 0.18), transparent 7%, transparent 93%, rgb(0 0 0 / 0.18)),
+      repeating-linear-gradient(
+        93deg,
+        rgb(60 50 30 / 0.16) 0,
+        rgb(255 255 255 / 0.5) 5%,
+        rgb(60 50 30 / 0.08) 9%,
+        rgb(255 255 255 / 0.35) 12%,
+        rgb(60 50 30 / 0.16) 17%
+      );
+    animation: curtain-breathe 7s ease-in-out infinite alternate;
+  }
+  .curtain-rail {
+    position: absolute;
+    top: 0;
+    left: calc(-1 * var(--hang-x) - 8px);
+    right: calc(-1 * var(--hang-x) - 8px);
+    z-index: 2;
+    height: 7px;
+    border-radius: 999px;
+    background: linear-gradient(#e7e9ee, #a3a9b5 60%, #7d8491);
+    box-shadow: 0 2px 3px rgb(0 0 0 / 0.25);
+  }
+
+  /* ── the plaque: blue acrylic on four brushed-steel stand-offs ── */
+  .curtain-hanger {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .curtain-plaque {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+    min-width: 46%;
+    padding: 0.85rem 1.6rem 0.75rem;
+    border-radius: 6px;
+    border: 1px solid rgb(255 255 255 / 0.35);
+    color: #ffc423;
+    background:
+      linear-gradient(160deg, rgb(255 255 255 / 0.35), rgb(255 255 255 / 0.05) 40%, transparent 41%),
+      rgb(16 91 171 / 0.94);
+    box-shadow:
+      0 10px 22px rgb(0 0 0 / 0.35),
+      inset 0 0 0 1px rgb(0 0 0 / 0.15);
+  }
+  .pq-bolt {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    border: 1px solid #3f3f46;
+    background: radial-gradient(circle at 35% 30%, #fff 0, #d4d8df 35%, #8a909c 100%);
+    box-shadow: 0 1px 1.5px rgb(0 0 0 / 0.35);
+  }
+  .pq-bolt.tl {
+    top: 7px;
+    left: 7px;
+  }
+  .pq-bolt.tr {
+    top: 7px;
+    right: 7px;
+  }
+  .pq-bolt.bl {
+    bottom: 7px;
+    left: 7px;
+  }
+  .pq-bolt.br {
+    bottom: 7px;
+    right: 7px;
+  }
+  .pq-name {
+    font-weight: 800;
+    font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+    line-height: 1;
+    letter-spacing: 0.01em;
+  }
+  .pq-sub {
+    font-weight: 600;
+    font-size: 0.62rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #fff;
+  }
+
+  /* A breeze on hover: the sheet sways from the rail. The plaque stays put. */
+  .curtain:hover .curtain-cloth {
+    animation: curtain-sway 2.6s ease-in-out;
+  }
+  @keyframes curtain-sway {
+    0%,
+    100% {
+      transform: none;
+    }
+    25% {
+      transform: skewX(1.6deg);
+    }
+    55% {
+      transform: skewX(-1.1deg);
+    }
+    80% {
+      transform: skewX(0.5deg);
+    }
+  }
+  @keyframes curtain-breathe {
+    from {
+      background-position-x: 0;
+    }
+    to {
+      background-position-x: 10px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .curtain-folds,
+    .curtain:hover .curtain-cloth {
+      animation: none;
+    }
+  }
+
+  /* Phones: keep the sheet and rail inside the page's 16px side margin, so nothing scrolls sideways. */
+  @media (max-width: 640px) {
+    .curtain {
+      --hang-x: 5px;
+    }
+    .curtain-rail {
+      left: calc(-1 * var(--hang-x) - 4px);
+      right: calc(-1 * var(--hang-x) - 4px);
+    }
+  }
+</style>
