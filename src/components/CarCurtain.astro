@@ -1,36 +1,31 @@
 ---
 /**
- * A car still in development: its slot on the Cars page, covered by a cloth hung from the
- * top of the box. The cloth spills over the box's sides and below its bottom, and a plaque
- * with the car's name hangs in front of it. Not a button: there is no window to open yet.
- *
- * One set of parts (rail, cloth, folds, stripes, hem, cords, plaque), restyled per design by
- * `data-curtain`. The designs being compared: velvet, silk, sheet, tarp.
+ * A car still in development: its slot on the Cars page, covered by a linen dust sheet
+ * hung from a rail at the top of the box. The sheet spills over the box's sides and below
+ * its bottom, has the team's racing stripes down its centre, and a blue acrylic plaque
+ * with the car's name sits in front of it on four stand-offs. Not a button: there is no
+ * window to open yet.
  */
 interface Props {
   name: string;
-  variant?: "velvet" | "silk" | "sheet" | "tarp";
 }
 
-const { name, variant = "velvet" } = Astro.props;
+const { name } = Astro.props;
 ---
 
-<div
-  class="curtain"
-  data-curtain={variant}
-  role="img"
-  aria-label={`${name}: still in development, under wraps`}
->
+<div class="curtain" role="img" aria-label={`${name}: still in development, under wraps`}>
   <span class="curtain-frame" aria-hidden="true"></span>
   <span class="curtain-cloth" aria-hidden="true">
-    <span class="curtain-folds"></span>
     <span class="curtain-stripes"></span>
-    <span class="curtain-hem"></span>
+    <span class="curtain-folds"></span>
   </span>
   <span class="curtain-rail" aria-hidden="true"></span>
   <span class="curtain-hanger" aria-hidden="true">
-    <span class="curtain-cords"></span>
     <span class="curtain-plaque">
+      <span class="pq-bolt tl"></span>
+      <span class="pq-bolt tr"></span>
+      <span class="pq-bolt bl"></span>
+      <span class="pq-bolt br"></span>
       <span class="pq-name">{name}</span>
       <span class="pq-sub">In development</span>
     </span>
@@ -38,16 +33,16 @@ const { name, variant = "velvet" } = Astro.props;
 </div>
 
 <style>
-  /* ── shared shape ─────────────────────────────────────────────────────── */
   .curtain {
-    --hang-x: 10px; /* how far the cloth spills past each side */
+    --hang-x: 10px; /* how far the sheet spills past each side */
     --hang-y: 20px; /* and below the bottom */
+    --hem: 22px; /* depth of the scalloped bottom edge */
     position: relative;
     display: block;
     aspect-ratio: 4 / 3;
     isolation: isolate;
   }
-  /* The empty box behind the cloth: the window that isn't ready yet. */
+  /* The empty box behind the sheet: the window that isn't ready yet. */
   .curtain-frame {
     position: absolute;
     inset: 0;
@@ -55,6 +50,8 @@ const { name, variant = "velvet" } = Astro.props;
     background: #e4e4e7;
     box-shadow: inset 0 0 0 1px #d4d4d8;
   }
+
+  /* ── the sheet ── */
   .curtain-cloth {
     position: absolute;
     top: 4px;
@@ -62,57 +59,85 @@ const { name, variant = "velvet" } = Astro.props;
     right: calc(-1 * var(--hang-x));
     bottom: calc(-1 * var(--hang-y));
     transform-origin: 50% 0;
-    filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.28));
+    background: #f4f2ec;
+    filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.26));
+    /*
+     * The outline: a solid body plus a scalloped hem, one dip per fold. The two mask
+     * layers overlap by 2px; butted edge to edge they leave a hairline seam while the
+     * sheet sways.
+     */
+    -webkit-mask:
+      linear-gradient(#000 0 0) top / 100% calc(100% - var(--hem) + 2px) no-repeat,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'%3E%3Cpath d='M0 0H400V14C380 22 362 24 344 17C326 10 310 22 288 21C266 20 254 9 232 13C210 17 196 24 172 19C148 14 136 8 112 15C88 22 72 23 52 16C34 10 18 18 0 12Z'/%3E%3C/svg%3E")
+        bottom / 100% var(--hem) no-repeat;
+    mask:
+      linear-gradient(#000 0 0) top / 100% calc(100% - var(--hem) + 2px) no-repeat,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'%3E%3Cpath d='M0 0H400V14C380 22 362 24 344 17C326 10 310 22 288 21C266 20 254 9 232 13C210 17 196 24 172 19C148 14 136 8 112 15C88 22 72 23 52 16C34 10 18 18 0 12Z'/%3E%3C/svg%3E")
+        bottom / 100% var(--hem) no-repeat;
   }
-  .curtain-folds,
-  .curtain-stripes,
-  .curtain-hem {
-    position: absolute;
-    pointer-events: none;
-  }
-  .curtain-folds {
-    inset: 0;
-    animation: curtain-breathe 7s ease-in-out infinite alternate;
-  }
+  /*
+   * The racing stripes, dead centre: blue, a yellow pinstripe, a gap, a yellow pinstripe,
+   * blue. Built from real boxes and borders rather than a hard-stop gradient, so the edges
+   * stay smooth while the sheet sways.
+   */
   .curtain-stripes {
-    inset: 0;
-    display: none;
-  }
-  .curtain-hem {
-    left: 0;
-    right: 0;
+    position: absolute;
+    top: 0;
     bottom: 0;
+    left: 39%;
+    width: 22%;
+    background: #105bab;
+  }
+  .curtain-stripes::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 37%;
+    width: 26%;
+    box-sizing: border-box;
+    border-left: 4px solid #ffc423;
+    border-right: 4px solid #ffc423;
+    background: #f4f2ec;
+  }
+  /* Folds over everything, multiplied, so they shade the stripes as well as the linen. */
+  .curtain-folds {
+    position: absolute;
+    inset: 0;
+    mix-blend-mode: multiply;
+    background:
+      linear-gradient(to bottom, rgb(0 0 0 / 0.08), transparent 20%, transparent 75%, rgb(0 0 0 / 0.16)),
+      linear-gradient(to right, rgb(0 0 0 / 0.18), transparent 7%, transparent 93%, rgb(0 0 0 / 0.18)),
+      repeating-linear-gradient(
+        93deg,
+        rgb(60 50 30 / 0.16) 0,
+        rgb(255 255 255 / 0.5) 5%,
+        rgb(60 50 30 / 0.08) 9%,
+        rgb(255 255 255 / 0.35) 12%,
+        rgb(60 50 30 / 0.16) 17%
+      );
+    animation: curtain-breathe 7s ease-in-out infinite alternate;
   }
   .curtain-rail {
     position: absolute;
     top: 0;
     left: calc(-1 * var(--hang-x) - 8px);
     right: calc(-1 * var(--hang-x) - 8px);
-    height: 10px;
-    border-radius: 999px;
     z-index: 2;
+    height: 7px;
+    border-radius: 999px;
+    background: linear-gradient(#e7e9ee, #a3a9b5 60%, #7d8491);
+    box-shadow: 0 2px 3px rgb(0 0 0 / 0.25);
   }
-  /* Phones: keep the cloth and rail inside the page's 16px side margin, so nothing scrolls sideways. */
-  @media (max-width: 640px) {
-    .curtain {
-      --hang-x: 5px;
-    }
-    .curtain-rail {
-      left: calc(-1 * var(--hang-x) - 4px);
-      right: calc(-1 * var(--hang-x) - 4px);
-    }
-  }
+
+  /* ── the plaque: blue acrylic on four brushed-steel stand-offs ── */
   .curtain-hanger {
     position: absolute;
     inset: 0;
     z-index: 3;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-  }
-  .curtain-cords {
-    display: none;
   }
   .curtain-plaque {
     position: relative;
@@ -121,8 +146,42 @@ const { name, variant = "velvet" } = Astro.props;
     align-items: center;
     gap: 0.15rem;
     min-width: 46%;
-    padding: 0.85rem 1.4rem 0.75rem;
-    transform-origin: 50% 0;
+    padding: 0.85rem 1.6rem 0.75rem;
+    border-radius: 6px;
+    border: 1px solid rgb(255 255 255 / 0.35);
+    color: #ffc423;
+    background:
+      linear-gradient(160deg, rgb(255 255 255 / 0.35), rgb(255 255 255 / 0.05) 40%, transparent 41%),
+      rgb(16 91 171 / 0.94);
+    box-shadow:
+      0 10px 22px rgb(0 0 0 / 0.35),
+      inset 0 0 0 1px rgb(0 0 0 / 0.15);
+  }
+  .pq-bolt {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    border: 1px solid #3f3f46;
+    background: radial-gradient(circle at 35% 30%, #fff 0, #d4d8df 35%, #8a909c 100%);
+    box-shadow: 0 1px 1.5px rgb(0 0 0 / 0.35);
+  }
+  .pq-bolt.tl {
+    top: 7px;
+    left: 7px;
+  }
+  .pq-bolt.tr {
+    top: 7px;
+    right: 7px;
+  }
+  .pq-bolt.bl {
+    bottom: 7px;
+    left: 7px;
+  }
+  .pq-bolt.br {
+    bottom: 7px;
+    right: 7px;
   }
   .pq-name {
     font-weight: 800;
@@ -135,14 +194,12 @@ const { name, variant = "velvet" } = Astro.props;
     font-size: 0.62rem;
     letter-spacing: 0.22em;
     text-transform: uppercase;
+    color: #fff;
   }
 
-  /* A breeze on hover: the cloth sways from the rail, the plaque swings a little. */
+  /* A breeze on hover: the sheet sways from the rail. The plaque stays put. */
   .curtain:hover .curtain-cloth {
     animation: curtain-sway 2.6s ease-in-out;
-  }
-  .curtain:hover .curtain-plaque {
-    animation: curtain-swing 2.6s ease-in-out;
   }
   @keyframes curtain-sway {
     0%,
@@ -150,25 +207,13 @@ const { name, variant = "velvet" } = Astro.props;
       transform: none;
     }
     25% {
-      transform: skewX(1.6deg) scaleY(1.004);
+      transform: skewX(1.6deg);
     }
     55% {
       transform: skewX(-1.1deg);
     }
     80% {
       transform: skewX(0.5deg);
-    }
-  }
-  @keyframes curtain-swing {
-    0%,
-    100% {
-      transform: none;
-    }
-    30% {
-      transform: rotate(1.5deg);
-    }
-    65% {
-      transform: rotate(-1deg);
     }
   }
   @keyframes curtain-breathe {
@@ -181,320 +226,19 @@ const { name, variant = "velvet" } = Astro.props;
   }
   @media (prefers-reduced-motion: reduce) {
     .curtain-folds,
-    .curtain:hover .curtain-cloth,
-    .curtain:hover .curtain-plaque {
+    .curtain:hover .curtain-cloth {
       animation: none;
     }
   }
 
-  /* A scalloped bottom edge, one dip per fold, for the cloths that drape loose. */
-  .curtain[data-curtain="silk"] .curtain-cloth,
-  .curtain[data-curtain="sheet"] .curtain-cloth {
-    -webkit-mask:
-      linear-gradient(#000 0 0) top / 100% calc(100% - 22px) no-repeat,
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'%3E%3Cpath d='M0 0H400V14C380 22 362 24 344 17C326 10 310 22 288 21C266 20 254 9 232 13C210 17 196 24 172 19C148 14 136 8 112 15C88 22 72 23 52 16C34 10 18 18 0 12Z'/%3E%3C/svg%3E")
-        bottom / 100% 22px no-repeat;
-    mask:
-      linear-gradient(#000 0 0) top / 100% calc(100% - 22px) no-repeat,
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'%3E%3Cpath d='M0 0H400V14C380 22 362 24 344 17C326 10 310 22 288 21C266 20 254 9 232 13C210 17 196 24 172 19C148 14 136 8 112 15C88 22 72 23 52 16C34 10 18 18 0 12Z'/%3E%3C/svg%3E")
-        bottom / 100% 22px no-repeat;
-  }
-
-  /* ── A: velvet — a theatre curtain in deep team blue, brass rod, gold fringe, brass plaque ── */
-  .curtain[data-curtain="velvet"] .curtain-cloth {
-    background: #163a7a;
-    border-radius: 0 0 4px 4px;
-  }
-  .curtain[data-curtain="velvet"] .curtain-folds {
-    background:
-      linear-gradient(to bottom, rgb(0 0 0 / 0.35), transparent 18%, transparent 78%, rgb(0 0 0 / 0.35)),
-      linear-gradient(to right, rgb(0 0 0 / 0.45), transparent 7%, transparent 93%, rgb(0 0 0 / 0.45)),
-      repeating-linear-gradient(
-        90deg,
-        rgb(4 12 34 / 0.6) 0,
-        rgb(70 120 210 / 0.22) 3.2%,
-        rgb(4 12 34 / 0.35) 6.5%,
-        rgb(110 160 240 / 0.28) 8.3%,
-        rgb(4 12 34 / 0.6) 11%
-      ),
-      repeating-linear-gradient(90deg, transparent 0, rgb(0 0 0 / 0.18) 7%, transparent 14%);
-  }
-  .curtain[data-curtain="velvet"] .curtain-cloth {
-    bottom: -12px;
-  }
-  .curtain[data-curtain="velvet"] .curtain-hem {
-    bottom: -12px;
-    height: 18px;
-    background:
-      linear-gradient(#ffd75e, #b98500) top / 100% 5px no-repeat,
-      repeating-linear-gradient(90deg, #ffc423 0 2px, #c68f00 2px 3px, transparent 3px 5px) bottom / 100%
-        15px no-repeat;
-    -webkit-mask: linear-gradient(#000 70%, rgb(0 0 0 / 0.75));
-    mask: linear-gradient(#000 70%, rgb(0 0 0 / 0.75));
-  }
-  .curtain[data-curtain="velvet"] .curtain-rail {
-    background: linear-gradient(#fff0b0, #ffc423 45%, #a87800);
-    box-shadow: 0 2px 4px rgb(0 0 0 / 0.35);
-  }
-  .curtain[data-curtain="velvet"] .curtain-rail::before,
-  .curtain[data-curtain="velvet"] .curtain-rail::after {
-    content: "";
-    position: absolute;
-    top: -4px;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #fff4c4, #ffc423 45%, #8a6200);
-    box-shadow: 0 2px 4px rgb(0 0 0 / 0.35);
-  }
-  .curtain[data-curtain="velvet"] .curtain-rail::before {
-    left: -8px;
-  }
-  .curtain[data-curtain="velvet"] .curtain-rail::after {
-    right: -8px;
-  }
-  .curtain[data-curtain="velvet"] .curtain-plaque {
-    border-radius: 6px;
-    border: 1px solid #8f6500;
-    color: #1f2b46;
-    background: linear-gradient(135deg, #fff2b8 0%, #ffc423 38%, #d49a10 55%, #ffe38f 72%, #e0aa20 100%);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.7),
-      inset 0 -2px 3px rgb(120 80 0 / 0.45),
-      0 6px 14px rgb(0 0 0 / 0.45);
-  }
-  .curtain[data-curtain="velvet"] .curtain-plaque::before {
-    /* four screws */
-    content: "";
-    position: absolute;
-    inset: 6px;
-    background:
-      radial-gradient(circle, #7a5600 0 1.2px, #c9951f 1.6px 3px, transparent 3.4px) left top / 8px 8px
-        no-repeat,
-      radial-gradient(circle, #7a5600 0 1.2px, #c9951f 1.6px 3px, transparent 3.4px) right top / 8px 8px
-        no-repeat,
-      radial-gradient(circle, #7a5600 0 1.2px, #c9951f 1.6px 3px, transparent 3.4px) left bottom / 8px 8px
-        no-repeat,
-      radial-gradient(circle, #7a5600 0 1.2px, #c9951f 1.6px 3px, transparent 3.4px) right bottom / 8px
-        8px no-repeat;
-  }
-  .curtain[data-curtain="velvet"] .pq-name {
-    font-family: Georgia, "Times New Roman", serif;
-    font-weight: 700;
-    text-shadow: 0 1px 0 rgb(255 255 255 / 0.55);
-  }
-  .curtain[data-curtain="velvet"] .pq-sub {
-    color: #5a3f00;
-  }
-
-  /* ── B: silk — a satin unveiling sheet in bright team blue, clipped to a rail, race-number plate ── */
-  .curtain[data-curtain="silk"] .curtain-cloth {
-    background: #105bab;
-  }
-  .curtain[data-curtain="silk"] .curtain-folds {
-    background:
-      linear-gradient(to bottom, rgb(255 255 255 / 0.18), transparent 25%, transparent 70%, rgb(0 0 0 / 0.3)),
-      linear-gradient(to right, rgb(0 0 0 / 0.35), transparent 6%, transparent 94%, rgb(0 0 0 / 0.35)),
-      repeating-linear-gradient(
-        96deg,
-        rgb(0 20 60 / 0.45) 0,
-        rgb(255 255 255 / 0.05) 4%,
-        rgb(220 236 255 / 0.55) 5.6%,
-        rgb(255 255 255 / 0.05) 7.2%,
-        rgb(0 20 60 / 0.3) 10%,
-        rgb(150 200 255 / 0.25) 13%,
-        rgb(0 20 60 / 0.45) 16%
-      );
-  }
-  .curtain[data-curtain="silk"] .curtain-rail {
-    height: 6px;
-    background: linear-gradient(#3a4660, #1f2b46);
-    box-shadow: 0 2px 3px rgb(0 0 0 / 0.3);
-  }
-  .curtain[data-curtain="silk"] .curtain-rail::after {
-    /* yellow clips holding the sheet */
-    content: "";
-    position: absolute;
-    left: 18px;
-    right: 18px;
-    top: 2px;
-    height: 12px;
-    background: repeating-linear-gradient(90deg, #ffc423 0 9px, transparent 9px calc(100% / 7));
-    border-radius: 2px;
-  }
-  .curtain[data-curtain="silk"] .curtain-plaque {
-    padding: 0.7rem 1.3rem 0.6rem;
-    border-radius: 12px;
-    border: 4px solid #111;
-    background: #ffc423;
-    color: #111;
-    transform: rotate(-3deg);
-    box-shadow: 0 8px 18px rgb(0 0 0 / 0.4);
-  }
-  .curtain[data-curtain="silk"] .curtain-plaque::before {
-    /* chequered flag strip along the top */
-    content: "";
-    position: absolute;
-    top: 5px;
-    left: 10px;
-    right: 10px;
-    height: 8px;
-    background: repeating-conic-gradient(#111 0 25%, transparent 0 50%) 0 0 / 8px 8px;
-  }
-  .curtain[data-curtain="silk"] .pq-name {
-    margin-top: 0.55rem;
-    font-weight: 900;
-    font-style: italic;
-    letter-spacing: -0.02em;
-  }
-  /* the plate is tilted, so it keeps still rather than swing back to level */
-  .curtain[data-curtain="silk"]:hover .curtain-plaque {
-    animation: none;
-  }
-
-  /* ── C: sheet — a linen dust sheet with team racing stripes, blue acrylic plaque on stand-offs ── */
-  .curtain[data-curtain="sheet"] .curtain-cloth {
-    background: #f4f2ec;
-  }
-  .curtain[data-curtain="sheet"] .curtain-folds {
-    z-index: 1;
-    mix-blend-mode: multiply; /* the folds shade the stripes too */
-    background:
-      linear-gradient(to bottom, rgb(0 0 0 / 0.08), transparent 20%, transparent 75%, rgb(0 0 0 / 0.16)),
-      linear-gradient(to right, rgb(0 0 0 / 0.18), transparent 7%, transparent 93%, rgb(0 0 0 / 0.18)),
-      repeating-linear-gradient(
-        93deg,
-        rgb(60 50 30 / 0.16) 0,
-        rgb(255 255 255 / 0.5) 5%,
-        rgb(60 50 30 / 0.08) 9%,
-        rgb(255 255 255 / 0.35) 12%,
-        rgb(60 50 30 / 0.16) 17%
-      ),
-      repeating-linear-gradient(0deg, rgb(0 0 0 / 0.025) 0 1px, transparent 1px 3px);
-  }
-  .curtain[data-curtain="sheet"] .curtain-stripes {
-    display: block;
-    background: linear-gradient(
-      90deg,
-      transparent 33%,
-      #105bab 33% 42%,
-      #ffc423 42% 43.5%,
-      transparent 43.5% 45%,
-      #ffc423 45% 46.5%,
-      #105bab 46.5% 55.5%,
-      transparent 55.5%
-    );
-    transform: skewX(-2deg);
-  }
-  .curtain[data-curtain="sheet"] .curtain-rail {
-    height: 7px;
-    background: linear-gradient(#e7e9ee, #a3a9b5 60%, #7d8491);
-    box-shadow: 0 2px 3px rgb(0 0 0 / 0.25);
-  }
-  .curtain[data-curtain="sheet"] .curtain-plaque {
-    border-radius: 6px;
-    color: #ffc423;
-    background:
-      linear-gradient(160deg, rgb(255 255 255 / 0.35), rgb(255 255 255 / 0.05) 40%, transparent 41%),
-      rgb(16 91 171 / 0.94);
-    border: 1px solid rgb(255 255 255 / 0.35);
-    box-shadow:
-      0 10px 22px rgb(0 0 0 / 0.35),
-      inset 0 0 0 1px rgb(0 0 0 / 0.15);
-  }
-  .curtain[data-curtain="sheet"] .curtain-plaque::before {
-    /* four brushed-steel stand-offs */
-    content: "";
-    position: absolute;
-    inset: 7px;
-    background:
-      radial-gradient(circle at 40% 35%, #fff, #b9bec8 45%, #6b717d 70%, transparent 72%) left top / 10px 10px
-        no-repeat,
-      radial-gradient(circle at 40% 35%, #fff, #b9bec8 45%, #6b717d 70%, transparent 72%) right top / 10px
-        10px no-repeat,
-      radial-gradient(circle at 40% 35%, #fff, #b9bec8 45%, #6b717d 70%, transparent 72%) left bottom /
-        10px 10px no-repeat,
-      radial-gradient(circle at 40% 35%, #fff, #b9bec8 45%, #6b717d 70%, transparent 72%) right bottom /
-        10px 10px no-repeat;
-  }
-  .curtain[data-curtain="sheet"] .pq-sub {
-    color: #fff;
-  }
-
-  /* ── D: tarp — a heavy navy workshop tarp on hooks, hazard-tape hem, hanging carbon plaque ── */
-  .curtain[data-curtain="tarp"] .curtain-cloth {
-    top: 6px;
-    background: #1f2b46;
-    clip-path: polygon(0 0, 100% 0, 100% 97%, 88% 100%, 63% 98.5%, 41% 100%, 17% 98%, 0 99.5%);
-  }
-  .curtain[data-curtain="tarp"] .curtain-folds {
-    background:
-      radial-gradient(circle, #c9ced8 0 2.5px, #1f2b46 3px 4px, transparent 4.5px) 12px 6px / calc((100% - 24px) / 7) 14px
-        repeat-x,
-      linear-gradient(rgb(0 0 0 / 0.35), rgb(0 0 0 / 0.35)) top / 100% 18px no-repeat,
-      linear-gradient(to right, rgb(0 0 0 / 0.4), transparent 8%, transparent 92%, rgb(0 0 0 / 0.4)),
-      repeating-linear-gradient(
-        90deg,
-        rgb(0 0 0 / 0.4) 0,
-        rgb(255 255 255 / 0.08) 7%,
-        rgb(0 0 0 / 0.25) 13%,
-        rgb(255 255 255 / 0.1) 18%,
-        rgb(0 0 0 / 0.4) 25%
-      ),
-      repeating-linear-gradient(45deg, rgb(255 255 255 / 0.03) 0 1px, transparent 1px 4px),
-      repeating-linear-gradient(-45deg, rgb(0 0 0 / 0.08) 0 1px, transparent 1px 4px);
-    animation: none;
-  }
-  .curtain[data-curtain="tarp"] .curtain-hem {
-    bottom: 10px;
-    height: 16px;
-    background: repeating-linear-gradient(-45deg, #ffc423 0 10px, #111 10px 20px);
-    box-shadow:
-      0 -6px 0 -4px rgb(255 255 255 / 0.25),
-      0 6px 0 -4px rgb(255 255 255 / 0.25);
-    opacity: 0.95;
-  }
-  .curtain[data-curtain="tarp"] .curtain-rail {
-    height: 8px;
-    background: linear-gradient(#cfd4dc, #8b929e 55%, #5b616b);
-    border-radius: 2px;
-    box-shadow: 0 2px 3px rgb(0 0 0 / 0.35);
-  }
-  .curtain[data-curtain="tarp"] .curtain-hanger {
-    justify-content: flex-start;
-  }
-  .curtain[data-curtain="tarp"] .curtain-cords {
-    display: block;
-    width: 34%;
-    height: 24%;
-    border-left: 2px solid #9aa1ad;
-    border-right: 2px solid #9aa1ad;
-    margin-top: 8px;
-  }
-  .curtain[data-curtain="tarp"] .curtain-plaque {
-    border-radius: 4px;
-    color: #ffc423;
-    background:
-      linear-gradient(160deg, rgb(255 255 255 / 0.18), transparent 45%),
-      repeating-conic-gradient(#1b1b1b 0 25%, #2b2b2b 0 50%) 0 0 / 6px 6px;
-    border: 1px solid #000;
-    box-shadow: 0 10px 20px rgb(0 0 0 / 0.5);
-  }
-  .curtain[data-curtain="tarp"] .pq-name {
-    font-weight: 900;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-  .curtain[data-curtain="tarp"] .pq-sub {
-    color: #d4d4d8;
-  }
-  /* Phones: the velvet rod's end caps sit on the rod, not past it (see the margin note above). */
+  /* Phones: keep the sheet and rail inside the page's 16px side margin, so nothing scrolls sideways. */
   @media (max-width: 640px) {
-    .curtain[data-curtain="velvet"] .curtain-rail::before {
-      left: -3px;
+    .curtain {
+      --hang-x: 5px;
     }
-    .curtain[data-curtain="velvet"] .curtain-rail::after {
-      right: -3px;
+    .curtain-rail {
+      left: calc(-1 * var(--hang-x) - 4px);
+      right: calc(-1 * var(--hang-x) - 4px);
     }
   }
 </style>

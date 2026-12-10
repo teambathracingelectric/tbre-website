@@ -285,14 +285,4 @@ const comingCars = await getCarsInDevelopment();
   }
 
   document.addEventListener("astro:page-load", initCars);
-
-  // DESIGN PICKER (temporary, while the TBRe27 cloth is being chosen): ?curtain=velvet,
-  // silk, sheet or tarp shows that design. Remove once one is picked.
-  document.addEventListener("astro:page-load", () => {
-    const pick = new URLSearchParams(location.search).get("curtain");
-    if (!pick || !["velvet", "silk", "sheet", "tarp"].includes(pick)) return;
-    for (const el of document.querySelectorAll<HTMLElement>("[data-curtain]")) {
-      el.dataset.curtain = pick;
-    }
-  });
 </script>
