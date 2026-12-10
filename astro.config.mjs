@@ -26,6 +26,8 @@ export default defineConfig({
     "/sponsors": "/partners",
     "/2026-27_TBRe_Sponsorship_prospectus.pdf":
       "/2026-27_TBRe_Partnership_prospectus.pdf",
+    // The gallery moved into each car's window on /cars (Dec 2026).
+    "/gallery": "/cars",
   },
   adapter: cloudflare(),
   // No sessions: nothing on the site uses Astro.session. Left on, the Cloudflare adapter asks

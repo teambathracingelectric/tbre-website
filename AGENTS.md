@@ -47,7 +47,7 @@ and `pnpm build` when practical.
   - `sponsors`: one Markdown file per sponsor.
   - `recruitment`: one Markdown file per open role.
   - `blog`: one Markdown file per blog post.
-  - `events` and `gallery`: data entries for countdowns and gallery images.
+  - `events`: data entries for countdowns. (Car photos and videos live in `cars`.)
 
 ## Cloudflare Deployment
 

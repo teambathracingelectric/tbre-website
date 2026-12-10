@@ -126,7 +126,30 @@ Most editable site content lives in `src/content`:
 - `sponsors`: one Markdown file per sponsor.
 - `recruitment`: one Markdown file per open role.
 - `blog`: one Markdown file per blog post.
-- `events` and `gallery`: small data entries for countdowns and gallery images.
+- `events`: small data entries for countdowns. (Car photos and videos live in `cars`.)
+
+### Car windows (/cars)
+
+Clicking a car on /cars opens its window: the car in action, its write-up and specs, and
+its photos. Each car's files live in one folder, and its Markdown file lists them:
+
+```
+public/cars/2026/
+  car.jpg          the card photo (`image`), also shown when there is no video
+  action.mp4       optional in-action clip (`video`); a YouTube or Google Drive link works too
+  gallery/         the car's photos, listed under `gallery` in src/content/cars/2026.md
+```
+
+```yaml
+image: /cars/2026/car.jpg
+tagline: Top UK electric team at FS UK   # optional, one line under the name
+video: https://youtu.be/xxxxxxxxxxx      # or /cars/2026/action.mp4
+gallery:
+  - url: /cars/2026/gallery/01.jpg
+    alt: TBRe26 at Silverstone
+```
+
+Keep video files small (a short, muted loop under ~20 MB); longer films belong on YouTube.
 
 If you want a desktop editor for this content you can use [Astro Editor](https://astroeditor.danny.is).
 It is optional, but it can be a useful way to edit the Markdown content and frontmatter stored in `src/content`.
