@@ -4,6 +4,7 @@ import ChristmasTheme from "@/components/ChristmasTheme.astro";
 import EventCountdown from "@/components/EventCountdown.astro";
 import Footer from "@/components/Footer.astro";
 import Navbar from "@/components/Navbar.astro";
+import NavyPicker from "@/components/NavyPicker.astro";
 import { SITE_URL } from "@/config/site";
 import "@/styles/globals.css";
 
@@ -64,6 +65,7 @@ const imageUrl = new URL(image, SITE_URL).toString();
     <slot />
     <Footer />
     <ChristmasTheme />
+    <NavyPicker />
 
     <script>
       import { initCountUps, initHovers, initReveals } from "@/lib/motion";
