@@ -3,6 +3,9 @@
  * Temporary design tool: a floating swatch picker that swaps the site's blue
  * (`--color-tbre-blue`) for one of several navy shades, to compare them against the yellow.
  *
+ * The navbar logo has the blue baked into its SVG, so it is recoloured by fetching the
+ * SVG and swapping that hex for the chosen shade.
+ *
  * Hidden unless the page is opened with ?navy=on (remembered for the visit, so it follows
  * you between pages); ?navy=off hides it again. The chosen shade is remembered too.
  */
@@ -40,11 +43,39 @@
     return read(SHOW_KEY) === "on";
   }
 
+  const LOGO_SRC = "/tbre_logo_colour.svg";
+  let logoSvg: Promise<string> | null = null;
+  const logoUrls = new Map<string, string>();
+
+  async function recolourLogo(hex: string | null) {
+    const imgs = document.querySelectorAll<HTMLImageElement>(
+      `img[src="${LOGO_SRC}"], img[data-navy-logo]`,
+    );
+    if (!imgs.length) return;
+    let src = LOGO_SRC;
+    if (hex) {
+      const cached = logoUrls.get(hex);
+      if (cached) src = cached;
+      else {
+        logoSvg ??= fetch(LOGO_SRC).then((r) => r.text());
+        const svg = (await logoSvg).replaceAll(SHADES[0].hex, hex);
+        src = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+        logoUrls.set(hex, src);
+      }
+    }
+    for (const img of imgs) {
+      img.dataset.navyLogo = "";
+      if (img.getAttribute("src") !== src) img.src = src;
+    }
+  }
+
   function applyShade() {
     const root = document.documentElement;
-    const hex = enabled() ? read(SHADE_KEY) : null;
-    if (hex && hex !== SHADES[0].hex) root.style.setProperty("--color-tbre-blue", hex);
+    const stored = enabled() ? read(SHADE_KEY) : null;
+    const hex = stored && stored !== SHADES[0].hex ? stored : null;
+    if (hex) root.style.setProperty("--color-tbre-blue", hex);
     else root.style.removeProperty("--color-tbre-blue");
+    recolourLogo(hex).catch(() => {});
   }
 
   function buildPanel() {
