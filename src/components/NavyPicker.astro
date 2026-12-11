@@ -1,0 +1,191 @@
+---
+/**
+ * Temporary design tool: a floating swatch picker that swaps the site's blue
+ * (`--color-tbre-blue`) for one of several navy shades, to compare them against the yellow.
+ *
+ * Hidden unless the page is opened with ?navy=on (remembered for the visit, so it follows
+ * you between pages); ?navy=off hides it again. The chosen shade is remembered too.
+ */
+---
+
+<script>
+  const SHADES = [
+    { hex: "#105bab", label: "Current blue" },
+    { hex: "#23395d", label: "Navy 1" },
+    { hex: "#203354", label: "Navy 2" },
+    { hex: "#1c2e4a", label: "Navy 3" },
+    { hex: "#192841", label: "Navy 4" },
+    { hex: "#152238", label: "Navy 5" },
+  ];
+  const SHOW_KEY = "tbre-navy-picker";
+  const SHADE_KEY = "tbre-navy-shade";
+  const PANEL_ID = "navy-picker";
+
+  function read(key: string) {
+    try {
+      return sessionStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  }
+  function write(key: string, value: string) {
+    try {
+      sessionStorage.setItem(key, value);
+    } catch {}
+  }
+
+  function enabled() {
+    const param = new URLSearchParams(location.search).get("navy");
+    if (param === "on" || param === "off") write(SHOW_KEY, param);
+    return read(SHOW_KEY) === "on";
+  }
+
+  function applyShade() {
+    const root = document.documentElement;
+    const hex = enabled() ? read(SHADE_KEY) : null;
+    if (hex && hex !== SHADES[0].hex) root.style.setProperty("--color-tbre-blue", hex);
+    else root.style.removeProperty("--color-tbre-blue");
+  }
+
+  function buildPanel() {
+    document.getElementById(PANEL_ID)?.remove();
+    if (!enabled()) return;
+
+    const current = read(SHADE_KEY) ?? SHADES[0].hex;
+    const panel = document.createElement("div");
+    panel.id = PANEL_ID;
+    panel.innerHTML = `
+      <div class="np-head">
+        <strong>Blue shade</strong>
+        <button type="button" class="np-close" aria-label="Hide picker">×</button>
+      </div>
+      <div class="np-list" role="radiogroup" aria-label="Blue shade"></div>
+      <p class="np-hint">← / → to cycle</p>`;
+
+    const list = panel.querySelector(".np-list") as HTMLElement;
+    for (const shade of SHADES) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("role", "radio");
+      btn.dataset.hex = shade.hex;
+      btn.setAttribute("aria-checked", String(shade.hex === current));
+      btn.innerHTML = `<span class="np-swatch" style="background:${shade.hex}"><span class="np-dot"></span></span>
+        <span class="np-text">${shade.label}<code>${shade.hex}</code></span>`;
+      btn.addEventListener("click", () => choose(shade.hex));
+      list.append(btn);
+    }
+
+    panel.querySelector(".np-close")?.addEventListener("click", () => {
+      write(SHOW_KEY, "off");
+      panel.remove();
+      applyShade();
+    });
+
+    document.body.append(panel);
+  }
+
+  function choose(hex: string) {
+    write(SHADE_KEY, hex);
+    applyShade();
+    for (const btn of document.querySelectorAll<HTMLElement>(`#${PANEL_ID} [data-hex]`)) {
+      btn.setAttribute("aria-checked", String(btn.dataset.hex === hex));
+    }
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (!document.getElementById(PANEL_ID)) return;
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    const target = e.target as HTMLElement;
+    if (target.closest("input, textarea, select, [contenteditable]")) return;
+    const i = SHADES.findIndex((s) => s.hex === (read(SHADE_KEY) ?? SHADES[0].hex));
+    const step = e.key === "ArrowRight" ? 1 : -1;
+    choose(SHADES[(i + step + SHADES.length) % SHADES.length].hex);
+  });
+
+  // ClientRouter resets <html>'s attributes on navigation, so re-apply before the new page paints.
+  document.addEventListener("astro:after-swap", applyShade);
+  document.addEventListener("astro:page-load", () => {
+    applyShade();
+    buildPanel();
+  });
+  applyShade();
+</script>
+
+<style is:global>
+  #navy-picker {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 9999;
+    width: 13.5rem;
+    padding: 0.75rem;
+    border-radius: 0.75rem;
+    background: #fff;
+    color: #111;
+    font-size: 0.8rem;
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.25);
+    border: 1px solid #e4e4e7;
+  }
+  #navy-picker .np-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+  }
+  #navy-picker .np-close {
+    font-size: 1.1rem;
+    line-height: 1;
+    padding: 0 0.25rem;
+    color: #666;
+  }
+  #navy-picker .np-list {
+    display: grid;
+    gap: 0.25rem;
+  }
+  #navy-picker [role="radio"] {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: 100%;
+    padding: 0.3rem 0.4rem;
+    border-radius: 0.5rem;
+    text-align: left;
+    cursor: pointer;
+  }
+  #navy-picker [role="radio"]:hover {
+    background: #f4f4f5;
+  }
+  #navy-picker [role="radio"][aria-checked="true"] {
+    background: #fff4d1;
+    outline: 2px solid #ffc423;
+  }
+  #navy-picker .np-swatch {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.4rem;
+  }
+  #navy-picker .np-dot {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background: #ffc423;
+  }
+  #navy-picker .np-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+  #navy-picker code {
+    color: #666;
+    font-size: 0.72rem;
+  }
+  #navy-picker .np-hint {
+    margin-top: 0.5rem;
+    color: #888;
+    font-size: 0.7rem;
+    text-align: center;
+  }
+</style>
